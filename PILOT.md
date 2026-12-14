@@ -76,8 +76,75 @@ The cells count unique ordered home and away pairs with a numeric score, from th
 
 **Checked examples of continuity.** For 2024/25 to 2025/26, the [EFL confirmed Leeds and Burnley](https://www.efl.com/news/2025/april/21/leeds-united-and-burnley-secure-promotion-to-the-premier-league/) and records Sunderland's play-off win. [LaLiga confirmed](https://www.laliga.com/en-GB/news/laliga-reconoce-a-los-clubes-que-ascendieron-la-pasada-temporada-2024-25) Levante, Elche and Real Oviedo moving into tier 1 and four clubs moving from tier 3 into tier 2, including Real Sociedad B. These are season-bound roster transitions, separate from the cup match links. **Not checked:** a full transition and identity inventory for every season, or which links survive removal of the most influential club. European tournament links are in Batch 2.
 
+## Batch 2: UEFA network, 14 December 2026
+
+**Inventory closed.** Across the two seasons, 815 played UEFA matches involved at least one club from the seven pilot top flights: 314 between two different pilot leagues, 486 against clubs outside the panel, and 15 between clubs in the same pilot league. Every pair of pilot top flights met directly in each season. The Championship and Segunda supplied no UEFA entrants in this window; their cross-tier match links come from Batch 1.
+
+### Domestic results and rights
+
+The denominator is an ordered home and away round robin: 306 in the 18-club leagues and 380 in Serie A. Each pinned country text file showed every pairing once. The tables below count recorded scores, including decisions retained by the organizer. They distinguish interrupted or awarded outcomes from ordinary 90-minute scores. Play-offs, where applicable, are outside the regular-season denominators and were **not checked** as a separate series.
+
+| League | 2024/25 country text | 2025/26 country text | Export or format issue |
+| --- | --- | --- | --- |
+| Bundesliga | **Partial**, 306/306 including one award | **Partial**, 306/306 | Pinned 2025/26 JSON has 294/306 scores; the country text has all 306. Football Charts has 307 rows and 19 clubs, so its label does not define the regular-season roster. |
+| Serie A | **Partial**, 380/380 | **Partial**, 380/380 | Pinned 2024/25 JSON has 370/380 scores, with all ten missing in round 38. The country text and Football Charts both have 380 scored pairs. The pinned 2025/26 JSON has 344/380. |
+| Ligue 1 | **Partial**, 306/306 including one result from a match ended early | **Partial**, 306/306 including one result from a match ended early | Pinned 2025/26 JSON has 282/306 scores. Football Charts has 309 rows and 21 club labels, so its file needs roster and stage checks before use. |
+| Primeira Liga | **Partial**, 306/306 | **Partial**, 306/306 | Pinned 2025/26 JSON has 287/306 scores. Football Charts v2026.10 has no 2024/25 top-flight rows and has 308 rows and 19 clubs in 2025/26. |
+| Eredivisie | **Partial**, 306/306 | **Partial**, 305/306 in the archive; **Checked** correction for the last missing fixture | Pinned 2025/26 JSON has 295/306 scores. Football Charts has 318 rows and 24 club labels, so the match inventory needs stage and identity checks. |
+
+- **Checked score semantics.** The [Bundesliga ruling](https://www.bundesliga.com/en/bundesliga/news/dfb-rules-in-favour-of-bochum-win-union-berlin-lighter-hit-player-appeal-30346) upheld Union Berlin versus Bochum as 0-2 for standings after 1-1 on the pitch. The LFP ratified [Montpellier versus Saint-Étienne at 0-2](https://ligue1.com/fr/articles/l1_article_2277-discipline-toutes-les-decisions-du-2-avril-l1-2425) and [Nantes versus Toulouse at 0-0](https://ligue1.com/fr/articles/l1_article_5189-discipline-toutes-les-decisions-l1-270526) after both games ended early. In the Netherlands, the [league ordered the remainder](https://eredivisie.nl/nieuws/wedstrijd-nac-breda-sc-heerenveen-definitief-gestaakt/) of NAC Breda versus Heerenveen played at the visitor's ground; [NAC confirms a final score of 2-0](https://www.nac.nl/nieuws/winst-in-twee-delen-voor-gedegradeerd-nac). This is one completed fixture with two venues and dates, although the pinned text marks it cancelled. Lega Serie A confirms [Napoli's 2-0 final-round win](https://www.legaseriea.it/serie-a/news/l-anno-scorso-il-napoli-vinceva-lo-scudetto), one of the ten blank JSON rows.
+- **Checked source declarations.** Pinned [Germany](https://github.com/openfootball/deutschland/tree/c34532ab6950aa0089ef1c736ffdb8c818c3356f), [Italy](https://github.com/openfootball/italy/tree/a2397b0ffd9cbbb609c77950f9e496de28f4db99), [France, Netherlands and Portugal](https://github.com/openfootball/europe/tree/63df627f3c87ce71708f016522ea236cf74332c3), and [football.json](https://github.com/openfootball/football.json/tree/3b8066e9c5825a84536185b8f11482cee3c7cb97) declare CC0. Text archives for all five include 2023/24; older pair counts and row provenance were **not checked**. The [Football Charts](https://doi.org/10.5281/zenodo.23348754) comparison is for the fixed CC BY 4.0 download, not its API. Organizer pages verify the listed exceptions; their bulk reuse was **not checked**.
+
+### UEFA match inventory
+
+UEFA's [competition format](https://www.uefa.com/uefachampionsleague/news/0290-1bae12b1cac5-290efb63f023-1000--champions-league-europa-league-and-conference-league-lea/) gives 144 league phase games in the Champions League and Europa League and 108 in the Conference League. Each has 45 further fixtures: 16 knockout play-offs, 16 round-of-16 legs, eight quarter-finals, four semi-finals and one final. UEFA confirms [189 for Europa League](https://www.uefa.com/uefaeuropaleague/history/seasons/2026/) and [153 for Conference League](https://www.uefa.com/uefaconferenceleague/history/seasons/2026/) proper in 2025/26. Qualifiers are separate.
+
+| Season | Competition | Qualifying: listed / played | Proper: expected / scored | With a pilot club | Coverage status |
+| --- | --- | ---: | ---: | ---: | --- |
+| 2024/25 | Champions League | 90/90 | 189/189 | 185 | **Partial**, both stages in OpenFootball and the reference file |
+| 2024/25 | Europa League | 80/80 | 189/189 | 144 | **Partial**, both stages in OpenFootball and the reference file |
+| 2024/25 | Conference League | 256/254 | 153/153 | 67 | **Partial**, both stages in both sources; both Dnipro-1 versus Puskás Akadémia legs were awarded and outside the panel |
+| 2025/26 | Champions League | 92/92 | 189/189 | 185 | **Partial**, both stages in OpenFootball and the reference file |
+| 2025/26 | Europa League | 82/82 | 189/189 | 148 | **Partial**, qualifiers in both sources; proper available in the reference file |
+| 2025/26 | Conference League | 256/256 | 153/153 | 86 | **Partial**, qualifiers in both sources; proper available in the reference file |
+
+**Sources and rights.** The [pinned OpenFootball UEFA repository](https://github.com/openfootball/champions-league/tree/abfaeddc2ee3d14f99ecc163c9ddb46cb4d67cef) declares CC0 and has numeric results for every listed row in the inspected files. It includes the two 2024/25 Conference League awards that [UEFA lists for Dnipro-1](https://www.uefa.com/uefaconferenceleague/clubs/2609193--dnipro-1/matches/); no on-pitch evidence is assigned to them. The 2025/26 `el.txt` and `conf.txt` files are absent at that pin. The complementary source is Risto Manchev's [UEFA Club Competition Results Since 2020, version 1](https://www.kaggle.com/datasets/riste99/uefa-club-competition-results-since-2020), a Wikipedia-derived CC BY-SA 4.0 compilation. Its `european_matches.csv` SHA-256 is `5ee26454a3129bc0db31416b9e7d137bc2679a50fbb973863c5eb27cec1a4732`. The aggregate comparisons below are recorded separately from the adapted match ledger, which stays local pending a publication rights decision.
+
+**Per-match checks.** The local ledger has one key per season, date, competition and club pair. It records the stage, both association codes, season-specific domestic membership, stadium and venue basis, and regulation score. The 815 rows all have date, stadium and regulation score fields; 22 were marked as having gone to extra time. The six finals are neutral by rule; the reference file flags 15 further fixtures as relocated or neutral. A venue without that flag remains provisional. Spot checks: UEFA lists [Shakhtar versus Crystal Palace in Kraków](https://www.uefa.com/uefaconferenceleague/match/2048099--shakhtar-vs-crystal-palace/matchinfo/) and [Dynamo Kyiv versus Crystal Palace in Lublin](https://www.uefa.com/uefaconferenceleague/match/2046303--dynamo-kyiv-vs-crystal-palace/matchinfo/). Its [Fiorentina versus Jagiellonia report](https://www.uefa.com/newsfiles/uefaeuropaconferenceleague/2026/2047737_FR.pdf) confirms a 0-3 regulation loss and a 2-4 loss after extra time; the first-leg score explains why extra time was needed. A row-by-row venue and score reconciliation against UEFA remains **partial**.
+
+### Direct and indirect links
+
+The matrix counts played fixtures between the top-flight rosters for each pair. Each cell is **2024/25 / 2025/26**, with each match counted once. `ENG`, `ESP`, `GER`, `ITA`, `FRA`, `POR`, and `NED` correspond to the seven named leagues below. Domestic membership determines the league, even when an archive labels a club's location differently; AS Monaco belongs to Ligue 1. The 15 same-league matches are outside the matrix.
+
+| League | ESP | GER | ITA | FRA | POR | NED |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ENG | 12 / 20 | 8 / 11 | 9 / 10 | 13 / 14 | 3 / 8 | 8 / 7 |
+| ESP | | 8 / 10 | 12 / 5 | 8 / 11 | 6 / 6 | 4 / 4 |
+| GER | | | 10 / 11 | 7 / 8 | 6 / 6 | 4 / 5 |
+| ITA | | | | 6 / 5 | 9 / 4 | 10 / 2 |
+| FRA | | | | | 4 / 6 | 4 / 4 |
+| POR | | | | | | 2 / 4 |
+
+Club totals, concentration and latest date use matches against a different pilot league or an outside club. Each outside match is direct evidence about its participants and a potential link to other leagues through shared opposition. Keep those opponents' associations separate. Counting the same outside club appearing against two pilot leagues finds 42 such clubs in 2024/25 and 44 in 2025/26, covering all 21 league pairs each season. That is connectivity evidence; it does not require treating every club from an outside association as one league or adding those leagues to the model.
+
+| League | Season | Direct pilot links | Outside matches / associations | Own clubs | Largest own club contribution | Latest cross-league match |
+| --- | --- | ---: | ---: | ---: | --- | --- |
+| Premier League | 2024/25 | 53 | 36 / 19 | 7 | Chelsea, 15/89 (16.9%) | 2025-05-28 |
+| Premier League | 2025/26 | 70 | 43 / 18 | 9 | Crystal Palace, 17/113 (15.0%) | 2026-05-30 |
+| La Liga | 2024/25 | 50 | 35 / 18 | 7 | Real Betis, 17/85 (20.0%) | 2025-05-28 |
+| La Liga | 2025/26 | 56 | 39 / 18 | 8 | Rayo Vallecano, 15/95 (15.8%) | 2026-05-27 |
+| Bundesliga | 2024/25 | 43 | 37 / 17 | 8 | Dortmund, 14/80 (17.5%) | 2025-04-17 |
+| Bundesliga | 2025/26 | 51 | 32 / 15 | 7 | Freiburg, 15/83 (18.1%) | 2026-05-20 |
+| Serie A | 2024/25 | 56 | 35 / 17 | 8 | Inter, 15/91 (16.5%) | 2025-05-31 |
+| Serie A | 2025/26 | 37 | 37 / 16 | 7 | Fiorentina, 14/74 (18.9%) | 2026-04-16 |
+| Ligue 1 | 2024/25 | 42 | 27 / 15 | 7 | Paris Saint-Germain, 15/69 (21.7%) | 2025-05-31 |
+| Ligue 1 | 2025/26 | 48 | 29 / 17 | 7 | Paris Saint-Germain, 15/77 (19.5%) | 2026-05-30 |
+| Primeira Liga | 2024/25 | 30 | 30 / 14 | 5 | Vitória and Braga, 14/60 each (23.3%) | 2025-03-13 |
+| Primeira Liga | 2025/26 | 34 | 30 / 17 | 5 | Braga, 20/64 (31.25%) | 2026-05-07 |
+| Eredivisie | 2024/25 | 32 | 36 / 15 | 6 | Ajax, 18/68 (26.5%) | 2025-03-13 |
+| Eredivisie | 2025/26 | 26 | 40 / 22 | 6 | AZ, 18/66 (27.3%) | 2026-04-16 |
+
 ### Remaining batches
 
-- **Batch 2, UEFA network: Not checked** in the batch inventory.
 - **Batch 3, the Americas and Club World Cup: Not checked** in the batch inventory.
 - **Batch 4, Asia, Africa, and Oceania: Not checked** in the batch inventory.
