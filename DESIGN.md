@@ -69,6 +69,7 @@ The metaphor lives in the name and the drawing. Interface copy stays plain.
 | Too little usable domestic evidence | **Not rated for 2025/26** | "0", a dash, or an empty rank cell |
 | Season still being played | **2026/27 so far** with the as-of date | A finished-looking profile with no date |
 | Position uncertainty | **5th to 9th** | A single ordinal when the range spans more than one place |
+| Roster not yet fully rated | **Position withheld until every club has enough rated matches. {n} clubs need more match evidence.** | "Whole table" for a partial roster |
 | Refresh | **Updated after confirmed results** | "Live" (reserved unless in-play ratings ever ship) |
 | Third-party ratings | **ClubElo rating (reference)** | Anything that merges it with project estimates |
 | Rating calculated later from dated inputs | **Reconstructed** | Presenting it as what was published at the time |
@@ -106,7 +107,7 @@ This is the **evidence ledger**. It is the contract between method and design: a
 | Freshness | Latest confirmed result included, latest rating revision, and the reason for the most recent movement: a match, a correction, a membership change, another league's result, or a method revision. |
 | Breaks | Format changes, source changes, and model changes that interrupt the history. |
 
-Which fields each state shows. "Own scale" means relative to the league's own median, with no axis shared with any other league. "Withheld" means the method may compute it internally, but it is never published for that state.
+Which fields each state shows when the roster has enough evidence. "Own scale" means relative to the league's own median, with no axis shared with any other league. "Withheld" means the method may compute it internally, but it is never published for that state. The [in-progress roster rule](#seasons-in-progress) can also withhold figures within a state.
 
 | Group | Placed worldwide | Placed in a region | Domestic profile | Not rated |
 | --- | --- | --- | --- | --- |
@@ -134,7 +135,7 @@ How thin is too thin is a threshold for the method evaluation. The policy fixed 
 Ratings are continuous through a season, so a league's profile is published from the first round rather than waiting for the season to end. Each published view has one as-of date. A league that is mid-season, between seasons, or missing rounds on that date says so in its season status. Completed seasons use the completed-season roster at the observation cutoff and become the history.
 
 - A club rated mainly from earlier seasons or another division is drawn with its wider interval, and the whole-table interval widens with it.
-- A club new to the data, with no rated matches, is drawn as an open tick with no estimate. Until it has played, the whole-table figure, thirds, and median are computed without it and carry an overprint note: "Excludes {n} clubs new to the data." Because excluded clubs are often promoted from untracked tiers, the note matters: the headline would otherwise flatter the league. If such clubs are too large a share of the roster (a threshold for section 3), the league is not rated.
+- A club with too few rated matches of its own (a threshold for section 3) is drawn as an open tick with no estimate. Until every eligible club has enough, the whole-table estimate, thirds, median, and position are withheld. The page may show a qualified figure labelled "Rated clubs only ({k} of {n})", never drawn on a shared scale or ranked. The last completed season's position belongs to a different roster and stays in history.
 - Missing results count against the fixtures played so far, not the full schedule. Results that are missing at the end of a completed season stay visible in the ledger and, above a threshold, make that season not rated.
 
 **Thirds, not a fixed top ten.** A fixed count covers different shares of leagues of different sizes ([METHODOLOGY.md](METHODOLOGY.md#what-a-league-rating-should-mean)). The top, middle, and bottom are the top, middle, and bottom thirds of the season's clubs by estimate; when a roster does not divide by three, the remainder goes to the middle third. This is a presentation rule and can change if the method evaluation shows a better summary.
@@ -156,6 +157,8 @@ There is no single list from 1 to N. The index is a chart with three registers.
 - **Regional.** One block per region, each with its own axis labelled with the region. A regional axis does not align with the worldwide one, and the drawing makes that obvious: it is offset and shorter, and its numbers are relative to the region.
 - **Domestic profiles.** An alphabetical register by country and tier. Each league gets a small strip centred on its own median with no shared axis numbers. Where the common axis would be, the row shows a hatched band: there is no common scale here.
 - **Not rated** sits in a short closing list naming what is missing.
+
+Leagues awaiting a fully rated roster sit in a closing group within their register. They show open ticks for the clubs without estimates and omit the whole-table marker and position range.
 
 Sorting never mixes registers. A domestic profile is never drawn below the last placed league, because position on the page would then read as strength.
 
@@ -355,7 +358,7 @@ Decision ownership for the project direction now sits with the design and direct
 | Prior-only positions | A position that would rest on priors (valuations, finances, reputation) rather than matches is withheld, not published as assumed. | Evaluation shows a prior adds information and readers can tell it apart. |
 | Headline | Whole-roster summary, every eligible club weighted equally; thirds and median shown beside it. Estimator open. | Method evaluation. |
 | Connections | Placement rests on match links, direct or through other leagues. Promotion and relegation continuity may inform ratings but cannot place a division alone. Friendlies, national teams, player moves, valuations, and finances are not links. See [what counts as a connection](#what-counts-as-a-connection). | Evaluation shows continuity predicts cross-tier results well enough to count, or the pilot shows the rule strands well-covered divisions. |
-| Seasons in progress | Profiles publish from the first round with an as-of date, season status, and wider intervals for clubs rated mainly from earlier seasons. Clubs with no rated matches are excluded with a visible note. See [seasons in progress](#seasons-in-progress). | Early-season estimates prove too unstable to publish; then show the last completed season until a threshold of rounds is reached. |
+| Seasons in progress | Profiles publish from the first round with an as-of date, season status, and wider intervals for clubs rated mainly from earlier seasons. Clubs without enough rated matches withhold the whole-table estimate and position; a labelled rated-clubs-only figure may be shown. See [seasons in progress](#seasons-in-progress). | Early-season estimates prove too unstable to publish. Delay the current-season view until a threshold of rounds is reached and keep the last completed season in history. |
 | History window | The ten most recent seasons completed before the data cutoff: 2016/17 to 2025/26 for August to May calendars, the matching ten calendar years elsewhere. Shorter where evidence is thinner, with gaps shown. | Source coverage. |
 | Freshness | Updated after confirmed results; no in-play ratings in the first release; the word "live" is not used. The latency target waits for measurement. | In-play becomes a funded, evidenced workstream. |
 | Data for the pilot | Openly licensed and public-domain inputs only, worked offline. Provider outreach waits until the pilot shows which gaps matter. | Pilot shows open data cannot support the panel. |
