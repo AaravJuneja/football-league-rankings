@@ -265,6 +265,8 @@ Report Elo's starting test result whatever the verdict. If Elo also passes, reco
 
 ### Milestone before fitting
 
+The [frozen input manifest](EXPERIMENT-INPUTS.md) records the source counts, season rosters, exceptions, and local file hashes.
+
 **"Method comparison: inputs frozen."** Commit the following before any fit:
 1. **Division membership.** The roster of each of the nine divisions for both seasons, with every entrant and leaver between 2024/25 and 2025/26. The tracked moves between divisions are recorded by name.
 2. **Identity map.** One identity per club across domestic files, the cup files, and the UEFA ledger. Commit the matching rules and counts. Aliases from CC0 sources may be listed. Aliases taken from rows with unresolved reuse rights stay in a local file, represented here by its SHA-256 and alias counts. Unresolved identities are listed by count and source.

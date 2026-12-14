@@ -144,6 +144,8 @@ Club totals, concentration and latest date use matches against a different pilot
 | Eredivisie | 2024/25 | 32 | 36 / 15 | 6 | Ajax, 18/68 (26.5%) | 2025-03-13 |
 | Eredivisie | 2025/26 | 26 | 40 / 22 | 6 | AZ, 18/66 (27.3%) | 2026-04-16 |
 
+The [method comparison input freeze](EXPERIMENT-INPUTS.md#fixtures-and-exclusions) identified additional fixtures completed on two dates in Serie A, Primeira Liga, Eredivisie, and Segunda. They remain in the inventory of recorded results but are excluded from that experiment under its pre-registered score rule.
+
 ### Remaining batches
 
 - **Batch 3, the Americas and Club World Cup: Not checked** in the batch inventory.
