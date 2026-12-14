@@ -13,7 +13,7 @@ Sections 2 and 3 run first on a pilot slice, using only openly licensed or publi
 | Purpose | Competitions |
 | --- | --- |
 | Cross-tier links and the La Liga case study | La Liga, Segunda, Primera Federación (both groups), Copa del Rey |
-| Ten-season history against the ClubElo reference | Premier League and Championship, with La Liga and Segunda |
+| Ten-season history against the ClubElo reference | Premier League and Championship, with La Liga and Segunda; FA Cup and EFL Cup as English cross-tier links |
 | UEFA network | Bundesliga, Serie A, Ligue 1, Primeira Liga, Eredivisie, and UEFA club competitions |
 | Bridge-rich regional case | MLS, Liga MX, 2025 Leagues Cup |
 | South America | Brasileirão Série A and B, Argentina's top flight, Libertadores and Sudamericana |
@@ -25,16 +25,30 @@ Seasons: the two most recent completed seasons for every pilot competition, plus
 
 Sequence:
 
-1. **Coverage and rights inventory.** For each pilot competition-season: source, licence and share-alike terms, expected versus scored fixtures, score semantics, identity problems, and the cross-league matches available as links. Record it in DATA.md.
-2. **Baseline methods offline.** A score-only rating baseline and a draw-aware pairwise model, compared on chronological holdouts, with the bridge-removal checks in section 3. Compare against ClubElo locally as a reference only, respecting its source break.
+1. **Coverage and rights inventory, in batches.** For each pilot competition-season: source, licence and share-alike terms, expected versus scored fixtures, score semantics, identity problems, and the match links available (direct, cross-tier, and continuity recorded separately). Work in the batches below and record each in a new `PILOT.md` under a dated heading; when a batch closes, carry settled source findings into DATA.md. Mark every cell with one status, so gaps are never silent:
+   - **Checked:** reconciled against an official record or a second independent source.
+   - **Partial:** some of the cell was reconciled; the note says which part.
+   - **Not found:** looked for and not available in an open source.
+   - **Not checked:** not yet examined.
+
+   | Batch | Scope |
+   | --- | --- |
+   | 1 | England tiers 1 and 2, FA Cup, EFL Cup; Spain tiers 1 and 2 and Copa del Rey. Ten seasons for the leagues, two for the cups. Primera Federación, two seasons. |
+   | 2 | Remaining UEFA top flights in the pilot and UEFA club competitions, two seasons. |
+   | 3 | MLS, Liga MX, 2025 Leagues Cup; Brazil Série A and B, Argentina's top flight, Libertadores and Sudamericana; 2025 Club World Cup. |
+   | 4 | J1, J2, Bhutan, AFC club competitions; Ghana and Kenya; New Zealand, Fiji, OFC competitions. |
+
+   A batch closes when every cell has a status, not when every cell is checked. Within a batch, take readily available evidence first and leave the rest marked rather than stalling on it.
+2. **Baseline methods offline.** May start on Batch 1 once it closes, for domestic and cross-tier questions; cross-region questions wait for Batches 2 and 3. A score-only rating baseline and a draw-aware pairwise model, compared on chronological holdouts, with the bridge-removal checks in section 3. Compare against ClubElo locally as a reference only, respecting its source break.
 3. **Evidence ledgers.** Fill the [evidence ledger](DESIGN.md#what-every-league-season-must-carry) for every pilot league-season and assign each a provisional state. At least one league should land in each state; if none land outside "placed worldwide", the thresholds are too loose.
 4. **Review.** Check the ledgers against DESIGN.md, then decide which provider gaps justify the outreach in section 2 and what capacity section 4 must size.
 
 ## 1. Define the eligible competitions and the question
 
 - Cover senior men's domestic leagues. Define how to handle regional divisions, split seasons, playoffs, multinational leagues, reserve and affiliate teams, expansion clubs, and amateur tiers.
-- Make the headline comparison about the entire league. Include all eligible clubs in the season roster and test ways of comparing their strength against common opposition. Show the spread and the top, middle, and bottom of each league in the detail. Leave headline aggregation and weighting open until the candidate methods have been evaluated. Domestic parity and financial resources are separate questions.
-- Compare daily, matchday, and confirmed-result freshness targets. Make the meaning of "live" explicit before evaluating requirements. In-play movement is a distinct candidate, with its own evidence requirements.
+- Make the headline comparison about the entire league. Include all eligible clubs in the season roster and test ways of comparing their strength against common opposition. Show the spread and the top, middle, and bottom of each league in the detail. Weighting is decided: every eligible club counts equally, with thirds and the median shown beside the headline. The estimator that produces the headline stays open until the candidate methods have been evaluated. Domestic parity and financial resources are separate questions.
+- Freshness is decided as updates after confirmed results, and the product does not use the word "live". Compare daily, matchday, and per-result publication against measured latency and capacity to set the target. In-play ratings are out of scope for the first release; any later in-play work needs its own evidence and decision.
+- Placement rests on match links, direct or through other leagues; promotion continuity cannot place a division alone. Seasons in progress are profiled from the first round with an as-of date. See [DESIGN.md](DESIGN.md#what-counts-as-a-connection) for both policies.
 
 **Decision gate:** document inclusion rules, reference date and roster membership, the meaning of a comparison, and when a position will be withheld. A reader must be able to distinguish insufficient evidence from a low rank. The publication states and their presentation are settled in [DESIGN.md](DESIGN.md#interface-vocabulary); the evidence thresholds for each state come from section 3, so this gate defines the states and section 3 sets where the lines fall.
 
@@ -87,6 +101,7 @@ Use the pattern seen in [doubletake's README](https://github.com/rexdotsh/double
 | Historical scope | About a decade of season-by-season analysis in the first comparison: 2016/17 to 2025/26 or the matching calendar years, with shorter histories where evidence is thinner. Current ratings remain in scope. |
 | Weak external evidence | Four publication states: placed worldwide, placed in a region (confederation by default), domestic profile, not rated. Positions shown as ranges. Positions that would rest only on priors are withheld. See [DESIGN.md](DESIGN.md#7-project-decisions-recorded-with-this-brief). |
 | Freshness | Updated after confirmed results; no in-play ratings in the first release; "live" is not used. Latency target open, pending measurement. |
+| Connections and seasons in progress | Placement rests on direct or indirect match links; continuity alone cannot place a division. Seasons in progress are profiled from the first round with an as-of date. Thresholds open. |
 | Use and identity | Noncommercial first release. Working name Soundings, not cleared; a clearance desk check precedes any public use. |
 | Pilot inputs | Openly licensed and public-domain data, offline. Provider contact deferred until the pilot and separately authorized. |
 | Third-party ratings | Local validation and research citation only; not republished in the product without permission. |

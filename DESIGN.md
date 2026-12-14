@@ -75,10 +75,15 @@ The metaphor lives in the name and the drawing. Interface copy stays plain.
 
 State sentences, written once and reused everywhere:
 
-- **Placed worldwide.** Enough matches link this league's clubs to leagues in other regions.
-- **Placed in {region}.** Matches link it to other leagues in {region}, but too few reach beyond it for a worldwide position.
-- **Domestic profile.** Its results show how its clubs compare with each other. Too few matches against other leagues to place it.
-- **Not rated for {season}.** {scored} of {expected} fixtures have confirmed results. A profile needs a complete season.
+- **Placed worldwide.** Match results connect this league to leagues in other regions, directly or through other leagues, strongly enough to place it.
+- **Placed in {region}.** Match results connect it to other leagues in {region}, but the links beyond {region} are too thin for a worldwide position.
+- **Domestic profile.** Its results show how its clubs compare with each other. The match results connecting it to other leagues are too thin to place it.
+- **Not rated for {season} as of {date}.** Followed by exactly one reason:
+  - {missing} of {played} played fixtures have no confirmed result.
+  - {n} of {clubs} clubs have too few rated matches.
+  - The season's club list is not confirmed.
+
+An in-progress season adds one line under its state sentence: **{season} so far: {played} of {scheduled} fixtures played.** While most of a league's clubs are rated mainly from earlier seasons, it adds: **Early-season estimates lean on last season's results.** "Too thin" and "too few" are set by the thresholds in [PLAN.md section 3](PLAN.md#3-audit-external-links-and-compare-methods); the copy never states a number the method has not fixed.
 
 Empty and error states give direction in the product's voice: "No confirmed results since 3 May. The next fixture is 10 May." Errors do not apologize.
 
@@ -90,15 +95,47 @@ This is the **evidence ledger**. It is the contract between method and design: a
 
 | Group | Fields |
 | --- | --- |
-| Identity | Competition, tier, group or conference if split, season label, calendar type, roster basis (completed-season membership), observation cutoff date. |
-| State | Placed worldwide, placed in a region, domestic profile, or not rated. Region name where relevant. |
+| Identity | Competition, tier, group or conference if split, season label, calendar type, roster basis (completed-season membership, or current membership on the as-of date), observation cutoff or as-of date. |
+| Season status | Completed or in progress; played versus scheduled fixtures; share of each club's rated matches that come from earlier seasons or another division; clubs new to the data. |
+| State | Placed worldwide, placed in a region, domestic profile, or not rated. Region name where relevant; for not rated, the single reason. |
 | Position | Rank range within the scope of the state, never a bare ordinal; the estimated gap to named neighbours. |
 | Whole table | Whole-roster estimate with interval; top, middle, and bottom thirds; median; spread; every club's estimate with interval. |
-| Domestic evidence | Scored versus expected fixtures; awarded, abandoned, and corrected results; playoff and regular-season denominators kept apart. |
-| External evidence | Matches against other leagues in the rating window; number of distinct opponent leagues; number of own clubs involved; share of that evidence from the single largest contributing club; date of the latest external match; how far the rank range moves when the largest bridge club or tournament is removed. |
+| Domestic evidence | Scored versus expected fixtures (versus played fixtures for a season in progress); awarded, abandoned, and corrected results; playoff and regular-season denominators kept apart. |
+| Connections | Direct matches against other leagues in the rating window; leagues reached only through intermediate leagues and the number of steps; cross-tier cup matches; promotion and relegation continuity, recorded separately; number of distinct opponent leagues and of own clubs involved; share of the match links from the single largest contributing club; date of the latest match link; how far the rank range moves when the largest bridge club or tournament is removed. |
 | Provenance | Sources, source vintage, archived or reconstructed, model and input versions. |
 | Freshness | Latest confirmed result included, latest rating revision, and the reason for the most recent movement: a match, a correction, a membership change, another league's result, or a method revision. |
 | Breaks | Format changes, source changes, and model changes that interrupt the history. |
+
+Which fields each state shows. "Own scale" means relative to the league's own median, with no axis shared with any other league. "Withheld" means the method may compute it internally, but it is never published for that state.
+
+| Group | Placed worldwide | Placed in a region | Domestic profile | Not rated |
+| --- | --- | --- | --- | --- |
+| Identity, season status, provenance, freshness | Shown | Shown | Shown | Shown |
+| State | Shown | Shown, with region | Shown | Shown, with reason |
+| Position | Worldwide rank range and gaps | Regional rank range and gaps | Withheld | Withheld |
+| Whole table | Common scale | Regional scale | Own scale | Withheld |
+| Domestic evidence | Shown | Shown | Shown | Shown; it usually explains the state |
+| Connections | Shown in full | Shown in full, plus what is missing for a worldwide position | Whatever links exist, framed as "what would place it" | Shown if any exist |
+| Breaks | Where history exists | Where history exists | Where history exists | Where history exists |
+
+### What counts as a connection
+
+The [comparison network](METHODOLOGY.md#how-leagues-are-connected) has several kinds of link, and they are not equal.
+
+- **Direct match links:** official competitive matches between clubs from the two leagues, including continental, intercontinental, cross-border, and cross-tier cup matches.
+- **Indirect match links:** chains of such matches through other leagues. They count toward placement. The ledger reports how many steps they take and how concentrated they are, because a long or single-club chain is where a sparse link can dominate the error.
+- **Promotion and relegation continuity:** a club carrying its rating from one division to another. The rating model may use it, since a club's rating follows the club, but it cannot place a division on its own: squads change between seasons. A division whose only links are clubs changing tier gets a domestic profile.
+- **Not connections:** friendlies, national-team results, player moves, valuations, and finances. They may be studied as features under [METHODOLOGY.md](METHODOLOGY.md#candidate-methods), not used as links for placement.
+
+How thin is too thin is a threshold for the method evaluation. The policy fixed here is only which kinds of evidence can meet it: match links, direct or indirect.
+
+### Seasons in progress
+
+Ratings are continuous through a season, so a league's profile is published from the first round rather than waiting for the season to end. Each published view has one as-of date. A league that is mid-season, between seasons, or missing rounds on that date says so in its season status. Completed seasons use the completed-season roster at the observation cutoff and become the history.
+
+- A club rated mainly from earlier seasons or another division is drawn with its wider interval, and the whole-table interval widens with it.
+- A club new to the data, with no rated matches, is drawn as an open tick with no estimate. Until it has played, the whole-table figure, thirds, and median are computed without it and carry an overprint note: "Excludes {n} clubs new to the data." Because excluded clubs are often promoted from untracked tiers, the note matters: the headline would otherwise flatter the league. If such clubs are too large a share of the roster (a threshold for section 3), the league is not rated.
+- Missing results count against the fixtures played so far, not the full schedule. Results that are missing at the end of a completed season stay visible in the ledger and, above a threshold, make that season not rated.
 
 **Thirds, not a fixed top ten.** A fixed count covers different shares of leagues of different sizes ([METHODOLOGY.md](METHODOLOGY.md#what-a-league-rating-should-mean)). The top, middle, and bottom are the top, middle, and bottom thirds of the season's clubs by estimate; when a roster does not divide by three, the remainder goes to the middle third. This is a presentation rule and can change if the method evaluation shows a better summary.
 
@@ -134,9 +171,10 @@ These wireframes show structure. Where a value would be a project estimate it is
 Soundings                                   Leagues   Method   Data   Disputes
 
 A league is as strong as its whole table. We rate every club from confirmed
-results, then compare leagues only where their clubs have played each other.
+results, then place leagues only as far as match results connect them.
 
-Order by  (whole table) top third  middle third  bottom third     Season 2025/26
+Order by  (whole table) top third  middle third  bottom third
+Season    (2026/27 so far, as of [date])  completed seasons v
 
 PLACED WORLDWIDE                                   common scale, weaker  >  stronger
 [range]  League A   |  ı ıı ı|ı ıı ı ı|ıı ı  ı   |  [====o====]
@@ -150,11 +188,11 @@ DOMESTIC PROFILES                  each drawn around its own median, no common s
    League E (Country, tier 1)    ı ı|ıı ı ı|ı ı     ////////////////////////////
    League F (Country, tier 2)   ı  ı|ı ıı ı|ı  ı    ////////////////////////////
 
-NOT RATED FOR 2025/26
-   League G: 212 of 240 fixtures confirmed. A profile needs a complete season.
+NOT RATED FOR 2026/27 AS OF [DATE]
+   League G: [missing] of [played] played fixtures have no confirmed result.
 ```
 
-Register headings stay in sentence case in the build; the capitals above are a wireframe convention only. `ı` marks a club, `|` brackets the thirds, `o` is the whole-table estimate, `=` its interval, `/` the no-common-scale hatch.
+Register headings stay in sentence case in the build; the capitals above are a wireframe convention only. `ı` marks a club, `|` brackets the thirds, `o` is the whole-table estimate, `=` its interval, `/` the no-common-scale hatch. A row whose league is between seasons or missing rounds on the as-of date carries its season status after the name.
 
 ### League-season page, desktop
 
@@ -173,8 +211,10 @@ The whole table
   Whole table [est] ([interval])   Median [est]   Spread [est]
 
 Position          [range] among [scope]
-Evidence          380 of 380 fixtures confirmed. [n] matches against [k]
-                  other leagues; [share]% from one club. Latest [date].
+Evidence          380 of 380 fixtures confirmed.
+Connections       [n] direct matches against [k] other leagues; [j] more
+                  leagues reached through others. [share]% of match links
+                  from one club. Latest [date].
 
 Reference only: ClubElo ratings, not Soundings estimates
                   Highest   Median    Mean of lowest three   Lowest
@@ -207,15 +247,15 @@ In the build the break is a real gap in any line or dot plot, with the magenta b
 [League], [season]                                    Tier 1, [country], [n] clubs
 
 Domestic profile. Its results show how its clubs compare with each other.
-Too few matches against other leagues to place it.
+The match results connecting it to other leagues are too thin to place it.
 
 The whole table, around its own median
   ı   ı  ı|ı  ı ı ı|ı ı    ı
   [unit]: expected result against the league's median club
 
 What would place it
-  [n] matches against other leagues in the window, all involving [club].
-  A position needs links from more than one club; see Method.
+  [n] direct matches against other leagues in the window, [share]% of them
+  involving [club]. Latest [date]. How placement is decided: see Method.
 ```
 
 The "what would place it" block turns the missing position into information. Bhutan is the kind of case it is for: the research records one AFC Challenge League draw, Paro 3-3 Abdysh-Ata ([METHODOLOGY.md](METHODOLOGY.md#how-leagues-are-connected)). Whether Bhutan ends up domestic or regional is for the pilot to decide, not this brief.
@@ -314,6 +354,8 @@ Decision ownership for the project direction now sits with the design and direct
 | Regions | Confederations by default. AFC East and West, or other subdivisions, only if the comparison network says so. | Network audit. |
 | Prior-only positions | A position that would rest on priors (valuations, finances, reputation) rather than matches is withheld, not published as assumed. | Evaluation shows a prior adds information and readers can tell it apart. |
 | Headline | Whole-roster summary, every eligible club weighted equally; thirds and median shown beside it. Estimator open. | Method evaluation. |
+| Connections | Placement rests on match links, direct or through other leagues. Promotion and relegation continuity may inform ratings but cannot place a division alone. Friendlies, national teams, player moves, valuations, and finances are not links. See [what counts as a connection](#what-counts-as-a-connection). | Evaluation shows continuity predicts cross-tier results well enough to count, or the pilot shows the rule strands well-covered divisions. |
+| Seasons in progress | Profiles publish from the first round with an as-of date, season status, and wider intervals for clubs rated mainly from earlier seasons. Clubs with no rated matches are excluded with a visible note. See [seasons in progress](#seasons-in-progress). | Early-season estimates prove too unstable to publish; then show the last completed season until a threshold of rounds is reached. |
 | History window | The ten most recent seasons completed before the data cutoff: 2016/17 to 2025/26 for August to May calendars, the matching ten calendar years elsewhere. Shorter where evidence is thinner, with gaps shown. | Source coverage. |
 | Freshness | Updated after confirmed results; no in-play ratings in the first release; the word "live" is not used. The latency target waits for measurement. | In-play becomes a funded, evidenced workstream. |
 | Data for the pilot | Openly licensed and public-domain inputs only, worked offline. Provider outreach waits until the pilot shows which gaps matter. | Pilot shows open data cannot support the panel. |
@@ -321,7 +363,7 @@ Decision ownership for the project direction now sits with the design and direct
 | Use | Noncommercial first release: no ads, paid tier, or sponsorship. This keeps the narrower data terms and free hosts in reach. | A deliberate later decision with a rights review. |
 | Publication architecture | Fit offline, publish precomputed static files; host chosen later from HOSTING.md by measured capacity. | Capacity sizing fails for the cadence. |
 
-Still pending evidence: eligible competition list, thresholds for each state, the estimator and its display unit (the design asks for an expected-result unit against a reference club rather than raw rating points, because displayed scales shift with transformations; see [RANKING-SYSTEMS.md, Opta](RANKING-SYSTEMS.md#opta-power-rankings)), latency target, provider, host, and licences for code and published data. Share-alike inputs such as the CC BY-SA Argentina data in [DATA.md](DATA.md#open-data-repositories) may constrain the licence of derived data and must be resolved before any public data release.
+Still pending evidence: eligible competition list, thresholds for each state (connection strength, missing results, clubs new to the data), the estimator and its display unit (the design asks for an expected-result unit against a reference club rather than raw rating points, because displayed scales shift with transformations; see [RANKING-SYSTEMS.md, Opta](RANKING-SYSTEMS.md#opta-power-rankings)), latency target, provider, host, and licences for code and published data. Share-alike inputs such as the CC BY-SA Argentina data in [DATA.md](DATA.md#open-data-repositories) may constrain the licence of derived data and must be resolved before any public data release.
 
 ## 8. The central tension
 
