@@ -11,6 +11,7 @@ Research for a public comparison of entire domestic men's football leagues, with
 | [DESIGN.md](DESIGN.md) | Working identity, how weak evidence is shown, the evidence each league-season must carry, visual direction, and the project decisions taken so far. |
 | [FINDINGS.md](FINDINGS.md) | Phase 1 conclusions in the original A to P order, including La Liga, the peer leagues, and the global comparison problem. |
 | [PLAN.md](PLAN.md) | The outstanding research, the evidence needed to close each decision, and the public documentation commitments. |
+| [PILOT.md](PILOT.md) | Competition-season coverage, source rights, and match links checked in the offline pilot. |
 | [DATA.md](DATA.md) | Provider terms, public records, coverage checks, open datasets, and ten separate sourcing assessments. |
 | [METHODOLOGY.md](METHODOLOGY.md) | Candidate ratings, what can be compared, uncertainty, and the evaluation and freshness questions. |
 | [RANKING-SYSTEMS.md](RANKING-SYSTEMS.md) | How existing rankings calculate scores, link leagues, and handle historical comparisons. |

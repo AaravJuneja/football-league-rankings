@@ -23,6 +23,8 @@ Marketing claims about live refresh and uptime describe the provider's service, 
 
 ## Competition-season checks
 
+The [England and Spain pilot inventory](PILOT.md#batch-1-england-and-spain-14-december-2026) extends these Phase 1 samples. Pinned OpenFootball country files cover all ten Premier League, Championship, and La Liga regular seasons when counting recorded scores and identified awards separately. Football Charts v2026.10 fills the two recent Segunda regular-season gaps and covers both recent Primera Federación groups after resolving duplicate club aliases. The 2024/25 Copa del Rey yielded 15 matches between Primera Federación clubs and the top two tiers. Cup and league play-off coverage is materially thinner than regular-season coverage. See the inventory for exact denominators, score semantics, and limits on reuse.
+
 | Slice | Observed records | What was not established |
 | --- | --- | --- |
 | **European top divisions** | Counts in [OpenFootball 2024/25](https://github.com/openfootball/football.json/tree/master/2024-25): 380/380 finished scores for both England and Spain, 306/306 for Germany and France, 370/380 for Italy. All ten unscored Serie A entries were in its final round. | Score presence does not settle awards, changes, portability, or every data field. |
