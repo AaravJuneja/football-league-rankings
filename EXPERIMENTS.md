@@ -281,3 +281,86 @@ After that commit, the parent runs the primary, sensitivity, starting-shift, and
 - **Verdict 3:** audit 2023/24 domestic and UEFA results for the five newer divisions before Batch 3.
 - **Verdict 4:** record why, and carry both candidates into Batch 3.
 - **Verdict 2:** resolve the exclusions or identities and rerun without changing any rule above.
+
+### League-effects comparison results, 14 December 2026
+
+**Verdict: Elo stays the baseline (verdict 4).** The league-effect model passed the starting test in all nine divisions and had lower mean log loss on both holdouts. The upper ends of the paired 90% intervals exceeded the pre-registered margins: **+0.015 and +0.022** on UEFA matches against a +0.01 limit, and **+0.060** on cups against a +0.03 limit. The cup bias gate passed. Carry both candidates into Batch 3. This verdict concerns a forecast comparison on these matches; neither candidate is ready for league placement.
+
+#### Held-out and domestic forecasts
+
+Entries show **Elo / league effects / base rate**. The base rate uses 2024/25 domestic frequencies pooled across countries for U and by country for C and domestic matches. Neutral references split the win and loss frequency equally. Log-loss differences are league effects minus Elo, with paired 90% intervals. The match bootstrap preserves the two country counts in C.
+
+| Set | Matches | Log loss | Brier score | Ranked probability score | Log-loss difference | Match interval | League-pair interval |
+| --- | ---: | --- | --- | --- | ---: | --- | --- |
+| U: UEFA | 161 | 0.9746 / 0.9465 / 1.0213 | 0.5855 / 0.5613 / 0.6140 | 0.2293 / 0.2161 / 0.2374 | -0.0281 | -0.0700 to +0.0154 | -0.0744 to +0.0219 |
+| C: domestic cups | 40 | 1.0222 / 0.9587 / 1.1158 | 0.6031 / 0.5647 / 0.6802 | 0.2123 / 0.1957 / 0.2519 | -0.0635 | -0.1757 to +0.0598 | |
+| Domestic check | 3,373 | 1.0279 / 1.0157 / 1.0743 | 0.6153 / 0.6080 / 0.6499 | 0.2125 / 0.2090 / 0.2294 | -0.0122 | | |
+
+The domestic difference is below the 0.02 implementation threshold. In C, observed minus expected tier 1 points share was **+0.137** for Elo (+0.035 to +0.235) and **-0.058** for the league-effect model (-0.160 to +0.041). On U, per-league bias flags are descriptive because the same matches feed two leagues' summaries:
+
+| League | U matches | Elo bias | League-effect bias |
+| --- | ---: | ---: | ---: |
+| Premier League | 70 | +0.175 | +0.039 |
+| La Liga | 56 | -0.046 | -0.024 |
+| Bundesliga | 51 | +0.054 | +0.153 |
+| Serie A | 37 | -0.083 | -0.130 |
+| Ligue 1 | 48 | -0.050 | -0.082 |
+| Primeira Liga | 34 | +0.015 | +0.136 |
+| Eredivisie | 26 | -0.288 | -0.194 |
+
+#### Starting assumptions and bridge removals
+
+Each cell shows the residual in the shifted division's relative strength in Elo-equivalent points **on 1 July 2025 / at the Monday snapshot for the last U target**. The start test threshold is 25 at the July checkpoint. The Elo residuals stay fixed after the checkpoint because the 2025/26 primary run takes updates only from matches within each division, including the same-division UEFA matches. With fixed rosters, those Elo transfers preserve the division means.
+
+| Division shifted by +200 | Elo, K 20 | League effects | Elo, K 40 |
+| --- | ---: | ---: | ---: |
+| Premier League | 149.3 / 149.3 | 5.4 / 5.3 | 135.6 / 135.6 |
+| Championship | 166.8 / 166.8 | 9.8 / 7.8 | 162.7 / 162.7 |
+| La Liga | 152.3 / 152.3 | 5.9 / 5.8 | 140.6 / 140.6 |
+| Segunda | 167.4 / 167.4 | 11.1 / 8.8 | 165.8 / 165.8 |
+| Bundesliga | 186.9 / 186.9 | 8.8 / 8.7 | 175.5 / 175.5 |
+| Serie A | 185.2 / 185.2 | 6.3 / 6.2 | 172.6 / 172.6 |
+| Ligue 1 | 188.0 / 188.0 | 8.6 / 8.4 | 178.1 / 178.1 |
+| Primeira Liga | 191.8 / 191.8 | 11.2 / 11.1 | 185.1 / 185.1 |
+| Eredivisie | 190.7 / 190.7 | 11.2 / 11.1 | 182.9 / 182.9 |
+
+The league-effect model's estimates were more sensitive to removing observed links. Dropping the 20 ties involving the two Eredivisie bridge clubs moved its effect by **-105.5** relative to the other divisions. Removing the Champions League moved six divisions beyond 50 points in absolute terms. Removing the Europa League moved the Eredivisie by **+63.5**. Elo moved at most **4.1** in any bridge removal and retained most of the imposed starting shift, so its small movements do not show strong anchoring.
+
+Each cell below is the signed change at the July checkpoint, **Elo / league effects** in Elo-equivalent points. `PL`, `CH`, `LL`, `SE`, `BL`, `SA`, `L1`, `PT`, and `NL` correspond to the division order in the start table. The removal inputs are in the [frozen manifest](EXPERIMENT-INPUTS.md#bridge-exclusions-for-sensitivity-runs).
+
+| Bridge removed | PL | CH | LL | SE | BL | SA | L1 | PT | NL |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Premier League club | -1.9 / -8.4 | -0.2 / -8.3 | +1.4 / +15.5 | 0.0 / +15.0 | 0.0 / -2.2 | -0.3 / -5.2 | -0.3 / -10.5 | +0.8 / +7.9 | +0.4 / -3.8 |
+| Championship clubs | 0.0 / +1.6 | 0.0 / -19.0 | 0.0 / +2.6 | 0.0 / +2.4 | 0.0 / +2.4 | 0.0 / +2.6 | 0.0 / +2.7 | 0.0 / +2.2 | 0.0 / +2.4 |
+| La Liga club | 0.0 / -1.2 | 0.0 / -0.6 | -1.8 / -20.5 | -0.1 / -19.4 | +0.5 / +10.6 | -0.1 / +0.7 | -0.1 / -2.4 | +1.8 / +31.7 | 0.0 / +1.1 |
+| Segunda clubs | 0.0 / +0.3 | 0.0 / -0.1 | -0.2 / +0.4 | +0.2 / +1.8 | 0.0 / -0.9 | 0.0 / 0.0 | 0.0 / -0.3 | 0.0 / -0.6 | 0.0 / -0.5 |
+| Bundesliga club | 0.0 / -0.1 | 0.0 / 0.0 | -0.4 / -2.3 | -0.1 / -2.2 | -0.8 / -20.8 | -0.4 / -3.2 | +0.8 / +12.8 | +0.9 / +15.5 | 0.0 / +0.3 |
+| Serie A club | +0.4 / +6.4 | 0.0 / +7.2 | 0.0 / -2.3 | 0.0 / -1.8 | +0.4 / -5.0 | -1.7 / -13.9 | -0.2 / -3.6 | 0.0 / -3.0 | +1.0 / +15.9 |
+| Ligue 1 club | +0.7 / +19.9 | 0.0 / +18.1 | -0.3 / -7.3 | 0.0 / -7.6 | +0.1 / -5.1 | +0.5 / +7.1 | -1.0 / -15.4 | 0.0 / -2.2 | -0.1 / -7.6 |
+| Primeira Liga club | 0.0 / +3.7 | 0.0 / +3.1 | -1.1 / -8.0 | 0.0 / -7.8 | -0.6 / -5.4 | +0.3 / +6.5 | +1.1 / +22.9 | +0.9 / -4.8 | -0.6 / -10.1 |
+| Eredivisie clubs | +0.2 / +19.9 | 0.0 / +19.7 | +0.7 / +19.4 | +0.1 / +19.1 | -0.2 / +3.7 | -0.7 / +6.7 | -1.2 / -1.6 | +0.5 / +18.8 | +0.5 / -105.5 |
+| Champions League | -3.4 / +58.2 | -0.4 / +53.4 | -0.2 / +26.7 | 0.0 / +24.7 | +2.6 / -57.7 | -0.4 / +56.0 | -1.4 / -99.6 | +2.6 / +41.5 | +0.5 / -103.4 |
+| Europa League | -4.1 / -34.3 | -0.2 / -30.1 | +1.0 / -6.2 | -0.1 / -4.6 | +1.9 / +12.9 | -3.6 / -23.0 | +0.3 / +22.6 | +0.6 / -0.8 | +4.1 / +63.5 |
+| Conference League | -1.0 / -7.8 | -0.1 / -7.1 | +0.1 / +3.3 | 0.0 / +3.5 | +0.6 / +5.0 | -0.2 / +3.9 | 0.0 / -0.2 | +0.6 / -1.0 | 0.0 / +0.6 |
+
+#### Sensitivity runs
+
+- **Elo with K 40.** Log loss was 0.9788 on U, 1.0136 on C, and 1.0234 domestically. Its tier 1 cup bias was +0.129 (+0.028 to +0.226). Recalibration and faster updating left all nine divisions above the 25-point starting threshold.
+- **Outside opponents.** Adding 486 matches lowered U log loss from 0.9746 to 0.9523 for Elo and from 0.9465 to 0.9141 for the league-effect model. The larger run adds 2025/26 cross-league results before target dates, so this comparison measures the combined effect of the extra evidence and its timing. It does not change the primary verdict.
+- **Venue.** The nominal-home-only results keep 158 UEFA and 39 cup targets. The league-effect log-loss differences are -0.0221 on U (-0.0645 to +0.0212, or -0.0675 to +0.0258 by league pair) and -0.0558 on C (-0.1710 to +0.0720). The forecast margins still fail.
+
+Adding outside opponents moved relative strengths by the following amounts in Elo-equivalent points. The late snapshot is 25 May 2026, the Monday of the last U target's week.
+
+| Division | Elo, July / late | League effects, July / late |
+| --- | ---: | ---: |
+| Premier League | +6.2 / +9.8 | +23.8 / +11.4 |
+| Championship | -4.4 / -6.1 | +22.9 / +11.9 |
+| La Liga | +2.2 / +3.0 | -0.6 / +2.9 |
+| Segunda | -4.5 / -6.2 | -1.0 / +2.8 |
+| Bundesliga | +5.3 / +6.7 | +39.1 / +52.2 |
+| Serie A | -1.0 / +0.9 | -42.1 / -37.1 |
+| Ligue 1 | -2.9 / -2.2 | -39.6 / -46.3 |
+| Primeira Liga | +0.9 / -0.1 | +14.1 / +30.4 |
+| Eredivisie | -1.8 / -5.8 | -16.5 / -28.2 |
+
+**Verification.** Fitting used SciPy 1.18.1 and NumPy 2.5.5 after the input-freeze commit (`8b50d49`). All fits converged, the analytic gradient matched a finite-difference check, and all daily Elo updates conserved points. Replacing all 201 target outcomes and replaying both models left every target forecast identical. The match-level inputs and implementation used for this offline diagnostic stay local.
