@@ -4,7 +4,7 @@ Research for a public comparison of entire domestic men's football leagues, with
 
 **Status:** Phase 1 research complete as of 14 December 2026. A results-based ranking is feasible for well-connected leagues. A complete domestic season can establish how clubs compare within a league while leaving the league's global position uncertain. No data provider, rating formula, stack, or host has been selected.
 
-**Next:** an offline pilot on openly licensed data across a small panel chosen to exercise every publication state. The direction, working name (Soundings, not cleared), and presentation rules are in [DESIGN.md](DESIGN.md); the pilot is in [PLAN.md](PLAN.md#direction-decided-14-december-2026).
+**Next:** freeze the inputs for the [offline comparison of Elo and a model with explicit league effects](EXPERIMENTS.md#league-effects-versus-elo-pre-registration-14-december-2026). The [England, Spain, and UEFA inventories](PILOT.md) are complete, with remaining gaps marked. The direction, working name (Soundings, not cleared), and presentation rules are in [DESIGN.md](DESIGN.md).
 
 | Document | What it covers |
 | --- | --- |

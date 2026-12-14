@@ -119,3 +119,163 @@ The England improvement from ten earlier EFL Cup ties was small and its paired i
 **Verification.** Fitting used SciPy 1.18.1 and NumPy 2.5.5 after the pre-registration commit (`3e27b3e`). The replay checked that the held-out targets were identical across arms and that removing the targets from the input entirely left every domestic prediction unchanged. Spain's cup predictions matched exactly. Every daily batch conserved the Elo points of the clubs that played. The diagnostic used 27 of 27 frozen cup targets and met the domestic-loss check in both countries.
 
 **Decision after Stage 1.** Close Stage 2 as a route to changing the continuity policy. Keep the 2025/26 cross-tier cup matches as an untouched modeling holdout for the next method comparison. A future continuity test requires a new pre-registration and different evidence or a different model. Compare plain Elo with a model that estimates explicit league or tier effects from direct matches. Test each candidate under shifted starting ratings and verify that the first published season has enough prehistory to limit starting-value effects. The Stage 1 residuals show why that check matters; they do not establish a fixed warm-up length.
+
+## League effects versus Elo: pre-registration, 14 December 2026
+
+**Question.** With the same audited inputs, including direct matches between divisions, does a model with explicit division strengths predict held-out matches between divisions at least as well as plain Elo while depending less on its starting assumptions? This compares two candidates on one European panel. It does not select a production estimator, set publication thresholds, or produce league positions.
+
+### Panel, window, and inputs
+
+- **Divisions.** The nine audited divisions: Premier League, Championship, La Liga, Segunda, Bundesliga, Serie A, Ligue 1, Primeira Liga, and Eredivisie. Primera Federación stays out: its 2025/26 cup matches against the top two tiers remain reserved and unfitted for a later tier-3 test.
+- **Window.** Both models start on 1 July 2024 and use 2024/25 and 2025/26 only. Five of the nine divisions have two audited seasons, so the panel uses the same window for all nine. The earlier English and Spanish seasons are not used, so no division has more prehistory than another.
+- **Domestic inputs.** Regular-season matches in all nine divisions for both seasons, using the pinned sources and fixes recorded in [PILOT.md](PILOT.md) and the Stage 1 manifest above. Exclude play-offs, awards, and matches not played to completion in one sitting. This excludes Montpellier versus Saint-Étienne and Nantes versus Toulouse, both ended early, and NAC Breda versus Heerenveen, which finished the next day. Exclude [Union Berlin versus Bochum](https://www.bundesliga.com/en/bundesliga/news/dfb-rules-in-favour-of-bochum-win-union-berlin-lighter-hit-player-appeal-30346): the teams played out the final minutes without attacking and the result was later awarded.
+- **Cup inputs.** The 37 verified 2024/25 tier 1 versus tier 2 cup matches in the Stage 1 manifest (10 EFL Cup, 16 FA Cup, 11 Copa del Rey). No other cup match is an input.
+- **UEFA inputs.** From the local Batch 2 ledger: the 153 matches in 2024/25 between clubs from two different pilot leagues, plus the 15 matches between clubs from the same pilot league in either season. Matches between pilot leagues in 2025/26 are targets, never inputs.
+- **Clubs outside the panel.** The primary run excludes every match against a club outside the nine divisions. One sensitivity run, described below, adds them.
+- **Rows that stay local.** The Batch 2 ledger includes CC BY-SA 4.0 adapted rows, and target set C is built from offline verification sources. Both are used offline only. Any club-name alias drawn from those rows, where reuse rights are unresolved, also stays local. This document reports aggregate diagnostics, matching rules, counts, and file hashes, never those rows.
+
+### Targets, frozen before any fit
+
+- **Target set U.** The 161 matches in 2025/26 between clubs from two different pilot top flights, including qualifiers. In that set, 158 rows have nominal home venues and three are UEFA finals at neutral grounds.
+- **Target set C.** All 2025/26 tier 1 versus tier 2 cup matches in England and Spain: the FA Cup proper, the EFL Cup, and Copa del Rey matches between La Liga and Segunda. The Batch 1 counts were 17, 8, and 15, for 40 in total. The list is a normalized join of RSSSF and Wikipedia records, which are offline verification sources under [Inputs and reuse](PILOT.md#inputs-and-reuse), so its rows stay local like the UEFA rows.
+- **Outcome.** Every target is scored as a 90-minute win, draw, or loss for the home side.
+  - A one-leg tie that went to extra time or kicks counts as a draw at 90 minutes. This includes EFL Cup rounds that go straight to kicks.
+  - A second leg that went to extra time needs its own verified 90-minute score. Check the ledger's separately recorded regulation score for any such leg before including it.
+  - A target whose outcome cannot be established under these rules is excluded, with a reason.
+- **Venue.** Finals, and rows flagged as relocated or neutral, get no home advantage. Every other target uses the nominal home side "by format".
+- **Targets never update either model.** Both models make each forecast without any target result, in either target set.
+
+### Models
+
+**Elo baseline (E).** Use the Stage 1 Elo formula, with every club in the nine divisions in one pool.
+- Every club starts at 1,500 on 1 July 2024.
+- A club entering a division in 2025/26 from outside the nine takes the mean end-of-season rating of the clubs that left that division for outside the nine. Clubs moving between tracked divisions keep their ratings.
+- `K = 20`. Home advantage is 60 Elo points for every match with a nominal home side and 0 at a neutral ground. Both are fixed in advance; nothing is tuned.
+- Convert rating differences to probabilities with the Stage 1 symmetric ordered logit:
+  - Fit one domestic `β, t` pair per country.
+  - Fit one pooled pair for UEFA and cup matches.
+  - Fit them on Monday-snapshot forecasts (see the shared schedule) of input matches dated 1 January to 30 June 2025, then freeze them before 2025/26.
+
+**League-effect model (L).** A draw-aware pairwise model with a strength for each club in each season and an explicit strength for each division, fitted by penalized maximum likelihood (a posterior mode).
+- For a match between home club `a` and away club `b` in season `y`:
+  - `η = s(a,y) − s(b,y) + h(g)`, where `h(g)` is zero at a neutral ground.
+  - `P(home) = logistic(η − t(k))`, `P(away) = logistic(−η − t(k))`, and `P(draw) = 1 − P(home) − P(away)`.
+- Home-advantage groups `g`:
+  - domestic league matches, one per country;
+  - UEFA matches, one shared group.
+  - Cup matches use their country's domestic league home advantage, not a separate group. Spain's eleven 2024/25 cup inputs were all hosted by the second-tier club, so a free cup home advantage would absorb the tier gap the cups are meant to measure.
+- Draw groups `k`: domestic league matches, one per country; and one shared group for UEFA and cup matches.
+- `h` is unpenalized. `t` is positive and unpenalized.
+- **Minimum data per group.** Every home-advantage and draw group must have at least 30 input matches at every fit date in every run, including bridge removals. The input manifest confirms this for the primary run. If a removal run leaves a group below 30, fix that group's parameter at its value from the primary fit at the same date, and record it.
+- Gaussian penalties, in logit units. They are fixed in advance and not tuned.
+  - **Club within division:** `s(c,y)` around `D(d,y)`, where `d` is the club's division in season `y`. Standard deviation `τ = 0.60`.
+  - **Club between seasons:** for a club present in both seasons, wherever it plays, `s(c,2025)` around `s(c,2024)`, standard deviation `σ = 0.35`. This is the continuity link. It informs the estimate but is never the only link to a division: every top flight has direct UEFA matches with the other six, and each second tier has direct cup matches with its own top flight.
+  - **Division prior:** `D(d,2024)` around `m(d)`, standard deviation `τ_D = 1.50`. The prior is deliberately weak, and `m(d) = 0` in the primary run.
+  - **Division between seasons:** `D(d,2025)` around `D(d,2024)`, standard deviation `σ_D = 0.15`.
+  - **Entrants:** a club entering a division in 2025/26 from outside the nine has prior mean `D(d,2025)` plus `ē(d)`, the mean 2024/25 deviation `s(c,2024) − D(d,2024)` of the clubs that left division `d` for outside the nine. `ē(d)` is a function of the fitted parameters, not a fixed number. If a division has entrants but no such leavers, `ē(d) = 0`.
+  - **Which rule applies.** The two rules never both apply to one club. A club with a 2024/25 parameter, meaning it played in one of the nine divisions in 2024/25, uses the continuity penalty plus the penalty around its 2025/26 division's `D`, with no entrant offset. This includes clubs promoted or relegated between tracked divisions. Only a club without a 2024/25 parameter uses the entrant rule. Elo follows the same split: tracked clubs keep their ratings, and only clubs from outside the nine take the leavers' mean, or the division's mean if there were no such leavers.
+- Optimizer: L-BFGS-B. Report any fit that does not converge, and check the implementation before interpreting results.
+
+**What the division strengths rest on.** In this model `D` is informed by more than matches between divisions. The penalty around `D` ties each division's strength to its clubs; continuity ties 2025/26 clubs to their 2024/25 strengths; and `D(d,2025)` is tied to `D(d,2024)`. With no matches between divisions, those penalties and the prior `m(d)` would decide `D`. The panel has direct bridges by design (UEFA between every pair of top flights, and cups between each second tier and its top flight), so the experiment cannot show that `D` is estimated from matches between divisions alone. It measures how sensitive `D` is to two specified perturbations: a 200-point shift in one division's starting assumption, and the removal of named bridges.
+
+**Shared schedule.** All dates are the match dates recorded in the sources, grouped into ISO weeks (Monday to Sunday).
+- **Elo state.** Elo updates daily: every match on a date is forecast from the ratings at the start of that date, then all of that date's updates are applied together, as in Stage 1. Targets are forecast but never applied.
+- **Elo forecasts.** Every Elo forecast that is scored or used for calibration comes from the rating snapshot at the start of the Monday of the match's week. That snapshot includes all daily updates through the previous Sunday. This applies to the 2025 calibration window as well as to 2025/26, so calibration and evaluation use the same forecast lag.
+- **League-effect fits.** Fit the model once per ISO week, covering all 2025/26 domestic regular-season matches and both target sets. Each fit uses all non-target inputs dated before that Monday, from 1 July 2024 on, including parameters for 2025/26 rosters. Every match in the week is forecast from that fit. The model makes no forecasts in 2024/25 and needs no calibration window.
+- **Domestic check window.** Score all 2025/26 domestic regular-season inputs.
+
+**The 1 July 2025 checkpoint.** This is the state after every input dated up to 30 June 2025, with 2025/26 rosters applied and before any 2025/26 match.
+- **Elo:** the mean rating of each division's 2025/26 roster after the entrant rule.
+- **League-effect model:** `D(d,2025)` from a fit on inputs dated before 1 July 2025 that includes the 2025/26 roster parameters.
+- **Relative strength** for both is that value minus the mean of the other eight divisions.
+
+**Common unit.** For comparisons across models, convert logit units at 1 logit to `400 / ln 10`, about 173.7 Elo points. This is a reporting convention only. A division's relative strength is its mean club rating (Elo) or `D` (league-effect model), minus the mean of the other eight divisions.
+
+### Measures
+
+1. **Accuracy on U and C.** Report home/draw/away log loss, Brier score, and ranked probability score, each with a base-rate reference as in Stage 1. Report the paired mean difference in log loss, league-effect model minus Elo, with a 90% interval:
+   - 10,000 match-level bootstrap draws with seed `20261215`;
+   - for U only, also a cluster bootstrap that resamples league pairs with eligible targets (21 before exclusions).
+2. **Bias.**
+   - On C: the tier 1 club's observed minus expected points share (using 1, 0.5, and 0 for win, draw, and loss), for each model. Use the same match-level draws for the 90% bias interval.
+   - On U: for each of the seven top flights, the same quantity across its matches. These seven are descriptive flags, not tests.
+3. **Starting sensitivity.**
+   - For each of the nine divisions in turn, rerun both models with that division shifted up by 200 Elo-equivalent at the start. In Elo, its clubs start at 1,700. In the league-effect model, `m(d)` becomes `200 / 173.7`.
+   - Report how much of the shift remains in that division's relative strength, versus the primary run, on 1 July 2025 and on the date of the last U target.
+   - The threshold is 25 Elo-equivalent on 1 July 2025.
+4. **Bridge removal.** This measures sensitivity to bridges, so each run drops only bridge fixtures, meaning matches between clubs from two different tracked divisions. Domestic results, roster membership, continuity, entrant rules, and same-league UEFA matches are never removed. There are twelve runs per model, each against the primary inputs:
+   - **Bridge club, one run per top flight.** Rank the division's clubs by their 2024/25 UEFA matches against clubs from the other six pilot top flights. Drop all such matches involving the top-ranked club. If clubs tie for the top count, drop the bridge fixtures of every tied club in the same run. The club stays in its division with its full domestic schedule.
+   - **Bridge club, one run each for the Championship and Segunda.** Rank by the club's appearances among the 37 cross-tier cup inputs, and drop that club's cup inputs, with the same tie rule. If a tie would drop every cup input for that second tier, run it anyway and label the run "all cup bridges removed".
+   - **Competition, three runs.** Drop every 2024/25 Champions League match, then every Europa League match, then every Conference League match, between clubs from two different pilot top flights.
+
+   The input manifest names the club or clubs removed in each run, with their fixture counts.
+
+   For each run:
+   - **Elo** is replayed from 1 July 2024 without the dropped fixtures.
+   - **The league-effect model** is fitted once, at the 1 July 2025 checkpoint.
+    - **Probability settings.** Elo's ordered logit `β, t` stay frozen at the primary run's values because this measure reads strengths. The league-effect model's home-advantage and draw parameters are refitted with everything else, subject to the minimum-data rule above.
+
+   Report how far every division's relative strength moves at the checkpoint, against the primary run. A move above 50 Elo-equivalent marks that division as bridge-sensitive. This is a diagnostic for later thresholds and does not change the verdict.
+5. **Domestic check.** Report 2025/26 domestic log loss under the shared schedule. If the two models differ by more than 0.02, or any fit failed to converge, check the implementation before reading the target results.
+
+### Sensitivity runs
+
+- **Elo with `K = 40`.** Its own calibration on the same dates; all measures except bridge removal. This answers whether Elo only needs faster updates.
+- **Clubs outside the panel.** Add every match against a club outside the nine, in both seasons, as an input. The 2025/26 matches against outside clubs are not targets, so they add cross-league evidence during the evaluation season.
+  - In the league-effect model, each outside club has its own season strength around a single shared outside mean, with standard deviation 1.0 and the mean estimated. No association is treated as a division.
+  - In Elo, outside clubs start at 1,500.
+  - Report the change in U accuracy and in each division's relative strength. This measures what indirect links through shared outside opponents add.
+- **Venue.** Rescore U and C without the targets that have no home advantage or a flagged venue. This needs no refit.
+
+### Decision rules
+
+**Gates, defined once.**
+- **Implementation:** every fit converged, and 2025/26 domestic log loss differs between the models by at most 0.02.
+- **Starting test:** a model passes if no division keeps more than 25 Elo-equivalent of the 200-point shift on 1 July 2025.
+- **U margin:** the upper end of the 90% interval for the league-effect model's log loss minus Elo's on U is at most +0.01, under both bootstraps.
+- **C margin:** the same upper end on C is at most +0.03.
+- **C bias:** the league-effect model fails if its tier 1 bias on C has an absolute value of at least 0.10 and a 90% interval that excludes zero. Otherwise it passes.
+- **C deferred:** more than 20% of C targets are excluded. The C margin and C bias are then untested, neither passed nor failed.
+
+**Verdicts.** Apply these in order. The first that matches is the verdict.
+
+1. **Not interpretable yet** if the implementation gate fails. Fix and rerun; this is not a verdict on either model.
+2. **Deferred** if more than 10% of U is excluded or club identities across sources are unresolved.
+3. **Identification unresolved** if the league-effect model fails the starting test, whatever its accuracy. The next step is more history, not a method choice.
+4. **Elo stays the baseline** if the league-effect model fails the U margin, or C is tested and it fails the C margin.
+5. **Advances for top flights; tier gap failed** if C is tested, the league-effect model passes the C margin, and it fails C bias. It becomes the lead candidate for comparing top flights. Its second-tier strengths are not usable for placement until a new pre-registered test of tier gaps passes.
+6. **Advances for top flights; tier gap untested** if C is deferred. The consequence is the same as verdict 5, and the reason is recorded as untested rather than failed.
+7. **Advances** if C is tested and the league-effect model passes the C margin and C bias. It becomes the lead candidate for both top flights and second tiers.
+
+Report Elo's starting test result whatever the verdict. If Elo also passes, record that the league-effect model's case rests on accuracy and interpretability rather than on sensitivity to starting values.
+
+### What a result can and cannot establish
+
+**What an advance establishes.** Every claim is limited to this panel, these inputs, and the fixed settings above.
+- **Starting values:** shifting one division at a time by 200 Elo-equivalent left at most 25 in that division's relative strength after one season of inputs. That is sensitivity to one finite, specified perturbation. It is not invariance to every start or prior, and it does not show the strengths come from matches between divisions alone (see "What the division strengths rest on").
+- **Top flights (any advance):** on the eligible U targets, the league-effect model's 90-minute forecasts were within the 0.01 margin of Elo's log loss. That is non-inferiority within a margin, not superiority.
+- **Second tiers (verdict 7 only):** on the C targets, its forecasts were within the 0.03 margin of Elo's, with no material tier 1 bias. Verdicts 5 and 6 establish nothing about tier gaps.
+
+**It cannot establish:**
+- **Any position, rank range, or publication state.** No positions, ranges, or states are produced.
+- **Whole-roster validity.** UEFA and cup targets involve qualifiers and cup entrants, mostly from the upper parts of their leagues. The model carries a division's strength to its lower clubs through domestic results, and this experiment does not test that step.
+- **Sparser regions.** Every pair of the seven top flights met directly in both seasons. Batches 3 and 4 will have far fewer links.
+- **Settings or a warm-up length.** The penalties and `K` are fixed, not tuned or validated. A passed identification test on this panel says nothing about the warm-up a sparser region needs.
+- **Venue precision.** Venues are provisional except where flagged, so venue precision is limited to the sensitivity run.
+
+### Milestone before fitting
+
+**"Method comparison: inputs frozen."** Commit the following before any fit:
+1. **Division membership.** The roster of each of the nine divisions for both seasons, with every entrant and leaver between 2024/25 and 2025/26. The tracked moves between divisions are recorded by name.
+2. **Identity map.** One identity per club across domestic files, the cup files, and the UEFA ledger. Commit the matching rules and counts. Aliases from CC0 sources may be listed. Aliases taken from rows with unresolved reuse rights stay in a local file, represented here by its SHA-256 and alias counts. Unresolved identities are listed by count and source.
+3. **Target set C.** Counts by competition, round, outcome basis, and venue basis, plus the SHA-256 of the local frozen target file. The full rows stay local. Each exclusion is listed with its reason and a link to the organizer or public record that shows it.
+4. **Target set U.** Counts by league pair, venue basis, and outcome basis, plus the SHA-256 of the local frozen target file. The rows themselves stay local.
+5. **Input counts** by division, season, and source, with every exclusion and its reason, and the minimum count in each home-advantage and draw group at every fit date of the primary run.
+
+After that commit, the parent runs the primary, sensitivity, starting-shift, and bridge-removal runs and records a result section here, labelled as an internal diagnostic.
+
+**After the result:**
+- **Verdicts 5 to 7:** run the Batch 3 inventory and test the same model on Leagues Cup and CONMEBOL links. Verdicts 5 and 6 also queue a pre-registered tier-gap test using more cup seasons and Primera Federación.
+- **Verdict 3:** audit 2023/24 domestic and UEFA results for the five newer divisions before Batch 3.
+- **Verdict 4:** record why, and carry both candidates into Batch 3.
+- **Verdict 2:** resolve the exclusions or identities and rerun without changing any rule above.
