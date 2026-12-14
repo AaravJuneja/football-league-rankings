@@ -97,7 +97,7 @@ This is the **evidence ledger**. It is the contract between method and design: a
 | Group | Fields |
 | --- | --- |
 | Identity | Competition, tier, group or conference if split, season label, calendar type, roster basis (completed-season membership, or current membership on the as-of date), observation cutoff or as-of date. |
-| Season status | Completed or in progress; played versus scheduled fixtures; share of each club's rated matches that come from earlier seasons or another division; clubs new to the data. |
+| Season status | Completed, in progress, or truncated; played versus scheduled fixtures; share of each club's rated matches that come from earlier seasons or another division; clubs new to the data. |
 | State | Placed worldwide, placed in a region, domestic profile, or not rated. Region name where relevant; for not rated, the single reason. |
 | Position | Rank range within the scope of the state, never a bare ordinal; the estimated gap to named neighbours. |
 | Whole table | Whole-roster estimate with interval; top, middle, and bottom thirds; median; spread; every club's estimate with interval. |
@@ -105,7 +105,7 @@ This is the **evidence ledger**. It is the contract between method and design: a
 | Connections | Direct matches against other leagues in the rating window; leagues reached only through intermediate leagues and the number of steps; cross-tier cup matches; promotion and relegation continuity, recorded separately; number of distinct opponent leagues and of own clubs involved; share of the match links from the single largest contributing club; date of the latest match link; how far the rank range moves when the largest bridge club or tournament is removed or the starting ratings shift. |
 | Provenance | Sources, source vintage, archived or reconstructed, model and input versions. |
 | Freshness | Latest confirmed result included, latest rating revision, and the reason for the most recent movement: a match, a correction, a membership change, another league's result, or a method revision. |
-| Breaks | Format changes, source changes, and model changes that interrupt the history. |
+| History | Comparison panel, roster-size changes, adjacent-season comparison for continuing clubs where supported, and gaps from changes in sources, formats, methods, or the match network. |
 
 Which fields each state shows when the roster has enough evidence. "Own scale" means relative to the league's own median, with no axis shared with any other league. "Withheld" means the method may compute it internally, but it is never published for that state. The [in-progress roster rule](#seasons-in-progress) can also withhold figures within a state.
 
@@ -117,7 +117,7 @@ Which fields each state shows when the roster has enough evidence. "Own scale" m
 | Whole table | Common scale | Regional scale | Own scale | Withheld |
 | Domestic evidence | Shown | Shown | Shown | Shown; it usually explains the state |
 | Connections | Shown in full | Shown in full, plus what is missing for a worldwide position | Whatever links exist, framed as "what would place it" | Shown if any exist |
-| Breaks | Where history exists | Where history exists | Where history exists | Where history exists |
+| History | Where history exists | Where history exists | Where history exists | Status and gaps |
 
 ### What counts as a connection
 
@@ -280,6 +280,8 @@ Bottom three -10.6  +26.7  -29.4  -17.7  +18.4   +3.1  +47.9   +3.3  ║  +18.0 
 ```
 
 In the build the break is a real gap in any line or dot plot, with the magenta break mark and a one-line note. Snapshot dates that differ from 1 June (1 August 2020; 15 June 2023) are marked on their columns.
+
+For Soundings history, name the leagues compared and describe movement relative to that panel. Mark size and format changes, label truncated seasons, and show the continuing-club change beside the actual-roster change when both are supported, with the number of clubs compared. The [history checks](METHODOLOGY.md#historical-comparisons) govern when the series can be joined across seasons.
 
 ### Domestic profile page
 

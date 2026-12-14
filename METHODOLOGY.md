@@ -63,6 +63,7 @@ Imagine two leagues whose clubs never meet anyone from outside their own league.
 - Report domestic, cross-tier, continental, and intercontinental results separately by relevant strata. Good domestic predictive performance does not demonstrate that the absolute level between leagues is right.
 - Remove entire bridge competitions, clubs, or time windows and measure movement. Test venue, match-type, extreme-margin, priors, and recency sensitivity. Quote usable external matches and their recency and concentration next to domestic score completeness.
 - Where uncertainty permits, report differences and club distributions along with rank. If similar leagues cannot be reliably separated, report comparable bands or pairwise uncertainty. If evidence does not join a league to a global scale, give it a regional position where justified and leave the global position open. Domestic results alone can still support a domestic profile.
+- Report held-out forecast residuals by league pair where there are enough matches, with counts and uncertainty. A persistent mismatch can expose a limit of one strength scale or an unusual sample of opponents. It does not by itself identify a tactical cause.
 
 ## Rotation, selection, and match context
 
@@ -100,8 +101,44 @@ Rotation can affect ratings in two ways:
    - The official examples in that section show that context flags alone miss things. A club can rotate almost its whole team after clinching progression, and eligibility rules can change who is able to play. Neither is ever an excuse for an individual result.
 3. **A lineup-aware candidate, gated.** Used only where lineups are complete for every match in a comparison scope.
    - The model is `η = s_a − s_b + γ(q_a − q_b) + h`, where `q` is the deviation of a club's selection share from its typical share, using lineups known at kickoff.
-   - It uses who started, not player valuations.
-   - Player-level ratings built from minutes and results ([Kharrat et al.](https://doi.org/10.1016/j.ejor.2019.11.026); [Holmes and McHale](https://doi.org/10.1016/j.ijforecast.2023.03.002)) are a further option. They are considered only if minute-level data are complete and the selection-share version has already been shown to help.
+   - The first audit uses who started. A playing-time version counts every player who takes the pitch, including substitutes, for their time on it. Keep appearance, starting status and minutes separate: a stoppage-time substitute may have zero *rounded* minutes, and an unused substitute played none. Track time on the pitch through dismissals, substitutions, and the final whistle. Keep extra time separate from the 90-minute rating target.
+   - Player-level ratings built from minutes and results ([Kharrat et al.](https://doi.org/10.1016/j.ejor.2019.11.026); [Holmes and McHale](https://doi.org/10.1016/j.ijforecast.2023.03.002)) are a further option. They need validated timing, repeated changes in who plays together, and checks for score state and tactical substitutions. Actual minutes can inform later updates; a pre-match forecast can use only expected minutes inferred from earlier evidence. Test starts and past minutes separately. Actual minutes in the match under study respond to the score and dismissals, so they cannot replace the starting XI in the forecast-error test.
+
+### Availability: suspensions, injuries, and eligibility
+
+Decided 14 December 2026. The source evidence is in [DATA.md](DATA.md#injuries-suspensions-and-eligibility).
+
+**Two different questions.** Availability data mainly help **predict who will play**. When starting XIs become available, and later when playing time is known, those observations may already explain the relevant differences in selection. Test separately whether availability adds information. The headline stays competitive strength, so a club's ability to cope with absences remains part of what it measures.
+
+**Statuses stay separate.** Each record carries its source, its publication time, and its state as of the forecast time.
+
+| Status | What it means | What needs care |
+| --- | --- | --- |
+| **Disciplinary** | A suspension issued by a competition authority. | Which competitions it covers, and when it counts as served, can depend on the tournament. Appeals can pause or overturn it. Record issued, under appeal, and served separately. |
+| **Registration and eligibility** | Squad lists, cup-tied rules, loan clauses, and the separate registration lists for continental competitions. | Being eligible in one competition does not imply being eligible in another. |
+| **Medical, confirmed** | The club or organizer reports the player out. | Disclosure practice varies by club and league. |
+| **Fitness questionable** | Doubtful, or a late fitness test. | Never merged with confirmed absence. |
+| **International duty** | A senior or youth call-up that makes the player unavailable for this club fixture. | Record the announced window or tournament, release and return dates where known, and match-specific confirmation. A call-up alone does not establish an absence from any given club match. |
+| **Other documented absence** | Another stated non-medical reason. | Keep the reported reason and its dates separate. |
+| **Coach selection** | Available but omitted or held on the bench. | Confirm the distinction when possible; a changed XI alone cannot identify who was available. |
+| **Unknown** | No reliable report of availability or reason. | An empty source response and a confirmed report of no absences are different. |
+
+**No hindsight.** A status is used only as it was published before the forecast time. Later confirmations, appeal outcomes, and medical updates never backfill earlier forecasts.
+
+**Candidate measure: unavailable share `U`.** The share of a club's recent comparable starts that belong to players officially known to be unavailable at forecast time. Use the same window as selection share, keeping disciplinary, eligibility, confirmed medical and international-duty counts separate. Compare a past-minutes version where timing is verified. Flag overlapping club fixtures and international windows or tournaments, but never infer individual absence from the overlap. Questionable and unknown statuses are reported separately, with no assumed absence.
+- **Coverage rule.** `U` is computed only on matched, audited coverage, meaning every match of every club in the comparison scope. Otherwise the comparison uses the separately fitted results-first model, as for lineups below.
+- **Comparisons,** on the same fixtures and timestamps, all to be pre-registered:
+  1. results only;
+  2. results plus `U`, before lineups are known;
+  3. results plus selection share, at kickoff;
+  4. results plus both, at kickoff.
+
+   Compare candidate 2 with the same-time results-only forecast. Compare candidate 4 with candidate 3 at kickoff. A gain only before lineup announcements supports using `U` as a selection forecast input. Validate predicted selection against actual lineups separately from match outcomes.
+- **Adoption** follows the module rule below. `U` would not change the headline target.
+
+**Scouting, not a prediction test yet.**
+- **2026/27 holdout.** Use the lineup checks already planned for its cross-tier cup and UEFA matches. For each regular starter from the previous six matches who does not start, record the published status category, its source, and its publication time relative to kickoff.
+- **J1 and J2, optionally.** A small audit of whether official disciplinary and registration information is published with dates. It measures source availability outside Europe and is not a prediction test.
 
 ### Missing coverage
 
@@ -121,6 +158,13 @@ Rotation can affect ratings in two ways:
 | **Entrant selection and narrow anchors** | Placement rests on a few qualified clubs. In the comparison, removing two Eredivisie bridge clubs moved the league-effect estimate by 105.5 points. | Report anchor concentration and movement under bridge removal; pool estimates hierarchically; withhold placement when sensitivity is above a threshold that is still open. | Lineups show whether entrants rotated. | Whether entrants' strength carries over to the rest of their league. |
 | **Season structure and integrity** | Split seasons, play-offs, unbalanced schedules, annulled or awarded results. | Adjust for opponents and keep play-offs separate. Record administrative rulings separately from played scores. | Match reports can distinguish interrupted and completed games. | On-pitch performance in a match that was never played. |
 | **Manager changes** | Apparent jumps in strength. | Let results update the estimate. The [coach-change literature](https://onlinelibrary.wiley.com/doi/full/10.1111/sjpe.12369) warns about normal reversion after bad form. | Test dated appointments as a reason to widen uncertainty. | Causal effect of an appointment without a credible comparison. |
+
+### Checks on matches linking leagues
+
+- **Squad comparability.** Audit domestic and continental registration rules, including foreign-player limits, and dated squad announcements by competition and season. The AFC [identified a youth squad representing Shandong Taishan in 2022](https://www.the-afc.com/en/club/afc_champions_league/news/preview_-_group_f_shandong_taishan_fc_chn_v_daegu_fc_kor_.html) and [described a similarly young Guangzhou side](https://www.the-afc.com/en/club/afc_champions_league/news/group_by_group_preview_afc_champions_league%E2%84%A2_2022_east.html). Keep documented atypical squads in the match inventory but test the ranking with and without them as anchors. Never flag a squad from the result.
+- **Calendar alignment.** For both clubs record the domestic stage, scheduled league-match share already played, and days since the last domestic match. Keep these distinct from rest since the last competitive match. Report early, midseason, late, and between-season links. Pre-register a sensitivity excluding fixtures close to the start or end of either side's season before testing a phase term.
+- **Altitude.** For CONMEBOL links, record the actual venue's elevation and both clubs' usual ground elevations where verifiable, alongside venue and travel status. [Libertadores research](https://doi.org/10.1515/jqas-2014-0035) offers a venue-level precedent; [national-team estimates](https://doi.org/10.1136/bmj.39393.45156.ad) do not supply a club coefficient. Test a venue effect on club matches before applying one.
+- **Reserve and affiliate teams.** Keep distinct team identities and flag dependencies, including cup and promotion eligibility. Spain's [2025/26 cup rules](https://rfef.es/sites/default/files/2025-06/5._Torneos_Federacion.pdf) list eligibility and entrants separately from the league roster. A parent club's cup result does not create a match link for its reserve team. Show a sensitivity without these teams where present; eligibility for the equal-club headline remains a decision for the lower-tier profiles.
 
 ### What the data cannot identify, and the options
 
@@ -156,9 +200,10 @@ Rotation can affect ratings in two ways:
 
 ## Historical comparisons
 
-- For season profiles, use each competition's actual membership and an explicit observation date. For comparisons at a common date, state which leagues are mid-season, between seasons, or missing their final rounds. Track changes in league size, promotion and relegation, splits, and tournament formats. Where possible, compare both the actual membership and the clubs present in both periods to distinguish membership turnover from movement among continuing clubs.
+- Use the actual season roster for the headline and an explicit observation date. Beside a change between seasons, show the same comparison for the clubs present in both rosters, with the count and an explanation if the comparison is unavailable. Mark changes in league size, such as [Ligue 1 moving to 18 clubs in 2023/24](https://ligue1.com/en/articles/l1_article_2627). Continuing clubs are a selected subset, so their movement is a diagnostic rather than a replacement headline.
+- Date rule and format changes by competition, including substitution limits, VAR, qualification and stage rules. Examples include the [IFAB's temporary five-substitute option in 2020 and permanent option in 2022](https://www.theifab.com/news/the-ifab-permanently-approves-five-substitute-option-in-top-level-competitions), [UEFA's 2021/22 away-goals change](https://www.uefa.com/news-media/news/026a-1298aeb73a7a-5b64cb68d920-1000--abolition-of-the-away-goals-rule-in-all-uefa-club-competitions) and [Conference League launch](https://www.uefa.com/uefaconferenceleague/news/0264-10fe90612aa3-37b2bc77f89e-1000--europa-conference-league-explained), and its [2024/25 format change](https://www.uefa.com/uefaconferenceleague/news/0275-151c82f580d6-76d40c523011-1000--uefa-approves-final-format-and-access-list-for-its-club-co). A season that ended early, such as the [2019/20 Eredivisie](https://www.rsssf.org/tablesn/ned2020.html), stays labelled truncated even if every played match is recorded. Audit seasonal home advantage and draw rates; test how the history changes when bridge competitions or comparable stages that lack coverage across the window are left out.
 - Preserve an archived ranking as published when available, and label a rating calculated later from dated inputs as reconstructed. Record the model and input versions, cutoff, and date basis. Validate the returned page's heading and competition membership as well as its URL before using third-party historical snapshots. For forward replays, fit or calibrate only with information available at each cutoff.
-- Compare both changing ranks and estimated differences against a stable reference where one can be defended across seasons. Flag drift from changing scale endpoints, coverage, or bridge availability. Leave breaks or gaps where a continuous comparison is unsupported. Keep the domestic profile, evidence of external anchoring, and rank uncertainty with each season.
+- Describe movement as relative to the leagues compared. Where the same leagues are adequately connected throughout, report a sensitivity with a fixed comparison panel. Even a stable panel cannot measure whether all its clubs improved together. Flag changes in scale, coverage, and bridge availability, and leave a gap where a continuous comparison is unsupported. Keep the domestic profile, evidence of external anchoring, and rank uncertainty with each season.
 
 ## Freshness and revisions
 

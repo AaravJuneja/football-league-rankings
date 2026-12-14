@@ -506,3 +506,70 @@ The UEFA ledger has 332 club-date records from 258 fixtures involving 33 distinc
 | Local warm-up results | `9d5657c9f822e5920d93abbdeb3725e6d008a229d35c9580ebb77aef21c0959f` |
 | Local 2017/18 league results and XIs | `93ac33b4639b53bdbdf36560fb78904bf22a20c9e7f7e95fb3f2eb941b870262` |
 | Local UEFA club-date ledger | `62b5ec81ee025e4bb7d172f0a0956a5bf92a2e9786820722e340ed2c1959c597` |
+
+### Rotation feasibility results, 14 December 2026
+
+**No rotation adjustment advances.** Starting selections were less familiar after short breaks, but the change missed the pre-registered size threshold among UEFA clubs. Starting-XI continuity did not explain Elo's forecast errors, and the primary rest adjustment did not demonstrate a forecast gain. The secondary compression term improved domestic forecasts in this sample; its gain did not survive restricting the flag to recent UEFA matches. It remains a result to investigate with independent data. The test does not measure injury, suspensions, substitute minutes, or the effect of choosing a different XI.
+
+#### Selection continuity and forecast errors
+
+Q1 uses 3,064 club appearances with six complete prior league XIs. Of 1,028 UEFA-club appearances, 267 were flagged. Recent starters' share was **3.44 percentage points lower** on flagged appearances (90% interval −4.77 to −2.23), short of the 4.5-point threshold. Among other clubs, 180 of 2,036 were flagged; the difference was −2.83 points (−3.95 to −1.64). The retrospective next-UEFA flag yielded +0.52 points (−1.34 to +2.46) across 59 flagged UEFA-club appearances. The negative control was informative: 73 of 714 eligible observations flagged, −1.21 points (−2.97 to +0.59). Leaving countries out one at a time changed the primary UEFA-club point estimate to between −3.92 and −3.18 points.
+
+| League | Past flag: UEFA clubs, flagged / eligible | Continuity difference, percentage points (90% interval) | Past flag: other clubs, flagged / eligible | Continuity difference, percentage points (90% interval) |
+| --- | ---: | ---: | ---: | ---: |
+| Premier League | 65/224 | −4.31 (−8.43 to −1.11) | 62/416 | −3.38 (−5.66 to −1.27) |
+| La Liga | 62/224 | −4.03 (−7.40 to −1.20) | 35/416 | −2.83 (−4.82 to −0.60) |
+| Bundesliga | 39/196 | −1.02 (−3.22 to +1.62) | 13/308 | +0.99 (−2.94 to +4.51) |
+| Ligue 1 | 57/192 | −3.52 (−4.99 to −2.34) | 35/448 | −2.65 (−4.76 to −0.36) |
+| Serie A | 44/192 | −3.77 (−6.64 to −1.45) | 35/448 | −3.77 (−6.58 to −0.73) |
+
+Q2 used 1,533 matches. A one-regular-starter increase in relative continuity corresponded to **−0.11 percentage points** in observed minus expected points share (−1.53 to +1.27), about zero at this precision. The raw coefficient was −0.0116 (−0.1685 to +0.1395); the interval still crossed zero when dropping any one country. A home side flagged for short rest relative to the away side underperformed by an estimated 6.29 percentage points in points share (−9.54 to −2.97) on the same rows. This association does not show whether rest, selection, scheduling, or another difference drove the result.
+
+#### Forward-only forecast comparison
+
+Q3 evaluated 1,318 league matches from 1 November. Differences are candidate minus Elo log loss with paired 90% week-bootstrap intervals. Negative means improvement. Unflagged forecasts were unchanged.
+
+| Run | Flagged matches | Flagged log-loss difference (90% interval) | All matches (90% interval) |
+| --- | ---: | ---: | ---: |
+| Past, side-specific M1 (primary) | 298 | −0.0059 (−0.0161 to +0.0060) | −0.0013 (−0.0038 to +0.0013) |
+| Past, gap compression M2 | 298 | −0.0148 (−0.0291 to −0.0020) | −0.0034 (−0.0067 to −0.0004) |
+| Past or next UEFA, M1 (retrospective) | 327 | −0.0053 (−0.0124 to +0.0030) | −0.0013 (−0.0032 to +0.0007) |
+| Past or next UEFA, M2 (retrospective) | 327 | −0.0128 (−0.0253 to −0.0011) | −0.0032 (−0.0066 to −0.0002) |
+| Past UEFA only, M1 | 110 | +0.0074 (−0.0203 to +0.0326) | +0.0006 (−0.0016 to +0.0030) |
+| Past UEFA only, M2 | 110 | +0.0076 (−0.0154 to +0.0309) | +0.0006 (−0.0011 to +0.0029) |
+| Negative control, M1 | 48 | +0.0159 (+0.0079 to +0.0248) | +0.0006 (+0.0002 to +0.0011) |
+
+The Q3 control was informative and worsened forecasts. It did not meet the pre-registered definition of a clean control, which requires the interval to contain zero, or of a positive control, which requires an apparent gain. The primary result itself missed the forecast gate. Q1, Q2 and Q3 all **did not pass**. Keep rotation as an uncertainty in placement and collect direct lineup and availability evidence on the scheduled cross-division holdout. This comparison does not select either method for production.
+
+#### Coverage and verification
+
+`Past`, `Next`, `Either`, `UEFA only`, and `Control flag` count club sides, including those without six preceding matches. `Control pool` is the number of UEFA-club appearances without either real flag. Countries are not weighted by club for this fixture-level diagnostic. League publication continues to require equal club weights.
+
+| Slice | Matches | Continuity sides | UEFA clubs | Past | Next | Either | UEFA only | Control pool | Control flag |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All | 1,826 | 3,064 | 33 | 546 | 80 | 607 | 185 | 835 | 85 |
+| England | 380 | 640 | 7 | 133 | 28 | 157 | 31 | 171 | 10 |
+| Spain | 380 | 640 | 7 | 125 | 22 | 142 | 45 | 171 | 15 |
+| Germany | 306 | 504 | 7 | 79 | 13 | 90 | 35 | 171 | 15 |
+| France | 380 | 640 | 6 | 102 | 3 | 103 | 45 | 160 | 24 |
+| Italy | 380 | 640 | 6 | 107 | 14 | 115 | 29 | 162 | 21 |
+| Aug 2017 | 128 | 0 | 33 | 14 | 5 | 16 | 14 | 69 | 5 |
+| Sep 2017 | 201 | 71 | 33 | 90 | 16 | 102 | 24 | 62 | 11 |
+| Oct 2017 | 179 | 357 | 33 | 53 | 17 | 68 | 31 | 74 | 15 |
+| Nov 2017 | 167 | 334 | 33 | 60 | 8 | 68 | 35 | 57 | 1 |
+| Dec 2017 | 234 | 468 | 33 | 107 | 7 | 112 | 18 | 99 | 29 |
+| Jan 2018 | 180 | 360 | 33 | 46 | 0 | 46 | 0 | 107 | 0 |
+| Feb 2018 | 192 | 384 | 33 | 46 | 7 | 53 | 22 | 88 | 1 |
+| Mar 2018 | 170 | 340 | 33 | 38 | 10 | 47 | 17 | 85 | 11 |
+| Apr 2018 | 239 | 478 | 33 | 75 | 10 | 78 | 20 | 113 | 8 |
+| May 2018 | 136 | 272 | 33 | 17 | 0 | 17 | 4 | 81 | 4 |
+
+| League | Matches in calibration fit | Ordered logit β, t | Elo log loss | Base-rate loss |
+| --- | ---: | ---: | ---: | ---: |
+| Premier League | 192 | 4.259, 0.576 | 0.9973 | 1.0710 |
+| La Liga | 221 | 4.279, 0.560 | 1.0196 | 1.0530 |
+| Bundesliga | 162 | 3.060, 0.522 | 1.0290 | 1.0704 |
+| Ligue 1 | 192 | 4.037, 0.617 | 0.9936 | 1.0684 |
+| Serie A | 202 | 3.573, 0.538 | 0.9322 | 1.0686 |
+
+All country baselines beat the 2016/17 base rates. No matches were excluded from the input pairings; 588 club sides without a six-match lineup history were ineligible for Q1. Daily Elo updates conserved points. Replacing all outcomes from 10 February 2018 onward left every forecast for that date unchanged, including the weekly variants. Fits used NumPy 2.5.5 and SciPy 1.18.1. The local result file SHA-256 is `21a586b9cb67942cae14edae0c82fee697b4b0d8966053c71a77b296666e786d`.
