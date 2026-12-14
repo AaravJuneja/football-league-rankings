@@ -90,3 +90,32 @@ These are research diagnostics. The [pilot inventory](PILOT.md) records what the
 | 2025-01-15 | Elche vs Atlético de Madrid | 0-4 | |
 
 The 27 targets are 16 in England and 11 in Spain. None of the eligible England EFL Cup meetings occur after the cutoff. None of the eligible Spain cup meetings precede it, so the two arms must agree exactly in Spain in Stage 1.
+
+### Stage 1 results, 14 December 2026
+
+**Verdict: keep the rule.** After eight season transitions, England and Spain both retained more than the pre-registered 25-point limit from the 200-point starting assumption. In Spain, the continuity-only arm also underpredicted the top-tier clubs' points share by 0.221, with the 90% interval above zero. This result applies to the tested Elo replay and two pyramids; it does not establish that every continuity model will behave the same way.
+
+| Country | Calibration matches | K | Home advantage | Ordered logit β, t | Tier gap with equal starts | Tier gap with +200 tier 1 start | Residual difference |
+| --- | ---: | ---: | ---: | --- | ---: | ---: | ---: |
+| England | 5,591 | 20 | 50 | 2.273, 0.551 | 227.4 | 256.2 | **28.8** |
+| Spain | 5,031 | 15 | 75 | 2.342, 0.679 | 157.9 | 185.3 | **27.5** |
+
+Tier gaps are at the start of 2024/25, in Elo points, averaged across each full roster. They are internal diagnostics of sensitivity to initialization. Holdout results below use 90-minute outcomes only. Bias is observed minus expected points share for the tier 1 club. A positive difference in log loss favours the model with earlier cup links.
+
+| Country | Held-out matches | Tier 1 win/draw/loss | Arm A log loss | Arm B log loss | Base-rate log loss | A minus B, 90% interval | Arm A bias, 90% interval | Arm B bias, 90% interval |
+| --- | ---: | --- | ---: | ---: | ---: | --- | --- | --- |
+| England | 16 | 13/0/3 | 0.8058 | 0.8007 | 0.9668 | +0.0051 (-0.0017 to +0.0110) | +0.080 (-0.095 to +0.239) | +0.076 (-0.098 to +0.234) |
+| Spain | 11 | 8/1/2 | 0.9267 | 0.9267 | 1.2334 | 0.0000 | +0.221 (+0.029 to +0.388) | +0.221 (+0.029 to +0.388) |
+| Pooled | 27 | 21/1/5 | 0.8551 | 0.8521 | 1.0754 | +0.0030 (-0.0010 to +0.0065) | +0.137 (+0.012 to +0.256) | +0.135 (+0.009 to +0.254) |
+
+| Country | Brier A / B / base rate | Ranked probability score A / B / base rate | Domestic fixtures after cutoff | Domestic log loss A / B |
+| --- | --- | --- | ---: | --- |
+| England | 0.4206 / 0.4172 / 0.5823 | 0.1909 / 0.1893 / 0.2611 | 460 | 1.00486 / 1.00548 |
+| Spain | 0.5440 / 0.5440 / 0.7559 | 0.2078 / 0.2078 / 0.3155 | 432 | 0.99078 / 0.99078 |
+| Pooled | 0.4709 / 0.4688 / 0.6530 | 0.1978 / 0.1969 / 0.2833 | | |
+
+The England improvement from ten earlier EFL Cup ties was small and its paired interval spans zero. Spain's identical forecasts in both arms follow from having no eligible earlier cup matches; they do not measure the value of cup results. All 11 Spanish targets were hosted by the nominal second-tier club. Cup entries, home draws and team selection make this a test of predictions on those matches, rather than a representative comparison across whole rosters. No known-relocation sensitivity run could remove a match, since the venue check found no documented relocation among the frozen targets.
+
+**Verification.** Fitting used SciPy 1.18.1 and NumPy 2.5.5 after the pre-registration commit (`3e27b3e`). The replay checked that the held-out targets were identical across arms and that removing the targets from the input entirely left every domestic prediction unchanged. Spain's cup predictions matched exactly. Every daily batch conserved the Elo points of the clubs that played. The diagnostic used 27 of 27 frozen cup targets and met the domestic-loss check in both countries.
+
+**Decision after Stage 1.** Close Stage 2 as a route to changing the continuity policy. Keep the 2025/26 cross-tier cup matches as an untouched modeling holdout for the next method comparison. A future continuity test requires a new pre-registration and different evidence or a different model. Compare plain Elo with a model that estimates explicit league or tier effects from direct matches. Test each candidate under shifted starting ratings and verify that the first published season has enough prehistory to limit starting-value effects. The Stage 1 residuals show why that check matters; they do not establish a fixed warm-up length.
