@@ -64,6 +64,96 @@ Imagine two leagues whose clubs never meet anyone from outside their own league.
 - Remove entire bridge competitions, clubs, or time windows and measure movement. Test venue, match-type, extreme-margin, priors, and recency sensitivity. Quote usable external matches and their recency and concentration next to domestic score completeness.
 - Where uncertainty permits, report differences and club distributions along with rank. If similar leagues cannot be reliably separated, report comparable bands or pairwise uncertainty. If evidence does not join a league to a global scale, give it a regional position where justified and leave the global position open. Domestic results alone can still support a domestic profile.
 
+## Rotation, selection, and match context
+
+Decided 14 December 2026, after the [league-effects comparison](EXPERIMENTS.md#league-effects-comparison-results-14-december-2026). This section sets direction and controls. Thresholds and margins stay open until a pre-registered analysis sets them.
+
+### The problem
+
+A results-only rating treats every result as evidence about the club. Clubs can change their selection before priority fixtures, in early cup rounds, after qualification, and under congested schedules. Two large studies find associations with results, without establishing causal effects:
+- [Mehta et al.](https://doi.org/10.1177/17479541241274438) studied 16,720 matches in four leagues from 2010/11 to 2021/22. They relate average rotation to season points, and the relationship depends on squad market value.
+- [Settembre et al.](https://doi.org/10.3233/JSA-240745) studied more than 61,000 fixtures in seven European leagues. In their model, match-to-match rotation and rest days contributed four to eight times less than the main factors: travel distance, the Elo difference, and recent domestic form.
+
+Rotation can affect ratings in two ways:
+
+1. **Noise in club ratings.** An unusual selection can make a single result less representative of the club's usual performance.
+2. **Bias in placement.** If changes in selection systematically reduce the stronger side's advantage in the cup matches that connect divisions or leagues, the estimated gap can shrink. The bias can run the other way too; the stronger club may have more depth. The [2025/26 cup holdout](EXPERIMENTS.md#league-effects-comparison-results-14-december-2026) showed tier 1 observed-minus-predicted points shares of +0.137 for Elo and −0.058 for the league-effect model, with wide intervals. Neither difference identifies the effect of rotation.
+
+### What the headline measures
+
+- **The headline stays competitive strength.** Compare expected 90-minute performance against common opposition under common conditions, allowing each club to draw on its squad as it ordinarily does. Every eligible club counts equally. Domestic results can inform this target; external evidence is needed to compare leagues on a common scale.
+- **Context models must preserve that target.** Fit to all eligible results under the pre-registered rules. Compare ratings under the same reference conditions; if the model forecasts for different contexts, use a common, defined mix before aggregating to leagues. Squad depth still counts. No manual outcome adjustments.
+- **Reference-lineup strength is a separate research quantity.** Compare plausible, position-balanced lineups assembled from players observed together, eligible and known to be available as of that date. A set of frequent starters can nominate a lineup, but recurrence alone does not establish that it is the strongest. Require complete coverage and comparable opposition before estimating it. Keep it on its own scale; publication needs a separate decision.
+
+### Three layers
+
+1. **A results-first context module, where fixture metadata supports it.** Candidate inputs are competition, round, leg, aggregate score before the leg, venue, and date. Two candidate forms:
+   - **Context compression:** `η = λ(c) × (s_a − s_b) + h`. In a context where stronger sides rotate heavily, outcomes are less decisive, so `λ(c) < 1`. This needs no knowledge of who rotated.
+   - **Context weights:** each context class gets its own evidence weight in rating updates or in the likelihood.
+
+   Estimate `λ(c)` against strength differences anchored by other matches, such as league forecasts for same-division cup fixtures. A compression term changes the expected result; a weight changes how much that result influences the fit. Evaluate them separately. Applying a domestic estimate to matches between divisions requires a transfer check.
+2. **A targeted rotation audit.** Measure actual selection on a defined sample using starting lineups.
+   - **Selection share:** the fraction of a club's starting places, over a fixed window of previous league matches, that went to players in this starting eleven. The [lineup feasibility check](DATA.md#lineup-and-match-context-feasibility) used six matches.
+   - Compare selection share across context classes.
+   - Test whether results-only residuals vary with selection share, and whether the `λ(c)` estimated from results agrees with the rotation actually measured.
+   - **The first stage uses the open 2017/18 archive in that check.** It has starting elevens for every Big Five league match, but no cups, no lower tiers, and no lineup announcement times. It can show whether fixture-derived context flags predict measured rotation in league matches, and whether rotation relates to results residuals there. It cannot test cup or cross-tier contexts, where the bias matters most. That test needs lineups for future cross-tier matches.
+   - The official examples in that section show that context flags alone miss things. A club can rotate almost its whole team after clinching progression, and eligibility rules can change who is able to play. Neither is ever an excuse for an individual result.
+3. **A lineup-aware candidate, gated.** Used only where lineups are complete for every match in a comparison scope.
+   - The model is `η = s_a − s_b + γ(q_a − q_b) + h`, where `q` is the deviation of a club's selection share from its typical share, using lineups known at kickoff.
+   - It uses who started, not player valuations.
+   - Player-level ratings built from minutes and results ([Kharrat et al.](https://doi.org/10.1016/j.ejor.2019.11.026); [Holmes and McHale](https://doi.org/10.1016/j.ijforecast.2023.03.002)) are a further option. They are considered only if minute-level data are complete and the selection-share version has already been shown to help.
+
+### Missing coverage
+
+- **Use the results-first fit when coverage is incomplete.** Setting `q = 0` in a lineup-aware model does not undo the effect lineups had on its fitted ratings. For comparisons without sufficient coverage, use the separately fitted results-first model for the whole comparison. If a results-first context field is missing, audit the missingness and verify the baseline fallback; a missing flag is not a known negative.
+- **No mixed coverage on one scale.** A lineup-aware estimate applies only where all matches in the comparison scope meet the same complete-coverage rule.
+- **Coverage is published with any lineup-aware estimate,** if one is ever published, in the evidence ledger.
+
+### Drawbacks and controls
+
+| Drawback | What it distorts | Control from results and fixture metadata | Control where richer data exist | What stays unidentified |
+| --- | --- | --- | --- | --- |
+| **Priority and aggregate state** | Rotation and lower effort in decided ties, dead rubbers, and matches just before priority fixtures. | Context classes: competition, round, leg, aggregate score before the leg, stakes already settled in the standings, and days until the club's next higher-priority match. Second legs and aggregate ties stay separate from single results. | Selection share. | Intent. |
+| **Venue, travel, rest, calendar** | Home advantage and fatigue. | Venue basis (nominal, neutral, relocated); travel distance between home grounds; each side's rest days, with a short-rest flag at three days or fewer ([Scoppa](https://doi.org/10.1177/1527002513502794) found rest mattered for national teams mainly below that); season phase; returns from international breaks. Home advantage by season, because crowds were restricted in the history window ([Fischer and Haucap](https://doi.org/10.1177/15270025211026552) found it fell in Bundesliga games without spectators but not in the lower two divisions). | Local kickoff times and time zones for intercontinental matches. | Individual players' fatigue. |
+| **Score noise and match events** | Finishing variance, early dismissals, and penalties can turn a close game into a lopsided result. | Compare outcomes only, capped goal margins, and draw-aware score models ([Dixon and Coles](https://doi.org/10.1111/1467-9876.00065); [Ley et al.](https://arxiv.org/html/1705.09575#S4)). | Test consistently defined xG and event timing on matched samples. Post-kickoff information may inform later rating updates; it cannot be an input to that match's pre-kickoff forecast. | What the same match would have looked like without the event. |
+| **Promoted or materially changed squads** | Ratings left over from last season. | The entrant rule, plus wider early-season uncertainty in the style of [Glickman's](https://www.glicko.net/research/glicko.pdf) rating deviation. Faster early updates are tested, not assumed. | Share of last season's minutes retained, from lineups; registration lists. | Squad quality before any matches. |
+| **Coverage and missingness** | Missing results and lineups can cluster in lower tiers and smaller leagues. | Audit statuses, never impute outcomes, and split evaluation by coverage. Withhold placements that rely on the gaps. | Audit event and lineup completeness by competition and season. | Results that were never recorded. |
+| **Entrant selection and narrow anchors** | Placement rests on a few qualified clubs. In the comparison, removing two Eredivisie bridge clubs moved the league-effect estimate by 105.5 points. | Report anchor concentration and movement under bridge removal; pool estimates hierarchically; withhold placement when sensitivity is above a threshold that is still open. | Lineups show whether entrants rotated. | Whether entrants' strength carries over to the rest of their league. |
+| **Season structure and integrity** | Split seasons, play-offs, unbalanced schedules, annulled or awarded results. | Adjust for opponents and keep play-offs separate. Record administrative rulings separately from played scores. | Match reports can distinguish interrupted and completed games. | On-pitch performance in a match that was never played. |
+| **Manager changes** | Apparent jumps in strength. | Let results update the estimate. The [coach-change literature](https://onlinelibrary.wiley.com/doi/full/10.1111/sjpe.12369) warns about normal reversion after bad form. | Test dated appointments as a reason to widen uncertainty. | Causal effect of an appointment without a credible comparison. |
+
+### What the data cannot identify, and the options
+
+- **Context and gap confounded.** When the only matches between two divisions come from one context, results alone cannot separate `λ(c)` from the gap. The options, in order:
+  1. Borrow `λ(c)` from same-division matches in that context, and record that as an assumption.
+  2. Report the gap as a range, from no compression up to the strongest compression the data support.
+  3. Withhold the placement that depends on it.
+- **A club's best-selection strength** when it rarely fields that selection against comparable opponents: no estimate. Reference-lineup strength is withheld for that club.
+- **Motivation beyond the recorded context:** left in residual uncertainty, with no manual adjustments.
+- **Injuries and suspensions where no lineup data exist:** counted as part of competitive strength.
+- **Whether entrants' strength carries over to the lower part of their league:** tested only through domestic results, and the anchor sensitivity is reported.
+
+### How candidate improvements are decided
+
+1. **Development data and holdout.** The 2024/25 and 2025/26 inputs, including the U and C sets already scored once, become development data. The confirmatory holdout is new: the nine divisions' matches from 1 July 2026 up to a cutoff fixed before any fit. It is audited like Batches 1 and 2. If it is too small, extend the cutoff later in the season instead of reusing earlier holdouts.
+2. **Same fixtures and honest timing.** Every candidate scores exactly the same matches, using only information available before kickoff. Lineup-aware candidates are scored twice: before lineups are known, and at kickoff with lineups. Ratings update only after the match.
+3. **One module at a time.** Each module is added on its own to both current candidates, Elo and the league-effect model, with everything else fixed.
+4. **Structured stress tests.** Results are reported for:
+   - each context class, aggregate-state band, and rest band;
+   - entrants' first matches;
+   - coverage status;
+   - bias per league;
+   - domestic forecasts for each third of each league;
+   - starting shifts and bridge removals.
+5. **Adoption rule.** A module is adopted only if all of these hold:
+   - it improves its targeted stratum;
+   - it is no worse overall, and no worse on domestic forecasts in any third of any league, which keeps the whole-league, equal-club objective;
+   - it does not raise sensitivity to starting values or bridges;
+   - it runs on every league in its scope, or falls back identically where its inputs are missing;
+   - it leaves the headline target unchanged and never mixes scales.
+
+   Margins are sized in advance from the variance in the development data. In the last comparison the league-effect model was better on average, but its intervals were wider than the margins could accept.
+
 ## Historical comparisons
 
 - For season profiles, use each competition's actual membership and an explicit observation date. For comparisons at a common date, state which leagues are mid-season, between seasons, or missing their final rounds. Track changes in league size, promotion and relegation, splits, and tournament formats. Where possible, compare both the actual membership and the clubs present in both periods to distinguish membership turnover from movement among continuing clubs.

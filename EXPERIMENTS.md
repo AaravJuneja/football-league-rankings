@@ -364,3 +364,145 @@ Adding outside opponents moved relative strengths by the following amounts in El
 | Eredivisie | -1.8 / -5.8 | -16.5 / -28.2 |
 
 **Verification.** Fitting used SciPy 1.18.1 and NumPy 2.5.5 after the input-freeze commit (`8b50d49`). All fits converged, the analytic gradient matched a finite-difference check, and all daily Elo updates conserved points. Replacing all 201 target outcomes and replaying both models left every target forecast identical. The match-level inputs and implementation used for this offline diagnostic stay local.
+
+## Match context and rotation, 2017/18 feasibility: pre-registration, 14 December 2026
+
+**Question.** In 2017/18 Big Five league matches:
+1. Do schedule flags derived from fixtures track measured rotation?
+2. Does measured rotation relate to the errors of a results-only forecast?
+3. Does a flag term fitted only on earlier matches lower forecast loss?
+
+This is descriptive feasibility for the [match-context direction](METHODOLOGY.md#rotation-selection-and-match-context). It makes no causal claim and no adoption decision. It says nothing about domestic cups, cross-tier or cross-league matches, other leagues, or any season after 2017/18.
+
+Stakes and season phase are outside this test. Certifying stakes needs standings with known timing, and season phase overlaps with the calendar of UEFA rounds. Days to the next UEFA match enters only as the retrospective flag `F_next`.
+
+### Inputs
+
+- **Lineups and 2017/18 results.** The Pappalardo and Massucco match archive described in [DATA.md](DATA.md#lineup-and-match-context-feasibility), archived locally as `wyscout-matches-7770422.zip`. Use the five 2017/18 domestic top flights: 1,826 matches, each with both starting elevens. The archive has no lineup timestamps, cups, or lower tiers.
+- **Ratings warm-up.** The 2016/17 regular seasons of the Premier League, La Liga, Bundesliga, Serie A, and Ligue 1, from pinned CC0 OpenFootball files. The 2017/18 domestic scores come from the archive and are cross-checked against the pinned OpenFootball 2017/18 files.
+- **UEFA dates.** Every 2017/18 Champions League and Europa League match involving a club from the five leagues, from qualifying rounds to the final. These dates feed the flags only and never update ratings.
+   - **Champions League proper:** the pinned OpenFootball `cl.txt`, via its `football.json` export.
+  - **Champions League qualifying and all Europa League rounds:** dates from [RSSSF's 2017/18 European cups page](https://www.rsssf.org/ec/ec201718.html). The pinned OpenFootball 2017/18 folder has no file for them.
+   - **Cross-checks:** reconcile Champions League proper club-days against RSSSF and check entrant lists and selected dates against UEFA records.
+  - **Local only.** Only dates are taken from the public source, and they stay in local files.
+- **Not available.** Domestic cup dates are not in these sources. Rest is therefore measured since the previous league or UEFA match, which can overstate true rest. This gap is stated, not filled.
+- **Identity and agreement.** One identity per club across the sources. If more than 1% of the 1,826 matches have an unresolved identity, or a score disagreement not settled by an organizer record, defer the whole test. Exclude any remaining unresolved matches and count them.
+- **Freeze.** Commit counts, matching rules, and file hashes before any fit. Derived rows stay local.
+
+### Features
+
+All day counts are differences between the recorded local match dates. A side is one club in one match.
+
+- **`F_past` (primary flag):** 1 if the side's previous known competitive match (league or UEFA) was 1 to 3 days earlier. It uses only past dates, so it was knowable before kickoff.
+- **`F_next` (retrospective flag):** 1 if the side has a UEFA match 1 to 3 days later. A club's next tie can depend on draws and results after the forecast date, so this flag is labelled retrospective. It is reported only alongside past-only results and never decides an outcome.
+- **`F_any`:** `F_past` or `F_next`; retrospective for the same reason.
+- **UEFA club:** a club with at least one 2017/18 UEFA match, qualifiers included. Used for stratifying.
+- **Continuity `C`:** for a side with six earlier 2017/18 league matches, the share of the club's 66 starts in those six matches that belong to players in this starting eleven, as defined in DATA.md. It is measured from the lineups and is never a forecast input.
+- **Relative continuity `ΔC`:** `C` minus the club's mean `C` over its eligible 2017/18 appearances. Because that mean uses the whole season, `ΔC` is descriptive only. One starter present in all six earlier matches accounts for 6/66, about 0.091, of `C`.
+
+### Negative control
+
+The negative control asks whether something unrelated to real congestion can produce the same pattern: a type of club, or a time of the season. It moves only UEFA dates, and it uses only appearances that have no real congestion.
+
+- **Control population:** sides of UEFA clubs whose real `F_past` and real `F_next` are both 0. These appearances had no league or UEFA match in the three days before, and no UEFA match in the three days after.
+- **`P` (pseudo flag):** within the control population, 1 if one of the club's own UEFA dates, moved seven days later, falls 1 to 3 days before the appearance. `P` is 0 for every appearance outside the control population. League dates are never moved.
+- **Q1 control:** the mean `ΔC` when `P = 1` minus when `P = 0`, within the control population.
+- **Q3 control:** variant M1 with `P` in place of `F_past`, on the same weekly fitting schedule. It is scored on the same window, using matches where either side has `P = 1`.
+- **Readings:**
+  - **Informative:** at least 50 control appearances with `P = 1` for Q1, and at least 30 scored matches with `P = 1` for Q3. Below those counts, the control is **not informative**.
+  - **Clean:** informative, and its 90% interval includes zero.
+  - **Positive:** informative, and its interval excludes zero in the same direction as the real effect.
+
+### Ratings
+
+- Use the Stage 1 Elo formula, with a separate pool for each country. Every 2016/17 club starts at 1,500 on 1 July 2016.
+- Clubs promoted for 2017/18 take the mean end-of-season rating of the clubs relegated from their league.
+- `K = 20`. `HA = 60`, applied to the nominal home side.
+- The gap is `d = R_home − R_away + HA`. That is the Stage 1 home rating difference, and it includes home advantage.
+- Ratings update daily as in Stage 1: forecasts use ratings at the start of the date, and all of that date's league matches update afterward.
+- Calibrate the Stage 1 symmetric ordered logit separately for each country. Fit it on forecasts made at the start of each date for 2016/17 matches from 1 January 2017 to the season's end, then freeze it.
+- **Points share:** 1, 0.5, or 0 for the side. **Expected share:** `P(win) + 0.5 × P(draw)`. **Residual:** observed share minus expected share.
+
+**Implementation checks.** A failure here is a bug: fix it and rerun before reading anything.
+- Daily updates conserve points.
+- There is no leakage: changing every outcome on or after a date leaves all forecasts for that date unchanged.
+- Identity reconciliation and score agreement meet the input rule above.
+
+**Baseline diagnostic.** This is a finding, not a check. Report each country's 2017/18 baseline log loss against its 2016/17 home, draw, and away base rate. Nothing is refitted, tuned, or rerun because of it.
+- A country that does not beat its base rate is labelled **weak baseline** in Q2 and Q3.
+- If three or more countries are weak, Q2 and Q3 are **inconclusive**, because residuals from an uninformative baseline say little.
+- Q1 does not depend on the baseline.
+
+### Questions and measures
+
+Every interval is a 90% percentile interval from 10,000 bootstrap draws with seed `20261216`.
+
+**Q1. Do the flags track rotation?**
+- Unit: side appearances with a defined `C`, about 3,064.
+- For UEFA clubs and other clubs separately, report the mean `ΔC` when `F_past = 1` minus when `F_past = 0`, with an interval from resampling clubs.
+- Repeat with `F_next`. Report results by country, and report the Q1 negative control.
+- **Pass:** among UEFA clubs, the `F_past` difference is at most −0.045 (about half of one six-match regular starter), its interval excludes zero, and the negative control is clean.
+- **Inconclusive:** the real result meets the pass size and interval, but the control is positive or not informative.
+
+**Q2. Does rotation relate to forecast error?** The two sides of a match share one result, so the model uses one row per match, from the home side's view.
+- Unit: matches where at least one side has a defined `ΔC`.
+- **Regression:** `residual_home = a + b × (ΔC_home − ΔC_away) + missing-side indicators`, where a side without a defined `ΔC` enters as 0 with its indicator.
+- **Interval:** from resampling ISO weeks.
+- Report `b`, and `b × 0.091` for one starter.
+- Also report, on the same rows and with week resampling, `g` from `residual_home = a + g × (F_past_home − F_past_away)`. No lineups are needed for `g`.
+- **Pass:** `b` is positive and its interval excludes zero.
+
+**Q3. Does a flag term fitted on earlier matches lower forecast loss?** Lineups play no part in Q3.
+- **Variants.** Every variant uses the same matches, the same daily Elo state, and the same frozen calibration. They differ only in the flag term:
+  - **M0:** the baseline, using `d`.
+  - **M1 (primary):** `d − δ × (F_home − F_away)`, with `δ` bounded to −150 to +150 Elo.
+  - **M2:** `λ × (R_home − R_away) + HA` when either side is flagged, otherwise `d`, with `λ` bounded to 0.5 to 1.5. Only the strength gap is compressed; home advantage is not.
+- **Fitting.** Refit `δ` and `λ` each ISO week by maximum likelihood, on 2017/18 matches dated before that Monday.
+- **Scoring.** Score every match from 1 November 2017 to the season's end. Earlier matches only feed the fits.
+- **Other runs, each changing one thing with everything else fixed:**
+  - `F_any` in place of `F_past` (retrospective);
+  - a past-only flag set when a UEFA match was played 1 to 3 days earlier, ignoring domestic fixtures for this variant;
+  - the Q3 negative control;
+  - leaving out each country in turn, for the Q1 and Q2 estimates.
+- **Report** the paired mean log-loss difference (variant minus M0) on flagged matches and on all scored matches. Resample ISO weeks for the interval. Unflagged matches are identical by construction.
+- **Pass:** for M1 with `F_past`, the upper end of the interval on flagged matches is below zero, and the Q3 negative control is clean.
+- **Inconclusive:** the real result meets that bound, but the control is positive or not informative.
+
+### Interpretation
+
+Apply these after the implementation checks pass. **Not passed** covers results that missed the pass rule, inconclusive results, and uncertain results whose intervals span zero. Record which of these applies, with the reason.
+
+| Q1 | Q2 | Q3 | Reading | Next action |
+| --- | --- | --- | --- | --- |
+| Pass | Pass | Pass | In 2017/18 Big Five league matches, past-only schedule flags track rotation, rotation relates to forecast error, and a flag term helps. | The past-only flag term enters the future module comparison as a candidate. It is still untested in cups, cross-tier, and later seasons. |
+| Pass | Pass | Not passed | Flags track rotation and continuity is associated with forecast errors, without a demonstrated forecasting gain. | Record flags as a context field and a stress-test stratum. No forecasting term. The next evidence comes from lineups in the 2026/27 holdout. |
+| Pass | Not passed | Any | Flags track rotation, but rotation shows no clear relation to errors in league matches. | No league context term. The cup and cross-tier question stays open and needs direct lineup evidence. |
+| Not passed | Any | Pass | A flag effect without measured rotation may be fatigue or scheduling, not selection. | Do not adopt. Rest can be pre-registered as its own module for the 2026/27 comparison. |
+| Not passed | Any | Not passed | Schedule flags are not a usable proxy here. | Rotation remains a documented uncertainty in placement sensitivity. Only lineup evidence can address it. |
+
+- **A positive negative control** means club type or calendar position may explain the real pattern. The pattern is not attributed to congestion, and the next test needs a better control rather than a wider sample.
+- **No rescue.** Do not extend the window, add leagues, or change features to rescue a result. Any new attempt needs a new pre-registration.
+- **Retrospective flags.** If `F_next` or `F_any` passes where `F_past` does not, record that knowing future fixtures may matter. Such a feature can only be used after showing it was knowable at forecast time.
+- **Limits.** Every reading is limited to 2017/18 league matches in these five leagues, with domestic cup congestion unmeasured. Nothing here transfers to cups, matches between tiers or leagues, 2026/27, or other regions without its own test.
+
+### Footprint to report
+
+- **Counts:** matches, side appearances with a defined `C`, UEFA clubs, flagged appearances by flag, country, and month, and the size of the control population and of `P = 1` within it.
+- **Exclusions,** each with its reason.
+- **Calibration and diagnostics:** the calibration and baseline diagnostic for each country.
+- **Checks:** the implementation checks and the software versions used.
+
+### Rotation feasibility inputs frozen, 14 December 2026
+
+The five divisions contribute 1,826 warm-up matches in 2016/17 and 1,826 eligible 2017/18 matches (380 per division except Bundesliga at 306). All 2017/18 ordered club pairs, local dates, and scores agree between the [Figshare match archive](https://doi.org/10.6084/m9.figshare.7770422) and pinned [OpenFootball domestic JSON](https://github.com/openfootball/football.json/tree/3b8066e9c5825a84536185b8f11482cee3c7cb97). No matches are excluded. Use the clubs' competition and season as the roster authority. Decode literal Unicode escapes in Wyscout labels, normalize accents and club prefixes, and reconcile short names such as `RC Celta` with `Celta de Vigo`, `Bor. Mönchengladbach` with `Borussia M'gladbach`, and `Lazio Roma` with `Lazio`. Preserve the same identity across seasons. Each league has the same number of clubs entering and leaving: three each in England, Spain, France and Italy, and two in Germany.
+
+The UEFA ledger has 332 club-date records from 258 fixtures involving 33 distinct pilot clubs. It includes 117 Champions League fixtures (eight in qualifying) and 141 Europa League fixtures. Seven clubs entered from each of England, Spain, and Germany and six each from France and Italy. From the group stage onward, the Champions League dates agree between the pinned [OpenFootball export](https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2017-18/uefa.cl.json) and RSSSF for all 109 matches involving pilot clubs. Organizer checks include the [Champions League play-off dates](https://www.uefa.com/uefachampionsleague/news/023c-0e976472f2d0-4d86ff8892ac-1000--uefa-champions-league-play-off-draw), [Europa League entrant lists](https://www.uefa.com/uefaeuropaleague/news/023c-0e974128b01c-bbfaf37af3b8-1000--who-is-in-this-season-s-uefa-europa-league), and the [Europa League final](https://www.uefa.com/uefaeuropaleague/history/seasons/2018/). The Europa League dates were not each checked against UEFA. The ledger includes no cup outcomes and no match outside the two UEFA competitions.
+
+| Frozen input | SHA-256 |
+| --- | --- |
+| Figshare match ZIP | `c8f92bb7533e5c127e043cee764c991b5c25b4f5e70a65be931baae0b1765ce9` |
+| RSSSF source HTML | `4acebbe1b70092308ee2801b31f4a99581c8ab0675f3687da2532c58a69d730e` |
+| OpenFootball Champions League JSON | `e3fe437248d84c71a4b7ff4e09d4e9d41821cc5c26df7f9c8242474970164771` |
+| Local warm-up results | `9d5657c9f822e5920d93abbdeb3725e6d008a229d35c9580ebb77aef21c0959f` |
+| Local 2017/18 league results and XIs | `93ac33b4639b53bdbdf36560fb78904bf22a20c9e7f7e95fb3f2eb941b870262` |
+| Local UEFA club-date ledger | `62b5ec81ee025e4bb7d172f0a0956a5bf92a2e9786820722e340ed2c1959c597` |
