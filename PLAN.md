@@ -39,7 +39,7 @@ Sequence:
    | 4 | J1, J2, Bhutan, AFC club competitions; Ghana and Kenya; New Zealand, Fiji, OFC competitions. |
 
    A batch closes when every cell has a status, not when every cell is checked. Within a batch, take readily available evidence first and leave the rest marked rather than stalling on it.
-2. **Baseline methods offline.** The [continuity experiment](EXPERIMENTS.md#stage-1-results-14-december-2026) kept the rule that promotion and relegation cannot place a division alone. Stage 2 of that experiment is closed; reserve the 2025/26 cross-tier cup matches for the next method comparison. After Batch 2, pre-register a comparison of plain Elo against a draw-aware model with explicit league or tier effects estimated from direct matches. Test sensitivity to starting ratings and bridge removal, and check the warm-up before the first historical season. Cross-region questions wait for Batches 2 and 3. Use ClubElo as a local reference and preserve its source break.
+2. **Baseline methods offline.** The [continuity experiment](EXPERIMENTS.md#stage-1-results-14-december-2026) kept the rule that promotion and relegation cannot place a division alone. Stage 2 of that experiment is closed; reserve the 2025/26 cross-tier cup matches for the next method comparison. That comparison, plain Elo against a draw-aware model with explicit league and tier effects, is now [pre-registered](EXPERIMENTS.md#league-effects-versus-elo-pre-registration-14-december-2026) on the nine audited divisions, with starting-shift and bridge-removal checks and two defined holdouts. Its next milestone is committing the frozen inputs before any fit. The warm-up needed before the first historical season remains a separate check. Questions across regions beyond Europe wait for Batch 3. Use ClubElo as a local reference and preserve its source break.
 3. **Evidence ledgers.** Fill the [evidence ledger](DESIGN.md#what-every-league-season-must-carry) for every pilot league-season and assign each a provisional state. At least one league should land in each state; if none land outside "placed worldwide", the thresholds are too loose.
 4. **Review.** Check the ledgers against DESIGN.md, then decide which provider gaps justify the outreach in section 2 and what capacity section 4 must size.
 
@@ -81,6 +81,17 @@ Use an agreed panel before contacting providers. Start with the big five Europea
 
 **Decision gate:** establish that the promised workload fits the documented and measured free allowances. If it does not, adjust the cadence or coverage promise before selecting a host.
 
+## 5. Late-stage head-to-head comparisons
+
+Toward the end of the project, add two comparison views: **club versus club** and **league versus league** across entire rosters. They draw on the published ratings and the evidence ledger. Whether they need further sources or display permissions, for example to list individual matches, is decided when they are built, under the same rights review as the rest of the product. They do not change the pilot scope. The rules are in [DESIGN.md](DESIGN.md#head-to-head-comparisons):
+
+- Results the clubs actually played and model estimates are shown separately, each with dates. Estimates carry uncertainty.
+- An estimate across leagues appears only when both sides are on the same scale, worldwide or within the same region. Otherwise the view shows each side on its own scale and says why there is no estimate.
+
+The [pre-registered method comparison](EXPERIMENTS.md#league-effects-versus-elo-pre-registration-14-december-2026) scores 90-minute forecasts on a sample of matches between divisions, mostly involving qualifiers and cup entrants from nine European divisions. It is a first piece of the calibration evidence these views need. It does not validate every club pairing, lower-placed clubs, other regions, or full-roster league comparisons.
+
+**Decision gate:** build only after a method has passed the section 3 gate and publication thresholds exist. The estimator must output win, draw, and loss probabilities with uncertainty for any two clubs on a shared scale, and a full-roster expected result between two leagues. Those probabilities must be checked on held-out matches across the range of pairings the views would offer, including lower-placed clubs where such matches exist, and pairings without that evidence stay withheld. The match lists need sources the project may display.
+
 ## Public GitHub documentation
 
 Use the pattern seen in [doubletake's README](https://github.com/rexdotsh/doubletake) and its [separate production findings](https://github.com/rexdotsh/doubletake/blob/main/docs/production-app-findings.md): a reader can get the result up front and follow links to methods, underlying evidence, and caveats. [Nudge](https://github.com/rexdotsh/nudge) shows the value of documenting behavior with concrete examples. [bin's `AGENTS.md`](https://github.com/rexdotsh/bin/blob/main/AGENTS.md) is a separate example of recording contributor-facing repository conventions.
@@ -105,5 +116,6 @@ Use the pattern seen in [doubletake's README](https://github.com/rexdotsh/double
 | Use and identity | Noncommercial first release. Working name Soundings, not cleared; a clearance desk check precedes any public use. |
 | Pilot inputs | Openly licensed and public-domain data, offline. Provider contact deferred until the pilot and separately authorized. |
 | Third-party ratings | Local validation and research citation only; not republished in the product without permission. |
+| Head-to-head views | Club versus club and league versus league, added late in the project. Results actually played and estimates are kept apart; no estimate across scales the evidence does not connect. Build after the method and threshold gates. |
 | Eligible competitions and publication thresholds | Open, pending the pilot, data, and comparison-network audits. |
 | Source licences, provider, software stack, and host | Open, pending verified entitlements, rights, evidence, and capacity. Direction: fit offline and publish precomputed static files. |

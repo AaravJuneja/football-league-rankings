@@ -164,6 +164,43 @@ Sorting never mixes registers. A domestic profile is never drawn below the last 
 
 **Ordering control.** "Order by: whole table, top third, middle third, bottom third". Re-ordering is the product's one animated moment: rows slide to their new positions over about 400 ms so the reader sees which leagues swap when the measure changes. The research shows this happens in practice (Brazil and the Netherlands reverse between Opta's all-club and top-ten summaries; Italy has more strong clubs than Spain despite a lower median; see [FINDINGS.md section G](FINDINGS.md#g-major-league-comparisons)). With reduced motion the rows swap instantly and the changed ranges are briefly outlined.
 
+### Head-to-head comparisons
+
+These are late-stage features (see [PLAN.md section 5](PLAN.md#5-late-stage-head-to-head-comparisons)). Both **club versus club** and **league versus league** have two separate blocks:
+
+- **Matches played:** recorded results, shown only from sources the project may display. The block states its coverage ("Meetings in our records since {date}"). Where no displayable source covers the pairing, it says "No match list available for these clubs" rather than implying they never met.
+- **Estimate as of {date}:** model output. Shown only where the evidence puts both sides on one scale.
+
+**Dates.** Every comparison uses one as-of date for both sides.
+- **Current:** the latest published date available for both sides.
+- **Historical snapshot:** both sides at the same earlier date. It is shown only if ratings for both are published for that date and both were on a shared scale then. It carries that date, each side's season status, and any source or model break near it.
+- **Not offered:** comparisons across different dates, such as 2018/19 Club A against 2024/25 Club B, or a league's 2016/17 table against another's 2025/26. The scale is not stable across seasons and source breaks, so the two sides cannot share one.
+
+**When an estimate is shown.** Both sides must be on a shared scale:
+
+| Both sides are | Estimate |
+| --- | --- |
+| In the same division | Shown |
+| In divisions that are both placed worldwide | Shown |
+| In divisions that are both placed in the same region | Shown |
+| Any other combination: different regions with no worldwide placement, a domestic profile against another league, or anything not rated | Withheld, with this sentence: "No estimate across these leagues. The results connecting {league A} and {league B} are too thin to put them on one scale." |
+| Either side includes a club without enough rated matches | Withheld for that club, or for that league's whole roster |
+
+**Club versus club.**
+
+- **Matches played** lists competitive meetings through the as-of date in records the project may display. Each has its date, competition, round, and venue, and the 90-minute result first; extra time and kicks are noted after it. The summary counts 90-minute wins, draws, and losses and says how many meetings that is.
+- **Estimate as of {date}** gives win, draw, and loss probabilities at 90 minutes as italic ranges. It defaults to a neutral ground, with a switch for either club's home. It also shows each club's season status, plus one sentence on the connection, such as "Their leagues met in [n] matches in 2025/26."
+- **Never shown:** predicted scorelines, odds, or betting language.
+
+**League versus league.**
+
+- **Estimate as of {date}** draws both whole tables on the shared axis, one above the other, with their thirds. It then gives:
+  - italic interval differences for the whole table, the median, and each third;
+  - the full-roster expected result: expected points per match for league A if every club of A played every club of B home and away, at 90 minutes.
+- **Matches played** shows matches between the two leagues' clubs in the rating window, from displayable records. It gives the 90-minute record, the number of clubs involved on each side, the largest single club's share, and the latest date. It also notes that these matches involve qualifiers and cup entrants, mostly from the upper part of each league, so they are not a whole-roster result.
+- **Without a shared scale,** show each available domestic profile around its own median. Keep the axes separate and give the reason the estimate is withheld. Matches played still appear where displayable records exist.
+- **History** is a series of historical snapshots. Each season compares both leagues at the same observation date for that season, and only where both shared a scale then. Other seasons are gaps, and source breaks are drawn as in the history strip.
+
 ## 4. Layout examples
 
 These wireframes show structure. Where a value would be a project estimate it is written as a placeholder (`[est]`, `[range]`). The only numbers are cited reference values, labelled with their source.
@@ -262,6 +299,36 @@ What would place it
 ```
 
 The "what would place it" block turns the missing position into information. Bhutan is the kind of case it is for: the research records one AFC Challenge League draw, Paro 3-3 Abdysh-Ata ([METHODOLOGY.md](METHODOLOGY.md#how-leagues-are-connected)). Whether Bhutan ends up domestic or regional is for the pilot to decide, not this brief.
+
+### Head to head, desktop
+
+Placeholders only.
+
+```text
+Club A  v  Club B                                   As of [date]
+[League], placed worldwide           [League], placed worldwide
+
+Matches played                       [n] meetings since [first date in data]
+  [date]  [competition, round]  at [venue]    [x-y] at 90 min ([note])
+  At 90 minutes: Club A [w] wins, [d] draws, Club B [l] wins
+
+Estimate as of [date]                ground: (neutral)  Club A  Club B
+  Club A win [range]   Draw [range]   Club B win [range]
+  Their leagues met in [n] matches in [season].
+```
+
+```text
+League A  v  League B                               As of [date]
+weaker <-------------------------------------------------------> stronger
+League A   ı ı ı|ı ıı ı ı ı|ı ı ı ı  ı
+League B       ı ı ı|ı ı ı ıı|ı ı ı   ı ı
+Whole table [diff]   Median [diff]   Thirds [diff] [diff] [diff]
+Full roster: League A expects [pts] points per match against League B
+
+Matches played   [n] in [window]: League A [w]-[d]-[l] at 90 minutes.
+                 [k] and [j] clubs involved; [share]% from one club.
+                 Mostly qualifiers and cup entrants, not whole rosters.
+```
 
 ### Mobile
 
@@ -365,6 +432,7 @@ Decision ownership for the project direction now sits with the design and direct
 | Third-party ratings | Used for local validation and cited in research. Not republished in the product without explicit rights; link out instead. | Written permission. |
 | Use | Noncommercial first release: no ads, paid tier, or sponsorship. This keeps the narrower data terms and free hosts in reach. | A deliberate later decision with a rights review. |
 | Publication architecture | Fit offline, publish precomputed static files; host chosen later from HOSTING.md by measured capacity. | Capacity sizing fails for the cadence. |
+| Head-to-head views | Late-stage club versus club and league versus league views. Matches played are shown from displayable records, with their coverage, and kept apart from estimates. Estimates appear only when both sides share a scale and every club involved has enough rated matches. One as-of date per comparison: current or a shared historical snapshot, never mismatched dates. No scorelines or odds. See [head-to-head comparisons](#head-to-head-comparisons). | The chosen method cannot produce calibrated pairwise probabilities, or users need a comparison the rules forbid and evidence supports it. |
 
 Still pending evidence: eligible competition list, thresholds for each state (connection strength, missing results, clubs new to the data), the estimator and its display unit (the design asks for an expected-result unit against a reference club rather than raw rating points, because displayed scales shift with transformations; see [RANKING-SYSTEMS.md, Opta](RANKING-SYSTEMS.md#opta-power-rankings)), latency target, provider, host, and licences for code and published data. Share-alike inputs such as the CC BY-SA Argentina data in [DATA.md](DATA.md#open-data-repositories) may constrain the licence of derived data and must be resolved before any public data release.
 
