@@ -35,14 +35,14 @@ Each step ends with a result that can change the next one.
 - **Second tiers:** the Championship and Segunda appear on the shared scale only if they pass the release checks on cross-tier matches. Otherwise they get domestic profiles.
 - **Observed league tables are supporting pages,** not the product. A set of league tables does not compare leagues. Publish a table only when it matches the organizer's final record, with points adjustments sourced.
 - **Open data decision:** 2024/25 is the release candidate because its UEFA matches are complete in CC0 files. The [2025/26 review](DATA.md#202526-uefa-reuse-review) found a complete CC BY-SA source for the Europa League and Conference League main stages but did not resolve reuse for public estimates. The 2025/26 matches remain available for local retrospective evaluation.
-- **Public corrections:** link to the [GitHub Issues form](https://github.com/AaravJuneja/football-league-rankings/issues/new?template=report-a-problem.yml). Use a plain title while Soundings is on hold pending clearance.
+- **Public corrections:** link to the [GitHub Issues form](https://github.com/AaravJuneja/whole-table/issues/new?template=report-a-problem.yml). Use the plain title **Whole Table** for the first release.
 - **Refresh:** [GitHub Actions](HOSTING.md#scheduled-match-results) fetches current match data. A refresh does not validate a ranking, and only checked static builds go to Cloudflare.
 
 If the ranges are too wide to separate most leagues, publish that finding with the ranges. Do not narrow them with market values or reputation.
 
 ## Direction decided 14 December 2026
 
-The project direction, identity, and presentation rules are recorded in [DESIGN.md](DESIGN.md#7-project-decisions-recorded-with-this-brief), including the working name Soundings (not cleared), the publication states, ranges instead of bare ordinals, no prior-only positions, the ten-season window, confirmed-result freshness, open-data pilot inputs, and a noncommercial first release. Contacting providers and opening accounts each need separate authorization.
+The project direction, identity, and presentation rules are recorded in [DESIGN.md](DESIGN.md#7-project-decisions-recorded-with-this-brief), including the publication states, ranges instead of bare ordinals, no prior-only positions, the ten-season window, confirmed-result freshness, open-data pilot inputs, and a noncommercial first release. The original working name was Soundings; the public title is now Whole Table. Contacting providers and opening accounts each need separate authorization.
 
 ### Pilot before the full audit
 
@@ -159,7 +159,7 @@ Use the pattern seen in [doubletake's README](https://github.com/rexdotsh/double
 | Weak external evidence | Four publication states: placed worldwide, placed in a region (confederation by default), domestic profile, not rated. Positions shown as ranges. Positions that would rest only on priors are withheld. See [DESIGN.md](DESIGN.md#7-project-decisions-recorded-with-this-brief). |
 | Freshness | Updated after confirmed results; no in-play ratings in the first release; "live" is not used. Latency target open, pending measurement. |
 | Connections and seasons in progress | Placement rests on direct or indirect match links; continuity alone cannot place a division. Seasons in progress are profiled from the first round with an as-of date. Thresholds open. |
-| Use and identity | Noncommercial first release. Working name Soundings, not cleared; a clearance desk check precedes any public use. |
+| Use and identity | Noncommercial first release under the descriptive title Whole Table. |
 | Pilot inputs | Openly licensed and public-domain data, offline. Provider contact deferred until the pilot and separately authorized. |
 | Third-party ratings | Local validation and research citation only; not republished in the product without permission. |
 | Rotation and match context | Headline target unchanged (competitive strength). The 2017/18 audit did not support a rotation term. Lineup and availability work is deferred until the core model passes its checks. A lineup-aware candidate requires complete coverage; otherwise the comparison uses the results-first fit. Availability (suspensions, eligibility, confirmed injuries) is a separate audited input. It is used to predict who plays, and tested for anything it adds once the eleven is known. Statuses stay distinct, nothing is applied with hindsight, and there is no universal handicap. See the [availability audit](METHODOLOGY.md#availability-suspensions-injuries-and-eligibility). Thresholds open. |

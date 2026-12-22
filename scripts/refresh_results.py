@@ -14,7 +14,7 @@ from urllib.request import Request, urlopen
 
 API = 'https://api.openligadb.de'
 LICENSE = 'https://opendatacommons.org/licenses/odbl/1-0/'
-REPOSITORY = 'https://github.com/AaravJuneja/football-league-rankings'
+REPOSITORY = 'https://github.com/AaravJuneja/whole-table'
 REPORT = f'{REPOSITORY}/issues/new?template=report-a-problem.yml'
 SEASON = 2026
 SEASON_DIR = f'{SEASON}-{(SEASON + 1) % 100:02}'
@@ -34,7 +34,7 @@ MATCHDAY = re.compile(r'(\d+)\.\s*Spieltag')
 def fetch(path):
     request = Request(f'{API}/{path}', headers={
         'Accept': 'application/json',
-        'User-Agent': f'FootballLeagueRankings (+{REPOSITORY}/issues)',
+        'User-Agent': f'WholeTable (+{REPOSITORY}/issues)',
     })
     for attempt in range(3):
         try:

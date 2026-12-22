@@ -1,6 +1,6 @@
 # Design and brand brief
 
-**Status:** working brief as of 14 December 2026, with the [first release scope](#first-release-scope) added on 22 December. It sets the identity, product structure, and visual direction for the project and records the project decisions taken with it. Nothing here is built, published, or cleared. The research record stays in [FINDINGS.md](FINDINGS.md), [METHODOLOGY.md](METHODOLOGY.md), [RANKING-SYSTEMS.md](RANKING-SYSTEMS.md), [DATA.md](DATA.md), and [HOSTING.md](HOSTING.md); [PLAN.md](PLAN.md) carries the decisions into the research sequence.
+**Status:** working brief as of 14 December 2026, with the [first release scope](#first-release-scope) and [public title](#public-title-whole-table) updated on 22 December. It sets the identity, product structure, and visual direction for the project. The site designs are still proposals. The research record stays in [FINDINGS.md](FINDINGS.md), [METHODOLOGY.md](METHODOLOGY.md), [RANKING-SYSTEMS.md](RANKING-SYSTEMS.md), [DATA.md](DATA.md), and [HOSTING.md](HOSTING.md); [PLAN.md](PLAN.md) carries the decisions into the research sequence.
 
 Every number in this brief is either a count from the research documents or a reference rating produced by ClubElo and labelled as such. None of it is a project ranking. No project ranking exists yet.
 
@@ -29,12 +29,16 @@ The first release is an **experimental comparison of the nine audited European d
 - **Overlap is explained in words.** When two leagues' ranges overlap too much to separate, write "The results do not separate these leagues." Do not number the rows.
 - **Each league page** has the whole table, thirds, the matches the comparison rests on, and its observed final table where that table has been verified.
 - **Observed and estimated figures look different,** following the [italic rule](#type).
-- **Plain title** until Soundings is cleared. No wordmark.
+- **Plain title:** Whole Table. No wordmark.
 - **Left for later:** head-to-head views, reordering by thirds, and a ten-season history.
 
 ## 2. Working identity
 
-### Recommended working name: Soundings
+### Public title: Whole Table
+
+Whole Table describes what the comparison includes: clubs from the top to the bottom of each league. Pair the title with a description of league strength so it is clear that the main view compares leagues, rather than showing ordinary standings.
+
+### Earlier working name: Soundings
 
 A sounding is a measured depth at one point. Charts print soundings only where someone has actually measured, date the surveys, grade their reliability, and leave unsurveyed water visibly blank rather than guessing.
 
@@ -47,23 +51,20 @@ That maps onto this project unusually closely:
 
 The project already uses "anchoring" for external links. That overlap helps the vocabulary but is a trap for imagery; see the restraint rules in section 6.
 
-**Status of the name.** This is a working name for documents and planning. It is a common English word and has not been checked for conflicting football, sports-data, or media uses, trademarks, domains, or repository names. Nothing may claim it is available. A clearance desk check happens before any public use (see [PLAN.md](PLAN.md#direction-decided-14-december-2026)).
+The chart design keeps these ideas. Whole Table is the public title because it is easier to understand without the nautical reference.
 
 ### Alternatives considered
 
 | Name | Strength | Why it is not the lead |
 | --- | --- | --- |
-| **Whole Table** | Football-native and instantly says "every club counts". | Says nothing about evidence limits, which is the harder and more distinctive half. Kept as a descriptive line (below). |
 | **On the Level** | Honesty plus the pyramid sense of "level". | An idiom first and a name second; reads as a column title. |
 | **Common Ground** | Literal: leagues compared through shared opponents. | Very generic and heavily used; weak recall. |
 | **Depth Chart** | Depth plus chart. | Owned by American football roster vocabulary. |
 
-If clearance fails, fall back to **Whole Table** rather than inventing a new metaphor; the brief's structure and visuals do not depend on the nautical sense.
-
 ### Positioning and core copy
 
 - **Strapline:** Whole-league strength, measured as far as the results reach.
-- **One sentence:** Soundings compares men's domestic football leagues by every club in them, not just the top few, and shows plainly where the results stop supporting a comparison.
+- **One sentence:** Whole Table compares men's domestic football leagues with equal weight for every club and shows where the results support a comparison.
 - **Homepage introduction:** A league is as strong as its whole table. We rate every club from confirmed results, then place leagues against each other only as far as match results connect them, directly or through other leagues. Where the connection is too thin, we say so instead of guessing.
 - **Why positions rarely move:** League positions change when clubs from different leagues meet. The spread inside a league changes every matchday.
 
@@ -71,7 +72,7 @@ The last line answers a real expectation gap. In zero-sum rating systems with fi
 
 ### Interface vocabulary
 
-The metaphor lives in the name and the drawing. Interface copy stays plain.
+The chart uses the visual conventions of a survey. Interface copy stays plain.
 
 | Concept | Interface wording | Never write |
 | --- | --- | --- |
@@ -222,7 +223,7 @@ These wireframes show structure. Where a value would be a project estimate it is
 ### Index, desktop
 
 ```text
-Soundings                                   Leagues   Method   Data   Disputes
+Whole Table                                 Leagues   Method   Data   Disputes
 
 A league is as strong as its whole table. We rate every club from confirmed
 results, then place leagues only as far as match results connect them.
@@ -270,7 +271,7 @@ Connections       [n] direct matches against [k] other leagues; [j] more
                   leagues reached through others. [share]% of match links
                   from one club. Latest [date].
 
-Reference only: ClubElo ratings, not Soundings estimates
+Reference only: ClubElo ratings, separate from Whole Table estimates
                   Highest   Median    Mean of lowest three   Lowest
   La Liga         2,000     1,746.0   1,639.3                1,579
   Premier League  2,002     1,825.5   1,657.3                1,626
@@ -295,7 +296,7 @@ Bottom three -10.6  +26.7  -29.4  -17.7  +18.4   +3.1  +47.9   +3.3  ║  +18.0 
 
 In the build the break is a real gap in any line or dot plot, with the magenta break mark and a one-line note. Snapshot dates that differ from 1 June (1 August 2020; 15 June 2023) are marked on their columns.
 
-For Soundings history, name the leagues compared and describe movement relative to that panel. Mark size and format changes, label truncated seasons, and show the continuing-club change beside the actual-roster change when both are supported, with the number of clubs compared. The [history checks](METHODOLOGY.md#historical-comparisons) govern when the series can be joined across seasons.
+For Whole Table's history, name the leagues compared and describe movement relative to that panel. Mark size and format changes, label truncated seasons, and show the continuing-club change beside the actual-roster change when both are supported, with the number of clubs compared. The [history checks](METHODOLOGY.md#historical-comparisons) govern when the series can be joined across seasons.
 
 ### Domestic profile page
 
@@ -349,7 +350,7 @@ Matches played   [n] in [window]: League A [w]-[d]-[l] at 90 minutes.
 ### Mobile
 
 ```text
-Soundings                       Menu
+Whole Table                     Menu
 Order by  whole table  v
 
 Placed worldwide
@@ -400,7 +401,7 @@ Scale (px, from the classical sequence): 14 captions and axis labels, 16 table t
 
 - A club is a vertical tick, 1.5 px by 14 px. Hover or focus labels it with the club name and its italic estimate.
 - An interval is a `band` bar with `ink` end caps; the estimate is a 7 px `ink` dot.
-- The wordmark is "Soundings" in Archivo, preceded by nine ticks of varying spacing that end in a short hatch: the product's own drawing of a league whose scale stops. No anchor, wave, or compass rose, ever.
+- Set the plain Whole Table title in Archivo. Reserve the ticks and hatching for the data.
 
 ### Restraint rules
 
@@ -423,7 +424,7 @@ First pass, and what changed:
 Remaining risks:
 
 - **The italic convention can be missed.** If testing shows readers do not notice it, keep it as a secondary cue and add the word "est." to headline figures; do not drop the distinction.
-- **The name is oblique for many football readers,** and for readers whose first language is not English. The strapline must always sit next to it at first contact. If clearance fails or early readers find it opaque, switch to Whole Table.
+- **The title can suggest ordinary standings.** Keep the league-strength strapline with it on the first screen.
 - **Strips get crowded** for very large or grouped divisions (the 2025 Série D listed 64 clubs across eight groups in [DATA.md](DATA.md#competition-season-checks)). Grouped divisions get one strip per group under a shared bracket, profiled at the level the evidence supports.
 - **Three registers are harder to share** than one list. That is the cost of honesty and the central tension in section 8.
 - **Serif data can read academic.** The Archivo league names and the chart canvas have to carry the football energy; if they do not, the type pairing is the first thing to revisit.
@@ -434,7 +435,7 @@ Decision ownership for the project direction now sits with the design and direct
 
 | Decision | Settled now | Reopen if |
 | --- | --- | --- |
-| Working name | Soundings, working only; fallback Whole Table. | Clearance desk check or reader testing fails. |
+| Public title | Whole Table, paired with a league-strength description. | Readers confuse it with ordinary standings. |
 | No single global list | The index has worldwide, regional, and domestic registers plus a not-rated list. No bare ordinals; ranks are ranges. | Never as a default; an ordinal may appear only when the range is one place. |
 | Publication states | Placed worldwide, placed in a region, domestic profile, not rated. Thresholds are set by the method evaluation, not here. | Pilot shows a needed fifth state. |
 | Regions | Confederations by default. AFC East and West, or other subdivisions, only if the comparison network says so. | Network audit. |
@@ -445,7 +446,7 @@ Decision ownership for the project direction now sits with the design and direct
 | Seasons in progress | Profiles publish from the first round with an as-of date, season status, and wider intervals for clubs rated mainly from earlier seasons. Clubs without enough rated matches withhold the whole-table estimate and position; a labelled rated-clubs-only figure may be shown. See [seasons in progress](#seasons-in-progress). | Early-season estimates prove too unstable to publish. Delay the current-season view until a threshold of rounds is reached and keep the last completed season in history. |
 | History window | The ten most recent seasons completed before the data cutoff: 2016/17 to 2025/26 for August to May calendars, the matching ten calendar years elsewhere. Shorter where evidence is thinner, with gaps shown. | Source coverage. |
 | Freshness | Updated after confirmed results; no in-play ratings in the first release; the word "live" is not used. The latency target waits for measurement. | In-play becomes a funded, evidenced workstream. |
-| Corrections | Link to the [public problem report](https://github.com/AaravJuneja/football-league-rankings/issues/new?template=report-a-problem.yml) from the site and source notes. Readers can report fixture, club, methodology and site problems. | The owner changes the reporting channel. |
+| Corrections | Link to the [public problem report](https://github.com/AaravJuneja/whole-table/issues/new?template=report-a-problem.yml) from the site and source notes. Readers can report fixture, club, methodology and site problems. | The owner changes the reporting channel. |
 | Data for the pilot | Openly licensed and public-domain inputs only, worked offline. Provider outreach waits until the pilot shows which gaps matter. | Pilot shows open data cannot support the panel. |
 | Third-party ratings | Used for local validation and cited in research. Not republished in the product without explicit rights; link out instead. | Written permission. |
 | Use | Noncommercial first release: no ads, paid tier, or sponsorship. This keeps the narrower data terms and free hosts in reach. | A deliberate later decision with a rights review. |

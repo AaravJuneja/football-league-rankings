@@ -10,13 +10,13 @@ Use **Cloudflare Workers with static files only**, on the Free plan and a `worke
 - **Leave out:** R2, paid features, analytics, cookies, and third-party scripts or fonts.
 - **While experimental:** ask search engines not to index the site, and set a strict content security policy.
 - **Updates:** [GitHub Actions](#scheduled-match-results) refreshes source snapshots independently. Publish rankings after a refit and its checks. Keep the previous release online with its date if a refit fails.
-- **Before the first deployment:** recheck the current limits, confirm that no payment method is attached, and link to the [public problem report](https://github.com/AaravJuneja/football-league-rankings/issues/new?template=report-a-problem.yml).
+- **Before the first deployment:** recheck the current limits, confirm that no payment method is attached, and link to the [public problem report](https://github.com/AaravJuneja/whole-table/issues/new?template=report-a-problem.yml).
 
 GitHub Pages is the fallback. On the Free plan it needs a public repository.
 
 ### Scheduled match results
 
-[Refresh football results](https://github.com/AaravJuneja/football-league-rankings/actions/workflows/refresh-results.yml) runs daily at 06:23 UTC, on changes to the refresh code, and on manual dispatch. It checks [OpenLigaDB](https://www.openligadb.de/en/terms-of-use) for changes to nearby matchdays and one rotating matchday per competition. Older corrections may take longer to appear. It fetches changed matchdays, verifies fixture counts and distinct IDs, and publishes to [`live-results`](https://github.com/AaravJuneja/football-league-rankings/tree/live-results) only when the snapshot passes validation. A failed run leaves the previous snapshot available. GitHub may delay scheduled runs or disable the schedule after 60 days of public-repository inactivity.
+[Refresh football results](https://github.com/AaravJuneja/whole-table/actions/workflows/refresh-results.yml) runs daily at 06:23 UTC, on changes to the refresh code, and on manual dispatch. It checks [OpenLigaDB](https://www.openligadb.de/en/terms-of-use) for changes to nearby matchdays and one rotating matchday per competition. Older corrections may take longer to appear. It fetches changed matchdays, verifies fixture counts and distinct IDs, and publishes to [`live-results`](https://github.com/AaravJuneja/whole-table/tree/live-results) only when the snapshot passes validation. A failed run leaves the previous snapshot available. GitHub may delay scheduled runs or disable the schedule after 60 days of public-repository inactivity.
 
 The separate branch carries 2026/27 OpenLigaDB data under ODbL 1.0. Its coverage is three domestic leagues and the three UEFA league phases. This is an upstream feed with community-entered scores, separate from verified match evidence, frozen research inputs and site releases. The workflow uses a standard GitHub-hosted runner and the repository token; readers never need to poll the provider.
 
