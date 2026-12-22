@@ -106,6 +106,23 @@ Match-level inputs, target rows, and aliases from sources with unresolved reuse 
 | `outside-inputs.csv` | `134c34505c83651680e427102db109e1fe186f562d3130eb94e50285f5a5e02f` |
 | `target-u.csv` | `99871532dde0da3bb0e8b3dde7f1ef2a34c68115b158ecb2c127746698a35305` |
 | `target-c.csv` | `4b640330f28de768e36ed020606fa82bad7e28700170cdc50b795bf0d2aee103` |
+
+## Expanded European development freeze, 22 December 2026
+
+This is a separate retrospective freeze for the [revised experiment](PLAN.md#revised-sequence). It covers 2020/21 to 2024/25 and leaves the two-season files above intact. It supplies fixture structure for known-answer simulation and warm-up for rolling origins; it does not contain the 2025/26 evaluation target or prospective 2026/27 results.
+
+- **Sample:** 896 club-seasons in the nine pilot divisions. The fit sample has 17,097 regular-season domestic matches, 197 direct domestic cup ties between tracked tiers, 2,076 UEFA main-competition matches and 424 UEFA qualifying matches. UEFA games between two outside clubs remain in the network. Four awarded, two unplayed and two split-date UEFA fixtures and 15 non-regulation domestic results are recorded separately. Domestic play-offs and cup ties outside the selected cross-tier pairs are out of scope.
+- **Score, identity and venue:** use the played date, 90-minute goals, competition-season rosters and verified UEFA club identities. Keep provisional home designations, confirmed alternate grounds and neutral venues separate. The [reconciliation](PILOT.md#five-season-reconciliation-and-development-freeze-22-december-2026) records the sources, corrections, ground evidence and limits. Promotion links are continuity evidence, separate from head-to-head results.
+- **Qualifying sensitivity:** `fixtures-without-qualifying.csv` removes exactly 424 fixtures. That removes 36 direct matches against outside clubs and 388 outside-club versus outside-club matches in 2024/25. It leaves every earlier season and the 153 direct 2024/25 pilot-division links unchanged. Neither cut equalizes club selection across seasons.
+- **Revisions:** the local manifest lists each OpenFootball path, Git revision and SHA-256, the fixed Football Charts input hash, and hashes for the crosswalk, venue and verification ledgers. The manifests and rows contain adapted data and stay local under `.pilot-local/europe-history/development-v1/`. Publication rights remain a separate gate.
+
+| Local file | SHA-256 |
+| --- | --- |
+| `fixtures.csv` | `e095ebe4f4d1cbf8c3270f6a03e2784d32da86980a916056863518f26ee559fd` |
+| `fixtures-without-qualifying.csv` | `fa2483a354c3276d369e81eff79c791942bc4dcb662a4528f7b0c61d48fad4ae` |
+| `rosters.csv` | `ae4faee5ff854c01ea6f4930a5c4e17c6cb21295b7027cf16559bab27ad0670c` |
+| `excluded.csv` | `32af43d7a3ffa8d58b59f8dee4ea499f12efa21daf1d1e1e50384d6091f0f95d` |
+| `manifest.json` | `3bee7aad743a1a2e13d2ff34126696e750deb07e28cc4cee74278df2375b05a3` |
 | `rosters.json` | `4c999564cc836a89cf107ecdbd35341414c16fc57e54db28f6d82346a2df1baf` |
 | `aliases.json` | `87fe7cb64633b24c5561bb51d463a18ff6ddc997f0648420b1209b4b84c980c8` |
 | `exclusions.json` | `0361f35d94a21193783a27d4661c76705a6b761f3571acbcc5bfd6dec10ae39b` |
