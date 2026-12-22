@@ -73,16 +73,20 @@ def read_schedule(path, membership, seasons):
     fixtures = []
     seen = set()
     for row in read_csv(path):
+        phase = row['phase']
+        # The legacy 2025/26 holdout labels the Nice and Benfica qualifying legs as main.
+        if row['competition'] in CONTINENTAL and 'qualifying' in row['stage'].casefold():
+            phase = 'qualifying'
         fixture = Fixture(
             season=int(row['season']), day=date.fromisoformat(row['date']),
             competition=row['competition'], stage=row['stage'], home=row['home'], away=row['away'],
-            home_division=row['home_div'], away_division=row['away_div'], venue=row['venue'], phase=row['phase'],
+            home_division=row['home_div'], away_division=row['away_div'], venue=row['venue'], phase=phase,
         )
         if fixture.season not in seasons or not date(fixture.season, 7, 1) <= fixture.day < date(fixture.season + 1, 7, 1):
             raise ValueError(f'Fixture outside the declared seasons: {fixture.key}')
         if fixture.key in seen or fixture.home == fixture.away:
             raise ValueError(f'Duplicate or self fixture: {fixture.key}')
-        if fixture.venue not in VENUES or fixture.phase not in {'main', 'qualifying'} or row.get('exclusion'):
+        if fixture.venue not in VENUES or row['phase'] not in {'main', 'qualifying'} or row.get('exclusion'):
             raise ValueError(f'Invalid or excluded fixture: {fixture.key}')
         divisions = (membership.get((fixture.season, fixture.home), ''), membership.get((fixture.season, fixture.away), ''))
         if divisions != (fixture.home_division, fixture.away_division):
@@ -122,6 +126,7 @@ def season_split(historical, held_out, origin, *, include_qualifying):
     training = tuple(match for match in historical if match.day < cutoff
                      and (include_qualifying or match.phase == 'main'))
     candidates = held_out if origin == 2025 else historical
+    # Use the same targets under both training windows and retain legacy qualifiers separately.
     evaluation = tuple(match for match in candidates if match.season == origin and match.phase == 'main' and (
         match.competition not in CONTINENTAL or match.home_division and match.away_division
         and match.home_division != match.away_division
@@ -131,7 +136,8 @@ def season_split(historical, held_out, origin, *, include_qualifying):
 
 def main():
     historical, held_out, membership = load_network()
-    print(f'{len(historical):,} historical fixtures; {len(held_out):,} forecast targets for 2025/26; '
+    qualifiers = sum(match.phase == 'qualifying' for match in held_out)
+    print(f'{len(historical):,} historical fixtures; {len(held_out):,} 2025/26 fixtures ({qualifiers} qualifiers); '
           f'{len(membership):,} club-seasons')
     for season in SEASON_ORIGINS:
         training, targets = season_split(historical, held_out, season, include_qualifying=False)
