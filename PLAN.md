@@ -34,7 +34,7 @@ Each step ends with a result that can change the next one.
 - **What it shows:** the nine audited European divisions compared across their whole rosters, with ranges, thirds, and the matches the comparison rests on. It is labelled **Experimental** and states that ranges overlap.
 - **Second tiers:** the Championship and Segunda appear on the shared scale only if they pass the release checks on cross-tier matches. Otherwise they get domestic profiles.
 - **Observed league tables are supporting pages,** not the product. A set of league tables does not compare leagues. Publish a table only when it matches the organizer's final record, with points adjustments sourced.
-- **Open data decision:** the 2024/25 UEFA matches are complete in CC0 files. The 2025/26 Europa League and Conference League main-competition results come from a CC BY-SA compilation. Before showing 2025/26, either find a source with clearer terms or decide how the share-alike terms apply to published estimates. Until then, 2024/25 is the latest season that can use CC0 UEFA inputs throughout.
+- **Open data decision:** 2024/25 is the release candidate because its UEFA matches are complete in CC0 files. The [2025/26 review](DATA.md#202526-uefa-reuse-review) found a complete CC BY-SA source for the Europa League and Conference League main stages but did not resolve reuse for public estimates. The 2025/26 matches remain available for local retrospective evaluation.
 - **Also needed before going public:** a corrections contact chosen by the owner, and a plain title. The name Soundings stays on hold until it is cleared.
 
 If the ranges are too wide to separate most leagues, publish that finding with the ranges. Do not narrow them with market values or reputation.
