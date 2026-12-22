@@ -103,9 +103,9 @@ The first league-effect model was deliberately simple: one strength per club per
 
 The lead calculation, provisional until evaluated:
 
-1. **Opponent pool.** Take every club in the leagues being compared. Each league has equal total weight, so a 20-club league does not count more than an 18-club one. Fix the pool for each release and season.
-2. **Expected result.** For each club, calculate the expected share of points at 90 minutes against every other club in the pool, once at home and once away, using the same cross-border home advantage for all. A win counts 1, a draw 0.5, and a loss 0.
-3. **League figure.** Average over all clubs in the league, equally weighted. Thirds and the median use the same club figures.
+1. **Opponent pool.** Take every club in the comparison's season rosters. Each league has equal total weight, so a 20-club league does not count more than an 18-club one. Fix the pool for each release and season, including when rerunning a comparison with fewer match links. In the European pilot the selected outside opponents help estimate strengths but are outside the pool.
+2. **Expected result.** For each club, calculate the expected share of points at 90 minutes against every other club in the pool, once at home and once away, using the same cross-border home advantage for all. A win counts 1, a draw 0.5, and a loss 0. Distribute the weight of a club's own league across its other clubs, leaving the weights of the other leagues intact. After averaging all club figures, the own-league component is exactly 0.5.
+3. **League figure.** Average over all clubs in the league, equally weighted. For the thirds and median, sort each draw by the same club figures and put any remainder in the middle third. The [whole-roster calculation](model/summary.py) works from strength draws; it does not decide which comparisons to publish.
 4. **Two leagues directly.** Average the expected result over every pairing between their clubs, home and away. This is the figure for the later league-versus-league view.
 5. **Ranges.** Repeat the calculation for each draw from the model's distribution. Show the central 90% as the range for strength and for rank. Say one league is stronger than another only when it comes out ahead in at least 95% of draws; otherwise say the evidence does not separate them.
 
