@@ -669,6 +669,23 @@ The release figure averages each 2024/25 roster over a common league-balanced po
 
 For S0, require uniform randomized ranks for each of the five hyperparameters and the joint match log likelihood (two-sided KS `p > 0.05/6` for each). Across each scenario, at most 5% of the claimed stronger-than pairs may be false. A claim requires at least 95.5% of draws in one direction. Record all fit failures as uncovered and fail above 1%. Also report pairwise headline and roster-average coverage, median Elo-equivalent interval half-width, claim counts, and standard errors clustered by world. Use the fixed run sizes. If S0 fails only the rank check, keep the same model, register a NUTS configuration and new seed before rerunning S0, and proceed to S2 and S3 only after S0 passes. Any failures of the coverage or false-claim gates require a revised registration before fitting real outcomes.
 
+### S0 numerical amendment, registered before the independent rerun
+
+The first S0 attempt used seed root `2026122231` and stopped after 73 of the 300 registered worlds. Four worlds (0, 17, 28, and 61) failed with `Hyperparameter fit did not converge: Desired error not necessarily achieved due to precision loss.` Four failures exceed the fixed gate of at most three in 300, so this attempt has an irrevocable fit-failure-gate breach. The other 227 worlds had no persisted result. Preserve the attempt as-is; do not resume it or reuse any of its rows. Its partial prefix does not establish coverage, false-claim, or rank results.
+
+The error message identifies a numerical convergence symptom but does not prove its cause. Before a fresh gate run, make this solver-only correction to the outer hyperparameter mode fit:
+
+- Keep BFGS, the same objective, zero initial state, `gtol = 0.15`, and `maxiter = 18`.
+- Replace SciPy's forward finite difference with a callable centered finite difference using the fixed absolute step `h = 0.025` in each coordinate.
+- Accept a fit only when its coordinates, objective, and Jacobian are finite and the Jacobian infinity norm is at most `0.5`. Do not require SciPy's `success` flag in addition to this existing numerical acceptance rule.
+- Keep the model, priors, importance proposal, 100 importance nodes, 2,000 posterior draws, 999 rank draws, world count, and all S0 gates unchanged. Record the exact solver configuration in `run.json`.
+
+Before the independent gate run, check the new gradient on synthetic development worlds only. Regenerate S0 worlds 0, 17, 28, and 61, plus control worlds 1, 2, 3, and 4, from the original seed root `2026122231`. Run only each outer mode fit. At both the zero start and its fitted mode, compare the production `h = 0.025` gradient with centered gradients at `h = 0.0125` and `h = 0.00625`. Each reference objective evaluation uses a fresh conditional fit with `start=None`, which initializes state entries to zero except draw-threshold entries at their prior means; it uses no warm start or cache. All eight mode fits must meet the finite-value and `0.5` acceptance rule. At both points, each adjacent gradient comparison must differ by at most `0.05` in infinity norm. At the fitted mode, the `h = 0.00625` gradient must also have infinity norm at most `0.5`. If any check fails, record it and settle a further amendment before starting the gate run. This is a numerical regression screen, not gate evidence.
+
+The amended gate run uses the independent seed root `2026122232` and reruns all 300 S0 worlds from scratch. It does not retry selected worlds from the failed attempt. Run S2 and S3 only if this complete amended S0 run passes every registered gate. Real held-out outcomes remain unopened.
+
+As a separate data-boundary guard, the S0 builder loads and verifies only the historical freeze; it does not parse the target roster or schedule. The registered target-manifest hash remains metadata only and is labelled accordingly in `run.json`. The synthetic network remains the same 19,370 main-phase historical fixtures and membership through 2024. This guard does not alter the estimand or any gate.
+
 ### Checks before publication
 
 - **Starting influence:** perturb each first-season division mean by `±200` Elo-equivalent points. Check that no more than 25 points of the corresponding offset relative to the other eight divisions remain at the final season. A finite range from continuity alone does not place an isolated division; require direct cross-division links for each placed division and separately test removing all domestic cups.

@@ -96,22 +96,27 @@ def read_schedule(path, membership, seasons):
     return tuple(fixtures)
 
 
-def load_network(history=HISTORY_PATH, target=TARGET_PATH):
+def load_history(history=HISTORY_PATH):
     manifest = verify_manifest(history, HISTORY_MANIFEST, 'outputs', ('rosters.csv', 'fixtures.csv'))
+    membership = roster_lookup(history / 'rosters.csv')
+    historical = read_schedule(history / 'fixtures.csv', membership, range(2020, 2025))
+    counts = manifest['selection_counts']
+    if (len(historical), len(membership)) != (counts['matches'], counts['club_seasons']):
+        raise ValueError('Historical fixture or roster count differs from its manifest')
+    return historical, membership
+
+
+def load_network(history=HISTORY_PATH, target=TARGET_PATH):
+    historical, membership = load_history(history)
     target_manifest = verify_manifest(target, TARGET_MANIFEST, 'output_files', ('rosters.csv', 'schedule.csv'))
     if target_manifest['training_manifest_sha256'] != HISTORY_MANIFEST:
         raise ValueError('Forecast targets were joined to a different historical freeze')
 
-    membership = roster_lookup(history / 'rosters.csv')
     target_membership = roster_lookup(target / 'rosters.csv')
     if membership.keys() & target_membership.keys():
         raise ValueError('Training and target rosters overlap by season and club')
     membership.update(target_membership)
-    historical = read_schedule(history / 'fixtures.csv', membership, range(2020, 2025))
     held_out = read_schedule(target / 'schedule.csv', membership, {2025})
-    counts = manifest['selection_counts']
-    if (len(historical), len(membership) - len(target_membership)) != (counts['matches'], counts['club_seasons']):
-        raise ValueError('Historical fixture or roster count differs from its manifest')
     if Counter(match.competition for match in held_out) != target_manifest['matches_by_competition']:
         raise ValueError('Forecast target counts differ from their manifest')
     if len(target_membership) != target_manifest['club_count']:

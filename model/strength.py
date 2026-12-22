@@ -15,6 +15,10 @@ PRIOR_LOCATION = np.array([np.log(0.5), logit(0.8), np.log(0.10), np.log(0.70), 
 PRIOR_SCALE = np.array([0.3, 0.6, 0.6, 0.4, 0.5])
 NEUTRAL = {'neutral', 'relocated neutral'}
 ELO_UNIT = 400 / np.log(10)
+HYPERPARAMETER_GRADIENT_STEP = 0.025
+HYPERPARAMETER_GTOL = 0.15
+HYPERPARAMETER_MAXITER = 18
+HYPERPARAMETER_GRADIENT_LIMIT = 0.5
 
 
 def log_probability(gap, threshold, outcome):
@@ -27,6 +31,16 @@ def log_probability(gap, threshold, outcome):
 def sample_results(gap, threshold, rng):
     uniform = rng.random(len(gap))
     return np.where(uniform < expit(gap - threshold), 0, np.where(uniform < expit(gap + threshold), 1, 2))
+
+
+def centered_gradient(function, point, step=HYPERPARAMETER_GRADIENT_STEP):
+    point = np.asarray(point, dtype=float)
+    gradient = np.empty_like(point)
+    for index in range(point.size):
+        offset = np.zeros_like(point)
+        offset[index] = step
+        gradient[index] = (function(point + offset) - function(point - offset)) / (2 * step)
+    return gradient
 
 
 def derivatives(gap, threshold, outcome):
@@ -222,7 +236,7 @@ def conditional_fit(network, outcomes, coordinates, start=None, shifts=None):
     raise RuntimeError('Conditional fit did not converge')
 
 
-def posterior(network, outcomes, rng, *, importance_draws=100, draws=2000):
+def fit_hyperparameters(network, outcomes):
     dimensions = len(PRIOR_LOCATION)
     cached = {}
     warm_start = None
@@ -239,10 +253,31 @@ def posterior(network, outcomes, rng, *, importance_draws=100, draws=2000):
     def objective(coordinates):
         return -log_target(coordinates)
 
-    optimum = minimize(objective, np.zeros(dimensions), method='BFGS',
-                       options={'eps': 0.025, 'gtol': 0.15, 'maxiter': 18})
-    if not np.isfinite(optimum.fun) or np.linalg.norm(optimum.jac, ord=np.inf) > 0.5:
+    initial_gradient = None
+
+    def gradient(coordinates):
+        nonlocal initial_gradient
+        result = centered_gradient(objective, coordinates)
+        if initial_gradient is None:
+            initial_gradient = result.copy()
+        return result
+
+    def current_warm_start():
+        return warm_start
+
+    optimum = minimize(objective, np.zeros(dimensions), method='BFGS', jac=gradient,
+                       options={'gtol': HYPERPARAMETER_GTOL, 'maxiter': HYPERPARAMETER_MAXITER})
+    finite = (np.all(np.isfinite(optimum.x)) and np.isfinite(optimum.fun)
+              and np.all(np.isfinite(optimum.jac)))
+    gradient_norm = float(np.linalg.norm(optimum.jac, ord=np.inf)) if finite else float('inf')
+    if not finite or gradient_norm > HYPERPARAMETER_GRADIENT_LIMIT:
         raise RuntimeError(f'Hyperparameter fit did not converge: {optimum.message}')
+    return optimum, objective, initial_gradient, current_warm_start
+
+
+def posterior(network, outcomes, rng, *, importance_draws=100, draws=2000):
+    optimum, objective, _, current_warm_start = fit_hyperparameters(network, outcomes)
+    dimensions = len(PRIOR_LOCATION)
     center = optimum.x
     offsets = np.eye(dimensions) * 0.1
     center_value = objective(center)
@@ -260,7 +295,7 @@ def posterior(network, outcomes, rng, *, importance_draws=100, draws=2000):
     noise = rng.standard_normal((importance_draws, dimensions))
     noise /= np.sqrt(rng.chisquare(df, importance_draws) / df)[:, None]
     locations = center + noise @ proposal.T
-    log_weights = np.array([log_target(coordinates) for coordinates in locations])
+    log_weights = np.array([-objective(coordinates) for coordinates in locations])
     log_weights += (df + dimensions) / 2 * np.log1p((noise**2).sum(axis=1) / df)
     weights = softmax(log_weights)
     # Stratified resampling limits duplicate hyperparameter draws without changing their weights.
@@ -271,7 +306,7 @@ def posterior(network, outcomes, rng, *, importance_draws=100, draws=2000):
     assignment = order[np.searchsorted(cumulative, points, side='right')]
     samples = np.empty((draws, len(network.index)))
     for index, count in zip(*np.unique(assignment, return_counts=True), strict=True):
-        fit = conditional_fit(network, outcomes, locations[index], warm_start)
+        fit = conditional_fit(network, outcomes, locations[index], current_warm_start())
         accepted = []
         remaining = count
         for _ in range(15):

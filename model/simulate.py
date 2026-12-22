@@ -11,22 +11,42 @@ import numpy as np
 from scipy.sparse.linalg import spsolve_triangular
 from scipy.stats import kstest
 
-from model.inputs import CONTINENTAL, HISTORY_MANIFEST, TARGET_MANIFEST, load_network
-from model.strength import ELO_UNIT, PRIOR_LOCATION, PRIOR_SCALE, Network, log_probability, posterior, sample_results
+from model.inputs import CONTINENTAL, HISTORY_MANIFEST, TARGET_MANIFEST, load_history
+from model.strength import (
+    ELO_UNIT,
+    HYPERPARAMETER_GRADIENT_LIMIT,
+    HYPERPARAMETER_GRADIENT_STEP,
+    HYPERPARAMETER_GTOL,
+    HYPERPARAMETER_MAXITER,
+    PRIOR_LOCATION,
+    PRIOR_SCALE,
+    Network,
+    log_probability,
+    posterior,
+    sample_results,
+)
 from model.summary import whole_rosters
 
 
 SCENARIOS = {'S0': 0, 'S2': 2, 'S3': 3}
-SEED = 2026122231
+SEED = 2026122232
 WORLDS = 300
 POSTERIOR_DRAWS = 2000
 CALIBRATION_DRAWS = 999
-ENGINE = 'importance-laplace'
+ENGINE = 'importance-laplace-centered-bfgs'
+SOLVER = {
+    'method': 'BFGS',
+    'gradient': 'centered finite difference',
+    'step': HYPERPARAMETER_GRADIENT_STEP,
+    'gtol': HYPERPARAMETER_GTOL,
+    'maxiter': HYPERPARAMETER_MAXITER,
+    'accepted_gradient_inf_norm': HYPERPARAMETER_GRADIENT_LIMIT,
+}
 NETWORK = None
 
 
 def build_network():
-    history, _, membership = load_network()
+    history, membership = load_history()
     fixtures = tuple(fixture for fixture in history if fixture.phase == 'main')
     if len(fixtures) != 19370:
         raise ValueError('The primary simulation requires 19,370 fixtures')
@@ -173,9 +193,9 @@ def main():
     args.output.mkdir(parents=True)
     network = build_network()
     (args.output / 'run.json').write_text(json.dumps({
-        'scenario': args.scenario, 'engine': ENGINE, 'seed': SEED, 'smoke': args.smoke,
+        'scenario': args.scenario, 'engine': ENGINE, 'solver': SOLVER, 'seed': SEED, 'smoke': args.smoke,
         'divisions': network.divisions, 'fixtures': len(network.fixtures),
-        'history_manifest': HISTORY_MANIFEST, 'target_manifest': TARGET_MANIFEST,
+        'history_manifest': HISTORY_MANIFEST, 'registered_target_manifest': TARGET_MANIFEST,
     }, indent=2) + '\n', encoding='utf-8')
 
     requests = [(args.scenario, index, args.smoke) for index in range(1 if args.smoke else WORLDS)]
