@@ -631,3 +631,9 @@ Four leagues look misplaced if the point estimates are taken as exact, and none 
 - Treat 2024/25 and 2025/26 as development data. The 2026/27 season remains the untouched confirmation.
 
 **Reproduction.** The review scripts stay local with the frozen inputs. SHA-256: `diag.py` `6b83b313e113e6d3b3c569582d1cc23bc1c2d4e2c928fb38da6662e058a94155`, `bias.py` `84ab8eb4cbb6d09eae7842892f8099bb286f6eb0acd344f2b2b6e8ed663ffcdb`, `bridge.py` `8755ac548363757e1efa57c94f17653639123ee22fa55fe6785c6d270d9f3e1c`.
+
+### Follow-up before preregistration
+
+Prospective confirmation now begins at a [future cutoff](METHODOLOGY.md#release-checks). Matches that have already happened cannot contribute to it, even if they have not been scored in this experiment.
+
+An exploratory prototype completed 240 simulations using synthetic outcomes. Across 96 simulations drawn from its priors, nominal 90% intervals for pairwise differences in roster-average ratings covered 87.3% of true gaps. Across 48 simulations with club-specific changes in European performance, coverage was 81.1%. These are exploratory estimates from the earlier prototype. Its promotion rule carries a club's deviation from its former division average into the new division. The revised model requires a fresh simulation check with an explicit transition for promoted and relegated clubs.

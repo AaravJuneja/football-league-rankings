@@ -134,6 +134,8 @@ The 2025/26 evaluation uses 3,373 regular-season matches, the 161 direct UEFA ma
 
 The schedule and the outcomes are separate files. This allows the simulation and forecast code to read the realized fixture network without using target results. The retrospective schedule contains who qualified and advanced, and uses the final played dates and classifications. It cannot establish prospective performance. Data remain local under `.pilot-local/europe-history/development-targets-2025-v1/`.
 
+Run `python3 -m model.inputs` from the checkout to check both pinned manifests and list the four season-start splits. The loader verifies the roster and fixture files it uses. It selects the historical fixture structure from `fixtures.csv` and never opens the separate 2025/26 `outcomes.csv`. The command omits qualifiers from training; the split function can include them for the designated sensitivity check.
+
 | Local file | SHA-256 |
 | --- | --- |
 | `schedule.csv` | `dce7ee77fd50648009adde83c5ee7da10ffab56911e8565d408333b3882b3479` |

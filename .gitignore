@@ -1,3 +1,4 @@
 /refs/
 /.pilot-local/
 /.wrangler/
+__pycache__/

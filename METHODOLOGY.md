@@ -124,7 +124,7 @@ These replace the narrow forecast margins as the gate for an **experimental** re
 | **Forecasts within leagues** | Pooled top, middle, and bottom thirds are each calibrated. Individual league thirds are reported but do not decide the outcome, because each has too few matches. |
 | **Removing links** | Remove the largest club and each competition in turn. The new estimate should be compatible with the original range once the lost evidence is taken into account. If it is not, the range is too narrow and the position is withheld. |
 
-The "experimental" label comes off only after forecasts recorded before 2026/27 matches pass the same league-calibration and forecast checks. A small forecast difference between two good models needs thousands of matches to confirm, so the choice between the lead and the challenger should also rest on calibration, honest ranges, and simplicity.
+The "experimental" label comes off only after prospective forecasts pass the league-calibration and forecast checks. Only fixtures still unplayed at the registered future cutoff qualify, and each forecast must be recorded before kickoff. A small forecast difference between two good models needs thousands of matches to confirm, so the choice between the lead and the challenger should also rest on calibration, honest ranges, and simplicity.
 
 ## Evaluation
 
@@ -249,7 +249,7 @@ Decided 14 December 2026. The source evidence is in [DATA.md](DATA.md#injuries-s
 
 ### How candidate improvements are decided
 
-1. **Development data and holdout.** The 2024/25 and 2025/26 inputs, including the U and C sets already scored once, become development data. The confirmatory holdout is new: the nine divisions' matches from 1 July 2026 up to a cutoff fixed before any fit. It is audited like Batches 1 and 2. If it is too small, extend the cutoff later in the season instead of reusing earlier holdouts.
+1. **Development data and holdout.** The 2022/23 to 2025/26 forecast evaluations are development evidence, including the U and C sets already scored once. The confirmatory sample begins at a future cutoff registered before the scored matches. Publish a timestamped forecast before each kickoff, and audit the fixtures like Batches 1 and 2. If too few future matches remain in 2026/27, continue in 2027/28.
 2. **Same fixtures and honest timing.** Every candidate scores exactly the same matches, using only information available before kickoff. Lineup-aware candidates are scored twice: before lineups are known, and at kickoff with lineups. Ratings update only after the match.
 3. **One module at a time.** Each module is added on its own to the lead model, with everything else fixed. Repeat on the challenger only if the module would change which one leads.
 4. **Structured stress tests.** Results are reported for:
