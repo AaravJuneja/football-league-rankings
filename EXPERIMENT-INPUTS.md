@@ -106,6 +106,10 @@ Match-level inputs, target rows, and aliases from sources with unresolved reuse 
 | `outside-inputs.csv` | `134c34505c83651680e427102db109e1fe186f562d3130eb94e50285f5a5e02f` |
 | `target-u.csv` | `99871532dde0da3bb0e8b3dde7f1ef2a34c68115b158ecb2c127746698a35305` |
 | `target-c.csv` | `4b640330f28de768e36ed020606fa82bad7e28700170cdc50b795bf0d2aee103` |
+| `rosters.json` | `4c999564cc836a89cf107ecdbd35341414c16fc57e54db28f6d82346a2df1baf` |
+| `aliases.json` | `87fe7cb64633b24c5561bb51d463a18ff6ddc997f0648420b1209b4b84c980c8` |
+| `exclusions.json` | `0361f35d94a21193783a27d4661c76705a6b761f3571acbcc5bfd6dec10ae39b` |
+| `date-changes.json` | `cff68a9c1e6eae1ef6dbf8b3a553f1c09dd9ac878640545b7a9e54e023e5b414` |
 
 ## Expanded European development freeze, 22 December 2026
 
@@ -123,7 +127,16 @@ This is a separate retrospective freeze for the [revised experiment](PLAN.md#rev
 | `rosters.csv` | `ae4faee5ff854c01ea6f4930a5c4e17c6cb21295b7027cf16559bab27ad0670c` |
 | `excluded.csv` | `32af43d7a3ffa8d58b59f8dee4ea499f12efa21daf1d1e1e50384d6091f0f95d` |
 | `manifest.json` | `3bee7aad743a1a2e13d2ff34126696e750deb07e28cc4cee74278df2375b05a3` |
-| `rosters.json` | `4c999564cc836a89cf107ecdbd35341414c16fc57e54db28f6d82346a2df1baf` |
-| `aliases.json` | `87fe7cb64633b24c5561bb51d463a18ff6ddc997f0648420b1209b4b84c980c8` |
-| `exclusions.json` | `0361f35d94a21193783a27d4661c76705a6b761f3571acbcc5bfd6dec10ae39b` |
-| `date-changes.json` | `cff68a9c1e6eae1ef6dbf8b3a553f1c09dd9ac878640545b7a9e54e023e5b414` |
+
+### Separate 2025/26 forecast targets
+
+The 2025/26 evaluation uses 3,373 regular-season matches, the 161 direct UEFA matches from holdout U, and the 40 cross-tier cup ties from holdout C. All 178 season roster entries join to the same club keys used in the five-season freeze. The join reconciles the two 2024/25 rosters club by club and keeps continuity for returning clubs, including Cremonese and Sassuolo. The target export retains the frozen home designations and outcomes without reusing the older experiment's 2025/26 training split. It excludes UEFA outside-club and same-division matches. Those results do not enter the expanded fit or the 2024/25 publication sample.
+
+The schedule and the outcomes are separate files. This allows the simulation and forecast code to read the realized fixture network without using target results. The retrospective schedule contains who qualified and advanced, and uses the final played dates and classifications. It cannot establish prospective performance. Data remain local under `.pilot-local/europe-history/development-targets-2025-v1/`.
+
+| Local file | SHA-256 |
+| --- | --- |
+| `schedule.csv` | `dce7ee77fd50648009adde83c5ee7da10ffab56911e8565d408333b3882b3479` |
+| `outcomes.csv` | `2d0cffc926884a8f4606f85abb04a6c9e303959c552ea64c643204d21868eb13` |
+| `rosters.csv` | `faf9f7bd5f754c1e0232b13def1e6680107bfb0a78ec40976d8d0359717c87c3` |
+| `manifest.json` | `15ae426890f2fa5706f1b6c09962ef398347280890d1dbc1e370b91b415fb1fc` |
