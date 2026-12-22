@@ -1,6 +1,6 @@
 # Design and brand brief
 
-**Status:** working brief as of 14 December 2026. It sets the identity, product structure, and visual direction for the project and records the project decisions taken with it. Nothing here is built, published, or cleared. The research record stays in [FINDINGS.md](FINDINGS.md), [METHODOLOGY.md](METHODOLOGY.md), [RANKING-SYSTEMS.md](RANKING-SYSTEMS.md), [DATA.md](DATA.md), and [HOSTING.md](HOSTING.md); [PLAN.md](PLAN.md) carries the decisions into the research sequence.
+**Status:** working brief as of 14 December 2026, with the [first release scope](#first-release-scope) added on 22 December. It sets the identity, product structure, and visual direction for the project and records the project decisions taken with it. Nothing here is built, published, or cleared. The research record stays in [FINDINGS.md](FINDINGS.md), [METHODOLOGY.md](METHODOLOGY.md), [RANKING-SYSTEMS.md](RANKING-SYSTEMS.md), [DATA.md](DATA.md), and [HOSTING.md](HOSTING.md); [PLAN.md](PLAN.md) carries the decisions into the research sequence.
 
 Every number in this brief is either a count from the research documents or a reference rating produced by ClubElo and labelled as such. None of it is a project ranking. No project ranking exists yet.
 
@@ -19,6 +19,18 @@ Every number in this brief is either a count from the research documents or a re
 3. keeps small and lower-tier leagues in view through a domestic profile even when they cannot be placed.
 
 The design exists to make points 2 and 3 feel like features rather than apologies.
+
+### First release scope
+
+The first release is an **experimental comparison of the nine audited European divisions** ([PLAN.md](PLAN.md#first-release)). It uses this brief with a smaller surface:
+
+- **One comparison, one region.** Show a single European register with ranges. Leave out empty worldwide and domestic registers until leagues qualify for them.
+- **"Experimental" sits beside the title,** with one sentence: "These estimates are still being tested, and the ranges show how uncertain they are."
+- **Overlap is explained in words.** When two leagues' ranges overlap too much to separate, write "The results do not separate these leagues." Do not number the rows.
+- **Each league page** has the whole table, thirds, the matches the comparison rests on, and its observed final table where that table has been verified.
+- **Observed and estimated figures look different,** following the [italic rule](#type).
+- **Plain title** until Soundings is cleared. No wordmark.
+- **Left for later:** head-to-head views, reordering by thirds, and a ten-season history.
 
 ## 2. Working identity
 
@@ -69,6 +81,8 @@ The metaphor lives in the name and the drawing. Interface copy stays plain.
 | Too little usable domestic evidence | **Not rated for 2025/26** | "0", a dash, or an empty rank cell |
 | Season still being played | **2026/27 so far** with the as-of date | A finished-looking profile with no date |
 | Position uncertainty | **5th to 9th** | A single ordinal when the range spans more than one place |
+| Leagues whose estimates overlap | **The results do not separate these leagues** | "Joint 5th", or an order implied by row numbers |
+| Method still being tested | **Experimental** | "Beta", or no label |
 | Roster not yet fully rated | **Position withheld until every club has enough rated matches. {n} clubs need more match evidence.** | "Whole table" for a partial roster |
 | Refresh | **Updated after confirmed results** | "Live" (reserved unless in-play ratings ever ship) |
 | Third-party ratings | **ClubElo rating (reference)** | Anything that merges it with project estimates |
@@ -416,7 +430,7 @@ Remaining risks:
 
 ## 7. Project decisions recorded with this brief
 
-Decision ownership for the project direction now sits with the design and direction lead. These decisions are reversible; each lists what would reopen it. They authorize local Markdown and offline research only, not accounts, contact with providers, purchases, billing, deployment, or public release.
+Decision ownership for the project direction now sits with the design and direction lead. These decisions are reversible; each lists what would reopen it. They do not authorize contact with providers, purchases, or billing. Building and deployment follow the [corrected plan](PLAN.md#path-correction-22-december-2026), one requested step at a time.
 
 | Decision | Settled now | Reopen if |
 | --- | --- | --- |
@@ -425,7 +439,8 @@ Decision ownership for the project direction now sits with the design and direct
 | Publication states | Placed worldwide, placed in a region, domestic profile, not rated. Thresholds are set by the method evaluation, not here. | Pilot shows a needed fifth state. |
 | Regions | Confederations by default. AFC East and West, or other subdivisions, only if the comparison network says so. | Network audit. |
 | Prior-only positions | A position that would rest on priors (valuations, finances, reputation) rather than matches is withheld, not published as assumed. | Evaluation shows a prior adds information and readers can tell it apart. |
-| Headline | Whole-roster summary, every eligible club weighted equally; thirds and median shown beside it. Estimator open. | Method evaluation. |
+| Headline | Whole-roster summary, every eligible club weighted equally; thirds and median shown beside it. Lead calculation: [expected result against a common opponent pool](METHODOLOGY.md#from-club-strengths-to-a-league-comparison). | Method evaluation. |
+| First release | Experimental European comparison with ranges; observed tables as supporting pages. See [first release scope](#first-release-scope). | The release checks fail, or the ranges are too wide to say anything useful. |
 | Connections | Placement rests on match links, direct or through other leagues. Promotion and relegation continuity may inform ratings but cannot place a division alone. Friendlies, national teams, player moves, valuations, and finances are not links. See [what counts as a connection](#what-counts-as-a-connection). | A new pre-registered test using different evidence or a different model. |
 | Seasons in progress | Profiles publish from the first round with an as-of date, season status, and wider intervals for clubs rated mainly from earlier seasons. Clubs without enough rated matches withhold the whole-table estimate and position; a labelled rated-clubs-only figure may be shown. See [seasons in progress](#seasons-in-progress). | Early-season estimates prove too unstable to publish. Delay the current-season view until a threshold of rounds is reached and keep the last completed season in history. |
 | History window | The ten most recent seasons completed before the data cutoff: 2016/17 to 2025/26 for August to May calendars, the matching ten calendar years elsewhere. Shorter where evidence is thinner, with gaps shown. | Source coverage. |
@@ -433,10 +448,10 @@ Decision ownership for the project direction now sits with the design and direct
 | Data for the pilot | Openly licensed and public-domain inputs only, worked offline. Provider outreach waits until the pilot shows which gaps matter. | Pilot shows open data cannot support the panel. |
 | Third-party ratings | Used for local validation and cited in research. Not republished in the product without explicit rights; link out instead. | Written permission. |
 | Use | Noncommercial first release: no ads, paid tier, or sponsorship. This keeps the narrower data terms and free hosts in reach. | A deliberate later decision with a rights review. |
-| Publication architecture | Fit offline, publish precomputed static files; host chosen later from HOSTING.md by measured capacity. | Capacity sizing fails for the cadence. |
+| Publication architecture | Fit offline, publish precomputed static files; Cloudflare Workers static files are the [first choice](HOSTING.md#direction-for-the-first-release). | Capacity sizing fails for the cadence. |
 | Head-to-head views | Late-stage club versus club and league versus league views. Matches played are shown from displayable records, with their coverage, and kept apart from estimates. Estimates appear only when both sides share a scale and every club involved has enough rated matches. One as-of date per comparison: current or a shared historical snapshot, never mismatched dates. No scorelines or odds. See [head-to-head comparisons](#head-to-head-comparisons). | The chosen method cannot produce calibrated pairwise probabilities, or users need a comparison the rules forbid and evidence supports it. |
 
-Still pending evidence: eligible competition list, thresholds for each state (connection strength, missing results, clubs new to the data), the estimator and its display unit (the design asks for an expected-result unit against a reference club rather than raw rating points, because displayed scales shift with transformations; see [RANKING-SYSTEMS.md, Opta](RANKING-SYSTEMS.md#opta-power-rankings)), latency target, provider, host, and licences for code and published data. Share-alike inputs such as the CC BY-SA Argentina data in [DATA.md](DATA.md#open-data-repositories) may constrain the licence of derived data and must be resolved before any public data release.
+Still pending evidence: eligible competition list, thresholds for each state (connection strength, missing results, clubs new to the data), final confirmation of the headline calculation and its display unit (the lead choice is expected points share against a common opponent pool rather than raw rating points, because displayed scales shift with transformations; see [RANKING-SYSTEMS.md, Opta](RANKING-SYSTEMS.md#opta-power-rankings)), latency target, provider, host, and licences for code and published data. Share-alike inputs such as the CC BY-SA Argentina data in [DATA.md](DATA.md#open-data-repositories) may constrain the licence of derived data and must be resolved before any public data release.
 
 ## 8. The central tension
 
@@ -447,7 +462,7 @@ A second, smaller tension follows from it: "regularly updated" sounds like movem
 ## 9. What design needs next from research
 
 1. Pilot evidence ledgers for the panel in [PLAN.md](PLAN.md#direction-decided-14-december-2026), filled from real data, including at least one league in each state.
-2. The rank-range and interval outputs of the candidate methods, so the chart can be checked at real widths and overlaps.
+2. The rank-range and interval outputs of the lead model, so the chart can be checked at real widths and overlaps. The [first approximation](EXPERIMENTS.md#how-wide-are-the-ranges) suggests that about half of all pairs will overlap, so design for wide, overlapping bands.
 3. A count of clubs per strip across the panel, to settle grouped-division drawing.
 
 Until those exist, design work stays in this document. Mockups or prototypes from real pilot outputs come after the pilot and need their own authorization.

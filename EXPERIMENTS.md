@@ -1,6 +1,6 @@
 # Offline ranking experiments
 
-These are research diagnostics. The [pilot inventory](PILOT.md) records what the inputs cover, and [METHODOLOGY.md](METHODOLOGY.md) describes the broader evaluation. No diagnostic publishes a league position or selects a production estimator.
+These are research diagnostics. The [pilot inventory](PILOT.md) records what the inputs cover, and [METHODOLOGY.md](METHODOLOGY.md) describes the broader evaluation. No diagnostic publishes a league position or selects a production estimator. The [post-hoc review](#post-hoc-review-22-december-2026) at the end reinterprets the league-effects comparison without changing its frozen rules or verdict.
 
 ## Cross-tier continuity: pre-registration, 14 December 2026
 
@@ -573,3 +573,61 @@ The Q3 control was informative and worsened forecasts. It did not meet the pre-r
 | Serie A | 202 | 3.573, 0.538 | 0.9322 | 1.0686 |
 
 All country baselines beat the 2016/17 base rates. No matches were excluded from the input pairings; 588 club sides without a six-match lineup history were ineligible for Q1. Daily Elo updates conserved points. Replacing all outcomes from 10 February 2018 onward left every forecast for that date unchanged, including the weekly variants. Fits used NumPy 2.5.5 and SciPy 1.18.1. The local result file SHA-256 is `21a586b9cb67942cae14edae0c82fee697b4b0d8966053c71a77b296666e786d`.
+
+## Post-hoc review, 22 December 2026
+
+**This section was written after the results were known.** It was not pre-registered. The frozen rules, results, and verdict 4 of the [league-effects comparison](#league-effects-comparison-results-14-december-2026) stand as recorded. The review asks whether that test could answer the project's question, and what to do next. It uses the same frozen inputs and fitting code, and publishes no league positions.
+
+**Conclusion.** The comparison tested forecasts, and its margins were too tight for its sample. For placing leagues, its more useful result is the starting test: plain Elo failed it in all nine divisions and the league-effect model passed in all nine. The league-effect model becomes the lead research candidate under the [corrected plan](PLAN.md#path-correction-22-december-2026). This is a design decision, not a new experimental result.
+
+### Could the margins have been met?
+
+These figures assume that the two models are truly equal, that matches are independent, and that the spread of loss differences matches the one observed.
+
+| Set | Matches used | Margin | Chance of passing at that size | Matches for a 50% chance | Matches for an 80% chance |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| U: UEFA | 161 | 0.01 | 10% | about 2,900 | about 6,700 |
+| C: domestic cups | 40 | 0.03 | 11% | about 600 | about 1,400 |
+
+The pilot top flights produced 153 and 161 such UEFA matches in the two audited seasons. Even 1,500 matches, roughly ten seasons at that rate, would support a margin of about 0.021 at an 80% chance of passing. Missing the U margin therefore says little about which model is better.
+
+### How wide are the ranges?
+
+The stored model reports only its best estimate. The review approximated its uncertainty from the curvature of the fit at that estimate. Units are Elo-equivalent points, for the difference between two divisions' whole-roster averages.
+
+| Inputs | Median 90% half-width for a pair | Smallest to largest | Pairs separated at 90%, of 36 |
+| --- | ---: | ---: | ---: |
+| Primary inputs, 1 July 2025 | 129 | 67 to 150 | 12 |
+| Plus 2025/26 matches between divisions, 1 July 2026 | 91 | 51 to 110 | 18 |
+| Plus clubs outside the nine divisions | 74 | 51 to 96 | 19 |
+
+More links shorten the ranges substantially, yet about half the pairs still cannot be separated. The ranges treat the model's fixed penalties as known, so the true uncertainty is probably larger.
+
+### Were the bridge-removal shifts a failure?
+
+Removing data should move an estimate. The review compared each shift with the typical shift expected from losing that much evidence, approximated from the change in uncertainty. The Eredivisie moved by -106 against a typical 81. Across the 82 division and removal combinations with a typical shift above 5 points, none exceeded twice its typical size. The movements show that few matches connect these leagues. They do not show that the model is broken. Elo's small movements reflect how little it learns from those links.
+
+### Are any leagues misplaced?
+
+The review scored the 161 UEFA matches from forecasts fixed on 1 July 2025, so these figures differ slightly from the weekly forecasts above. The residual is observed minus expected points share.
+
+| League | Matches | Residual | Standard deviations, match luck only | Standard deviations, including strength uncertainty |
+| --- | ---: | ---: | ---: | ---: |
+| Bundesliga | 51 | +0.151 | +2.6 | +1.7 |
+| Eredivisie | 26 | -0.193 | -2.4 | -1.7 |
+| La Liga | 56 | -0.019 | -0.3 | -0.2 |
+| Ligue 1 | 48 | -0.074 | -1.2 | -0.8 |
+| Premier League | 70 | +0.017 | +0.4 | +0.2 |
+| Primeira Liga | 34 | +0.175 | +2.5 | +1.7 |
+| Serie A | 37 | -0.142 | -2.1 | -1.6 |
+
+Four leagues look misplaced if the point estimates are taken as exact, and none does once their uncertainty is counted. Each match counts for two leagues, so the rows are not independent. This is the strongest argument in the project's own data for publishing ranges, and one season is not enough to correct individual leagues.
+
+### What carries forward
+
+- Use the league-effect model as the lead and keep plain Elo as a forecasting benchmark.
+- Use more seasons and outside opponents before adding context factors.
+- Replace the forecast margins with the [release checks](METHODOLOGY.md#release-checks).
+- Treat 2024/25 and 2025/26 as development data. The 2026/27 season remains the untouched confirmation.
+
+**Reproduction.** The review scripts stay local with the frozen inputs. SHA-256: `diag.py` `6b83b313e113e6d3b3c569582d1cc23bc1c2d4e2c928fb38da6662e058a94155`, `bias.py` `84ab8eb4cbb6d09eae7842892f8099bb286f6eb0acd344f2b2b6e8ed663ffcdb`, `bridge.py` `8755ac548363757e1efa57c94f17653639123ee22fa55fe6785c6d270d9f3e1c`.

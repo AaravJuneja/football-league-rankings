@@ -1,6 +1,6 @@
 # How existing football rankings work
 
-Research checked **14 December 2026**. The systems below publish club or league ratings, seed competitions, or award retrospective honours. Those are different objectives. A football data feed supplies observations and is assessed separately in [DATA.md](DATA.md). The formulas and weights below describe existing systems; they are evidence for [our comparison plan](PLAN.md#3-audit-external-links-and-compare-methods).
+Research checked **14 December 2026**, with [newer systems](#lessons-from-newer-systems) added on **22 December 2026**. The systems below publish club or league ratings, seed competitions, or award retrospective honours. Those are different objectives. A football data feed supplies observations and is assessed separately in [DATA.md](DATA.md). The formulas and weights below describe existing systems; they are evidence for [our comparison plan](PLAN.md#3-audit-external-links-and-compare-methods).
 
 | Approach | What moves the ranking | What the league number represents |
 | --- | --- | --- |
@@ -46,6 +46,35 @@ The [published method](https://www.footballdatabase.com/methodology) is `new = o
 The [archived SPI methodology](https://web.archive.org/web/20230529093930/https://fivethirtyeight.com/methodology/how-our-club-soccer-predictions-work/) defines attack and defence in expected goals scored and conceded against an average opponent at a neutral venue. Preseason estimates use prior-season SPI and Transfermarkt valuations. Its documented 2018 version averages adjusted goals, shot xG, and non-shot xG into match performance; adjusted goals account for game state. Opponent-adjusted performance updates the ratings, so an unconvincing win can lower a rating. Forecasts combine the teams' attack and defence, venue and match importance, then use two Poisson distributions with increased probability for draws.
 
 Its league calibration is especially relevant. It first reconstructs **domestic** team ratings. For inter-league matches in the previous five years, it compares the actual score with the expectation from domestic ratings. It fits relative league effects from the residuals using Massey's method and pulls thinly observed estimates toward league market-value estimates, with the extent depending on the amount of external evidence. It then replays ratings with league effects applied to cross-league matches. The league term is in goals; the published club SPI is a different number. The replay shows why a historical series needs an as-of cutoff: applying a league calibration learned later to earlier seasons would create a retrospective estimate, even if the underlying results are old. The original [CSV links in the SPI data dictionary](https://github.com/fivethirtyeight/data/tree/master/soccer-spi) redirected to ABC News when checked. The [25 June 2023 archive capture](https://web.archive.org/web/20230625093532/https://projects.fivethirtyeight.com/soccer-api/club/spi_matches.csv) returned the expected CSV header and sampled match rows with pre-match ratings. A benchmark still needs its file coverage and vintage verified.
+
+## Lessons from newer systems
+
+Checked **22 December 2026**. Accuracy figures are the authors' own and were not reproduced here.
+
+| System | How it compares leagues | What it reports | Lesson for this project |
+| --- | --- | --- | --- |
+| [Modified Glicko, 2026 preprint](https://arxiv.org/html/2611.15378v1) | About 1.2 million club matches from 252 leagues. Clubs start at a level estimated for their league. Parameters fitted before 2021 and tested from 2021. | Removing the league starting level raised log loss on international matches by 0.044, about its whole advantage over Elo there. It raised domestic loss by only 0.0005. | The league level is what makes leagues comparable, and domestic accuracy barely reveals whether it is right. |
+| [nfelo clubs](https://github.com/nfelo/nfelo.github.io/blob/main/docs/club-methodology.md) | Separate club, tier, association, and confederation terms. A cross-border result within a confederation moves the clubs by 85% and the associations by 15%. Evidence has a 730-day half-life. | Tuned on 2018 to 2022, tested from 2023. Published ratings are reduced for uncertainty. | An open static site with layered terms and published hashes is practical on free hosting. |
+| [B-CLAD, 2026 workshop paper](https://dtai.cs.kuleuven.be/events/MLSA26/papers/MLSA26_paper_380.pdf) | Bayesian attack and defence with competition effects and promotion shocks, over 18 competitions. | On all 2,549 test matches it was level with Dixon-Coles (log loss 1.002 against 1.001). It did better on UEFA matches (0.961 against 0.980) and promoted teams (0.940 against 0.970), with better calibration. | The closest published match to our lead model. Its benefit appears between leagues and after promotion, not in the overall average. |
+| [Fokus](https://fokus.ing/blog/how-we-model-football-team-strength) | Separates league strength from scoring pace and pulls thinly observed leagues toward the average. Squad market values align confederations. | It says matches between confederations are too few to do this alone. | Model pace separately. We show the missing evidence instead of filling it with market values. |
+| [Riot's esports rankings](https://lolesports.com/en-US/news/introducing-lol-esports-global-power-rankings-powered-by-aws) | Blends 80% team and 20% league Elo. | A fixed blend for regions that meet at a few events a year. | The same problem occurs outside football. A fixed blend is simple but does not express uncertainty. |
+
+**What the studies tested and rejected.** These save repeating the work:
+
+- The Glicko authors found that separate promotion and relegation settings for each league inflated some leagues, so they use one shared value. A strict rule that conserves points when new clubs enter made calibration worse. For national teams, weighting by match importance, discounting settled matches, and scaling by goal difference did not help.
+- B-CLAD's results were stable when UEFA matches counted 1 to 5 times as much. A weight of 1 was best on UEFA accuracy; 3 gave slightly better overall accuracy and UEFA calibration.
+- [Csurilla and Csató (2026)](https://arxiv.org/html/2609.21674) found that Elo and Transfermarkt values forecast UEFA matches almost equally well, with a modest gain from combining them. The ranking of models stayed stable without second legs and final league-phase matchdays.
+- [Gerken et al. (2026)](https://doi.org/10.1080/01605682.2025.2612140) studied whether Elo can compare teams that never meet. Per the abstract, it can; betting-odds input was most accurate, and keeping ratings consistent across leagues helped when data were limited. The full paper is paywalled and was not read.
+
+**League calibration is the check worth copying.** The Glicko paper compares actual with expected points for each league's clubs in international matches. Across 142 leagues the average miss was 0.042, against 0.040 expected from luck alone. Japan's clubs still did better than forecast by about three noise levels, so a good average can hide a misplaced league.
+
+**What remains open for this project to do better.**
+
+- **Whole leagues.** The Glicko project's league rating is a weighted average of the top eight clubs. Opta publishes [all-club, top-ten, and top-five averages](https://theanalyst.com/articles/strongest-football-leagues-in-the-world-opta-power-rankings), which shows how much the choice matters.
+- **Visible limits.** In the Glicko project's [published league file](https://github.com/andreyshelopugin/SportsRatings), 84 of 250 leagues had no international match in the last three seasons, yet 244 are marked comparable. Its test also accepts links through promotion and relegation, which this project does not treat as enough on its own.
+- **Ranges.** None of the systems above was found to publish a rank range for each league.
+
+**Reuse.** The Glicko repository is marked MIT, but its match data come from Flashscore and are shared for noncommercial research. Treat it as a reference, not an input. nfelo's code is MIT; its data sources carry their own terms.
 
 ## Confederation and FIFA rankings
 
@@ -133,6 +162,8 @@ Each gap is **Premier League minus La Liga**, in Elo points, using the completed
 [CONMEBOL's 2026 review of Brazilian and Argentine results](https://gol.conmebol.com/libertadores/es/news/brasil-26-argentina-25-palmeiras-dio-vuelta-una-ventaja-historica-en-la-conmebol-libertadores) records eight consecutive Brazilian Libertadores wins from 2019 to 2026 by four clubs: Flamengo, Palmeiras, Fluminense, and Botafogo. This documents success across more clubs than a single-club streak, while still observing only the title winners. A Brazil versus Argentina league-strength series would also need the rest of the continental draw and the domestic distributions.
 
 ## Implications for the project
+
+The [22 December correction](PLAN.md#path-correction-22-december-2026) applies these, with an explicit league level and ranges as the core.
 
 1. **Compare the full league roster.** Keep the top, middle, and bottom visible so a strong result in one part of the league cannot stand in for the whole league. Separately track domestic parity and audience or market strength.
 2. **Keep the historical scale readable.** Compare completed-season memberships at explicit cutoffs, and track the underlying change or gap to a stable reference alongside the rank. Label format changes, promoted and relegated clubs, and changes in source or model version. Keep retrospective reconstructions separate from archived publications and prevent future matches from informing earlier as-of estimates.

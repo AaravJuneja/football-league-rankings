@@ -1,6 +1,6 @@
 # Ranking methodology research
 
-This document records options and tests. It does not select a formula, metric weights, priors, thresholds, or model architecture. See [FINDINGS.md](FINDINGS.md) for the dated comparisons and [PLAN.md](PLAN.md) for decision gates.
+This document records options, tests, and, since 22 December 2026, a [lead model](#lead-model-and-challengers), a [ranked factor list](#factors-to-add-test-or-leave-out), a [headline calculation](#from-club-strengths-to-a-league-comparison), and [release checks](#release-checks). These are research choices that evidence can still overturn. No production model or parameter values have been selected. See [FINDINGS.md](FINDINGS.md) for the dated comparisons and [PLAN.md](PLAN.md) for decision gates.
 
 ## What a league rating should mean
 
@@ -56,6 +56,76 @@ Imagine two leagues whose clubs never meet anyone from outside their own league.
 | xG, lineup, or player enhancement | Can distinguish finishing variance from changes in underlying performance or squad strength. | Does it improve forecasts on the same held-out sample, and can it be applied consistently through the chosen seasons? |
 | Valuation, transfers, finances | Can provide contextual evidence and potential initial estimates where results are sparse. | Test whether the signal adds information after correcting for recruitment, wealth, time, and league prestige. Avoid counting correlated signals repeatedly. |
 
+## Lead model and challengers
+
+Set by the [22 December 2026 review](EXPERIMENTS.md#post-hoc-review-22-december-2026).
+
+| Role | Method | Why |
+| --- | --- | --- |
+| **Lead** | Hierarchical model with club strengths inside league strengths, fitted to domestic, cross-tier, and international matches together | It estimates the gap between leagues directly, depends little on starting values, and can report a range for every quantity. |
+| **Challenger** | Elo or Glicko with explicit league terms, or with starting ratings estimated by league | Simpler to update after each match. [Opta, nfelo, and the modified Glicko model](RANKING-SYSTEMS.md#lessons-from-newer-systems) all include a league level in some form. |
+| **Forecasting benchmark** | Plain Elo from equal starts | A useful minimum for forecasts. It cannot place leagues, because matches inside a league never move that league's average. |
+| **Entrant benchmark** | UEFA coefficients | Shows what a clubs-in-Europe measure says. It does not cover the whole roster. |
+
+The first league-effect model was deliberately simple: one strength per club per season, wins, draws, and losses only, and the same spread of clubs assumed in every division. Those limits set the order of work below.
+
+## Factors to add, test, or leave out
+
+**Core: build these first, in this order.** Each addresses a known gap in the current model. Keep a simpler version if the addition makes held-out forecasts or league calibration worse.
+
+| Factor | Why it matters for comparing leagues | Treatment |
+| --- | --- | --- |
+| **Uncertainty** | Without it, no position can be shown honestly. | A full posterior distribution for clubs, leagues, thirds, and ranks. Estimate the penalty strengths instead of fixing them. |
+| **More links** | Few matches connect leagues, so each one counts. | More seasons, qualifying rounds, and opponents outside the nine divisions. |
+| **Change over time** | A result from three seasons ago should say less about today. | Club and league strengths that drift, with the rate estimated. Do not copy another system's half-life. |
+| **Spread within each league** | A shared spread distorts the top and bottom of unusually even or uneven leagues, and so the thirds. | A separate spread for each league, pulled toward the average where data are thin. |
+| **Goals, attack, defence, and scoring pace** | Goals carry more information than results. A high-scoring league is not a stronger one. | Separate attack and defence, with league scoring pace as its own term. Compare with the results-only version on the same matches. |
+| **Home advantage** | It differs by league and season, and fell in some leagues when grounds were closed. | By league and season, partly pooled; a separate term for international matches; none at neutral grounds; closed-door and relocated matches flagged. |
+| **Promotion and relegation** | A careless rule slowly inflates or deflates a league. | The club keeps its rating with a wider range. Check that moves between divisions create no drift in league levels. |
+| **Two-leg ties** | A side protecting a lead plays differently. | Score every leg at 90 minutes and record the aggregate score before the second leg. Then test a term for it. |
+
+**Test one at a time, after the core model works.**
+
+| Factor | What is known | Test |
+| --- | --- | --- |
+| **Who qualifies** | International matches mostly involve top clubs, so the gap at the bottom of two leagues is inferred. | Allow a club to perform differently in European matches. Compare estimates from top clubs with those from lower qualifiers and cross-tier cups. |
+| **Extra weight for international matches** | B-CLAD's accuracy was stable across weights of 1 to 5, and a weight of 1 was best on UEFA accuracy. | Start at 1. Change it only if several seasons support it. |
+| **Settled final matchdays** | A 2026 forecasting study found its model ranking stable when these matches and second legs were removed. | Flag them and rerun without them. |
+| **Rest, congestion, and travel** | The 2017/18 test did not support a rotation or rest adjustment. | International matches first, using dates and distances. |
+| **Expected goals** | Coverage starts at different times and varies by league. | Only where every league in the comparison has the same source and definition. |
+| **Lineups, injuries, and suspensions** | No reusable source covers every league. | Deferred. The rules [below](#rotation-selection-and-match-context) apply if coverage appears. |
+
+**Use only as an outside check.** Squad market values, betting odds, ClubElo, and Opta can reveal a league that looks wrong and deserves investigation. They never set or move a published position. [Fokus](RANKING-SYSTEMS.md#lessons-from-newer-systems) uses market values to connect confederations because the matches are so few; this project shows the gap instead. Each needs a rights check before display.
+
+**Leave out.** Friendlies, national-team results, trophies, reputation, attendance, revenue, and hand-set weights for how important a competition is. They either answer a different question or add an assumption that results cannot check. Report domestic competitive balance separately: an even league is not necessarily a strong one.
+
+## From club strengths to a league comparison
+
+The lead calculation, provisional until evaluated:
+
+1. **Opponent pool.** Take every club in the leagues being compared. Each league has equal total weight, so a 20-club league does not count more than an 18-club one. Fix the pool for each release and season.
+2. **Expected result.** For each club, calculate the expected share of points at 90 minutes against every other club in the pool, once at home and once away, using the same cross-border home advantage for all. A win counts 1, a draw 0.5, and a loss 0.
+3. **League figure.** Average over all clubs in the league, equally weighted. Thirds and the median use the same club figures.
+4. **Two leagues directly.** Average the expected result over every pairing between their clubs, home and away. This is the figure for the later league-versus-league view.
+5. **Ranges.** Repeat the calculation for each draw from the model's distribution. Show the central 90% as the range for strength and for rank. Say one league is stronger than another only when it comes out ahead in at least 95% of draws; otherwise say the evidence does not separate them.
+
+Report the plain average of club ratings as a check. If the two disagree on order, a few very strong or weak clubs are probably driving the result, and the page should say so. Because the pool changes between seasons, use a fixed set of leagues for any history chart.
+
+## Release checks
+
+These replace the narrow forecast margins as the gate for an **experimental** release. Write exact values into [EXPERIMENTS.md](EXPERIMENTS.md) before scoring.
+
+| Check | Requirement |
+| --- | --- |
+| **Known-answer simulation** | On simulated leagues using the real fixture network, 90% ranges contain the true value close to 90% of the time, including for the least connected division. |
+| **Starting values** | At most 25 of 200 imposed points remain, as before. |
+| **Forecasts between leagues** | Across all test seasons together, average log loss is no worse than plain Elo and better than base rates. Publish the interval, with no claim of superiority unless it excludes zero. |
+| **League calibration** | For each league, compare actual with expected points in held-out international matches, judged against both match luck and the model's uncertainty. Investigate any league beyond two standard deviations and any that misses in the same direction every season. |
+| **Forecasts within leagues** | Pooled top, middle, and bottom thirds are each calibrated. Individual league thirds are reported but do not decide the outcome, because each has too few matches. |
+| **Removing links** | Remove the largest club and each competition in turn. The new estimate should be compatible with the original range once the lost evidence is taken into account. If it is not, the range is too narrow and the position is withheld. |
+
+The "experimental" label comes off only after forecasts recorded before 2026/27 matches pass the same league-calibration and forecast checks. A small forecast difference between two good models needs thousands of matches to confirm, so the choice between the lead and the challenger should also rest on calibration, honest ranges, and simplicity.
+
 ## Evaluation
 
 - Compare probabilistic forecasts on rolling, forward-only splits. Use pre-match information as it became available at the time; separate later backfill and retrospective corrections from the original forecast inputs.
@@ -67,7 +137,7 @@ Imagine two leagues whose clubs never meet anyone from outside their own league.
 
 ## Rotation, selection, and match context
 
-Decided 14 December 2026, after the [league-effects comparison](EXPERIMENTS.md#league-effects-comparison-results-14-december-2026). This section sets direction and controls. Thresholds and margins stay open until a pre-registered analysis sets them.
+Decided 14 December 2026, after the [league-effects comparison](EXPERIMENTS.md#league-effects-comparison-results-14-december-2026). **Deferred on 22 December 2026** until the [core model](#factors-to-add-test-or-leave-out) passes its release checks; the 2017/18 test did not support a rotation term. This section sets direction and controls. Thresholds and margins stay open until a pre-registered analysis sets them.
 
 ### The problem
 
@@ -155,7 +225,7 @@ Decided 14 December 2026. The source evidence is in [DATA.md](DATA.md#injuries-s
 | **Score noise and match events** | Finishing variance, early dismissals, and penalties can turn a close game into a lopsided result. | Compare outcomes only, capped goal margins, and draw-aware score models ([Dixon and Coles](https://doi.org/10.1111/1467-9876.00065); [Ley et al.](https://arxiv.org/html/1705.09575#S4)). | Test consistently defined xG and event timing on matched samples. Post-kickoff information may inform later rating updates; it cannot be an input to that match's pre-kickoff forecast. | What the same match would have looked like without the event. |
 | **Promoted or materially changed squads** | Ratings left over from last season. | The entrant rule, plus wider early-season uncertainty in the style of [Glickman's](https://www.glicko.net/research/glicko.pdf) rating deviation. Faster early updates are tested, not assumed. | Share of last season's minutes retained, from lineups; registration lists. | Squad quality before any matches. |
 | **Coverage and missingness** | Missing results and lineups can cluster in lower tiers and smaller leagues. | Audit statuses, never impute outcomes, and split evaluation by coverage. Withhold placements that rely on the gaps. | Audit event and lineup completeness by competition and season. | Results that were never recorded. |
-| **Entrant selection and narrow anchors** | Placement rests on a few qualified clubs. In the comparison, removing two Eredivisie bridge clubs moved the league-effect estimate by 105.5 points. | Report anchor concentration and movement under bridge removal; pool estimates hierarchically; withhold placement when sensitivity is above a threshold that is still open. | Lineups show whether entrants rotated. | Whether entrants' strength carries over to the rest of their league. |
+| **Entrant selection and narrow anchors** | Placement rests on a few qualified clubs. In the comparison, removing two Eredivisie bridge clubs moved the league-effect estimate by 105.5 points, about 1.3 times what losing those matches would typically cause. | Report anchor concentration and movement under bridge removal; pool estimates hierarchically; withhold placement when movement exceeds what the stated range allows. | Lineups show whether entrants rotated. | Whether entrants' strength carries over to the rest of their league. |
 | **Season structure and integrity** | Split seasons, play-offs, unbalanced schedules, annulled or awarded results. | Adjust for opponents and keep play-offs separate. Record administrative rulings separately from played scores. | Match reports can distinguish interrupted and completed games. | On-pitch performance in a match that was never played. |
 | **Manager changes** | Apparent jumps in strength. | Let results update the estimate. The [coach-change literature](https://onlinelibrary.wiley.com/doi/full/10.1111/sjpe.12369) warns about normal reversion after bad form. | Test dated appointments as a reason to widen uncertainty. | Causal effect of an appointment without a credible comparison. |
 
@@ -181,7 +251,7 @@ Decided 14 December 2026. The source evidence is in [DATA.md](DATA.md#injuries-s
 
 1. **Development data and holdout.** The 2024/25 and 2025/26 inputs, including the U and C sets already scored once, become development data. The confirmatory holdout is new: the nine divisions' matches from 1 July 2026 up to a cutoff fixed before any fit. It is audited like Batches 1 and 2. If it is too small, extend the cutoff later in the season instead of reusing earlier holdouts.
 2. **Same fixtures and honest timing.** Every candidate scores exactly the same matches, using only information available before kickoff. Lineup-aware candidates are scored twice: before lineups are known, and at kickoff with lineups. Ratings update only after the match.
-3. **One module at a time.** Each module is added on its own to both current candidates, Elo and the league-effect model, with everything else fixed.
+3. **One module at a time.** Each module is added on its own to the lead model, with everything else fixed. Repeat on the challenger only if the module would change which one leads.
 4. **Structured stress tests.** Results are reported for:
    - each context class, aggregate-state band, and rest band;
    - entrants' first matches;
@@ -191,12 +261,12 @@ Decided 14 December 2026. The source evidence is in [DATA.md](DATA.md#injuries-s
    - starting shifts and bridge removals.
 5. **Adoption rule.** A module is adopted only if all of these hold:
    - it improves its targeted stratum;
-   - it is no worse overall, and no worse on domestic forecasts in any third of any league, which keeps the whole-league, equal-club objective;
-   - it does not raise sensitivity to starting values or bridges;
+   - it is no worse overall, and no worse on domestic forecasts in the pooled top, middle, or bottom third, which keeps the whole-league, equal-club objective;
+   - it does not raise sensitivity to starting values, and any extra movement under bridge removal stays within the stated ranges;
    - it runs on every league in its scope, or falls back identically where its inputs are missing;
    - it leaves the headline target unchanged and never mixes scales.
 
-   Margins are sized in advance from the variance in the development data. In the last comparison the league-effect model was better on average, but its intervals were wider than the margins could accept.
+   Margins are sized in advance from the variance in the development data. In the last comparison the league-effect model was better on average, but its intervals were wider than the margins could accept. State the chance of passing if the module truly makes no difference; if it is low, gather more seasons or use a wider margin before scoring.
 
 ## Historical comparisons
 

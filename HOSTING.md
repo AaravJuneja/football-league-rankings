@@ -1,6 +1,18 @@
 # Free stack and hosting research
 
-Public documentation checked **14 December 2026**. The project's hosting constraint is **no billing**: a free path that can be used without adding a payment method or activating a paid plan, and quotas that restrict use rather than charge. This is a capability comparison. No service, account setting, software stack, host, or deployment has been selected or activated.
+Public documentation checked **14 December 2026**. The project's hosting constraint is **no billing**: a free path that can be used without adding a payment method or activating a paid plan, and quotas that restrict use rather than charge. This is a capability comparison. The [direction for the first release](#direction-for-the-first-release) was added on 22 December. Nothing has been deployed.
+
+## Direction for the first release
+
+Use **Cloudflare Workers with static files only**, on the Free plan and a `workers.dev` address.
+
+- **Why it fits:** models are fitted offline and each release is a set of finished files. Requests for static files are free and unlimited, so there is no database, scheduled job, or per-visit computation to exhaust.
+- **Leave out:** R2, paid features, analytics, cookies, and third-party scripts or fonts.
+- **While experimental:** ask search engines not to index the site, and set a strict content security policy.
+- **Updates:** publish after a local refit and its checks. A failed refit leaves the previous release online with its date. Automate only after several manual releases have worked.
+- **Before the first deployment:** recheck the current limits, confirm that no payment method is attached, and have the owner choose a corrections contact.
+
+GitHub Pages is the fallback. On the Free plan it needs a public repository.
 
 ## Cloudflare Free
 
