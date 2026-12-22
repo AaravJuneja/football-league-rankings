@@ -1,0 +1,2644 @@
+{
+  "season": "2026/27",
+  "competition": "Europa League (league phase)",
+  "source": "https://api.openligadb.de/getmatchdata/uel2026/2026",
+  "attribution": "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "round_revisions": {
+    "1": "2026-09-18T08:33:32.197",
+    "2": "2026-10-18T12:09:47.957",
+    "3": "2026-10-23T23:34:35.967",
+    "4": "2026-11-05T23:38:25.953",
+    "5": "2026-11-27T13:02:26.16",
+    "6": "2026-12-10T23:49:06.31",
+    "7": "2026-09-14T12:53:31.997",
+    "8": "2026-09-14T12:56:09.827"
+  },
+  "matches": [
+    {
+      "id": 87761,
+      "round": 1,
+      "kickoff_utc": "2026-09-16T16:45:00Z",
+      "home": {
+        "id": 8876,
+        "name": "FC Ararat-Armenia"
+      },
+      "away": {
+        "id": 4199,
+        "name": "Sparta Prag"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87762,
+      "round": 1,
+      "kickoff_utc": "2026-09-16T16:45:00Z",
+      "home": {
+        "id": 5705,
+        "name": "Omonia Nikosia"
+      },
+      "away": {
+        "id": 2175,
+        "name": "Celta Vigo"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87743,
+      "round": 1,
+      "kickoff_utc": "2026-09-16T19:00:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 8885,
+        "name": "NK Celje"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87763,
+      "round": 1,
+      "kickoff_utc": "2026-09-16T19:00:00Z",
+      "home": {
+        "id": 441,
+        "name": "AC Mailand"
+      },
+      "away": {
+        "id": 1816,
+        "name": "Benfica Lissabon"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87764,
+      "round": 1,
+      "kickoff_utc": "2026-09-16T19:00:00Z",
+      "home": {
+        "id": 4462,
+        "name": "Hapoel Beer Scheva"
+      },
+      "away": {
+        "id": 1208,
+        "name": "Dinamo Zagreb"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87765,
+      "round": 1,
+      "kickoff_utc": "2026-09-16T19:00:00Z",
+      "home": {
+        "id": 436,
+        "name": "Olympiakos Piräus"
+      },
+      "away": {
+        "id": 632,
+        "name": "Jagiellonia Bialystok"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87766,
+      "round": 1,
+      "kickoff_utc": "2026-09-16T19:00:00Z",
+      "home": {
+        "id": 1216,
+        "name": "RSC Anderlecht"
+      },
+      "away": {
+        "id": 1819,
+        "name": "Olympique Lyon"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87767,
+      "round": 1,
+      "kickoff_utc": "2026-09-16T19:00:00Z",
+      "home": {
+        "id": 2491,
+        "name": "SK Puntigamer Sturm Graz"
+      },
+      "away": {
+        "id": 4639,
+        "name": "Stade Rennes"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87768,
+      "round": 1,
+      "kickoff_utc": "2026-09-16T19:00:00Z",
+      "home": {
+        "id": 546,
+        "name": "Sunderland AFC"
+      },
+      "away": {
+        "id": 727,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87370,
+      "round": 1,
+      "kickoff_utc": "2026-09-17T16:45:00Z",
+      "home": {
+        "id": 8811,
+        "name": "OFI Kreta"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87769,
+      "round": 1,
+      "kickoff_utc": "2026-09-17T16:45:00Z",
+      "home": {
+        "id": 1206,
+        "name": "Levski Sofia"
+      },
+      "away": {
+        "id": 1201,
+        "name": "FC Red Bull Salzburg"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87770,
+      "round": 1,
+      "kickoff_utc": "2026-09-17T19:00:00Z",
+      "home": {
+        "id": 1837,
+        "name": "Besiktas Istanbul"
+      },
+      "away": {
+        "id": 2557,
+        "name": "Olympique Marseille"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87771,
+      "round": 1,
+      "kickoff_utc": "2026-09-17T19:00:00Z",
+      "home": {
+        "id": 2804,
+        "name": "Celtic Glasgow"
+      },
+      "away": {
+        "id": 5250,
+        "name": "Ferencváros Budapest"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87772,
+      "round": 1,
+      "kickoff_utc": "2026-09-17T19:00:00Z",
+      "home": {
+        "id": 2489,
+        "name": "Crystal Palace FC"
+      },
+      "away": {
+        "id": 449,
+        "name": "Lech Poznan"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87773,
+      "round": 1,
+      "kickoff_utc": "2026-09-17T19:00:00Z",
+      "home": {
+        "id": 4468,
+        "name": "Viktoria Pilsen"
+      },
+      "away": {
+        "id": 4825,
+        "name": "Union Saint-Gilloise"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87774,
+      "round": 1,
+      "kickoff_utc": "2026-09-17T19:00:00Z",
+      "home": {
+        "id": 369,
+        "name": "Juventus Turin"
+      },
+      "away": {
+        "id": 443,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": true,
+      "score_90": [
+        5,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87775,
+      "round": 1,
+      "kickoff_utc": "2026-09-17T19:00:00Z",
+      "home": {
+        "id": 1472,
+        "name": "Lillestrøm SK"
+      },
+      "away": {
+        "id": 8877,
+        "name": "SC União Torreense"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87776,
+      "round": 1,
+      "kickoff_utc": "2026-09-17T19:00:00Z",
+      "home": {
+        "id": 1275,
+        "name": "Real Sociedad"
+      },
+      "away": {
+        "id": 2942,
+        "name": "AFC Bournemouth"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87744,
+      "round": 2,
+      "kickoff_utc": "2026-10-15T16:45:00Z",
+      "home": {
+        "id": 449,
+        "name": "Lech Poznan"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87777,
+      "round": 2,
+      "kickoff_utc": "2026-10-15T16:45:00Z",
+      "home": {
+        "id": 4199,
+        "name": "Sparta Prag"
+      },
+      "away": {
+        "id": 1472,
+        "name": "Lillestrøm SK"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87778,
+      "round": 2,
+      "kickoff_utc": "2026-10-15T16:45:00Z",
+      "home": {
+        "id": 727,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 4462,
+        "name": "Hapoel Beer Scheva"
+      },
+      "source_finished": true,
+      "score_90": null,
+      "score_issue": "conflicting"
+    },
+    {
+      "id": 87779,
+      "round": 2,
+      "kickoff_utc": "2026-10-15T16:45:00Z",
+      "home": {
+        "id": 1201,
+        "name": "FC Red Bull Salzburg"
+      },
+      "away": {
+        "id": 441,
+        "name": "AC Mailand"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87780,
+      "round": 2,
+      "kickoff_utc": "2026-10-15T16:45:00Z",
+      "home": {
+        "id": 8885,
+        "name": "NK Celje"
+      },
+      "away": {
+        "id": 5705,
+        "name": "Omonia Nikosia"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87781,
+      "round": 2,
+      "kickoff_utc": "2026-10-15T16:45:00Z",
+      "home": {
+        "id": 1819,
+        "name": "Olympique Lyon"
+      },
+      "away": {
+        "id": 2489,
+        "name": "Crystal Palace FC"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87782,
+      "round": 2,
+      "kickoff_utc": "2026-10-15T16:45:00Z",
+      "home": {
+        "id": 4825,
+        "name": "Union Saint-Gilloise"
+      },
+      "away": {
+        "id": 1275,
+        "name": "Real Sociedad"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87783,
+      "round": 2,
+      "kickoff_utc": "2026-10-15T16:45:00Z",
+      "home": {
+        "id": 8877,
+        "name": "SC União Torreense"
+      },
+      "away": {
+        "id": 546,
+        "name": "Sunderland AFC"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87745,
+      "round": 2,
+      "kickoff_utc": "2026-10-15T19:00:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 1837,
+        "name": "Besiktas Istanbul"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87784,
+      "round": 2,
+      "kickoff_utc": "2026-10-15T19:00:00Z",
+      "home": {
+        "id": 2942,
+        "name": "AFC Bournemouth"
+      },
+      "away": {
+        "id": 2491,
+        "name": "SK Puntigamer Sturm Graz"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87785,
+      "round": 2,
+      "kickoff_utc": "2026-10-15T19:00:00Z",
+      "home": {
+        "id": 5250,
+        "name": "Ferencváros Budapest"
+      },
+      "away": {
+        "id": 4468,
+        "name": "Viktoria Pilsen"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87786,
+      "round": 2,
+      "kickoff_utc": "2026-10-15T19:00:00Z",
+      "home": {
+        "id": 1208,
+        "name": "Dinamo Zagreb"
+      },
+      "away": {
+        "id": 1216,
+        "name": "RSC Anderlecht"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87787,
+      "round": 2,
+      "kickoff_utc": "2026-10-15T19:00:00Z",
+      "home": {
+        "id": 632,
+        "name": "Jagiellonia Bialystok"
+      },
+      "away": {
+        "id": 8876,
+        "name": "FC Ararat-Armenia"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87788,
+      "round": 2,
+      "kickoff_utc": "2026-10-15T19:00:00Z",
+      "home": {
+        "id": 443,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 1206,
+        "name": "Levski Sofia"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87789,
+      "round": 2,
+      "kickoff_utc": "2026-10-15T19:00:00Z",
+      "home": {
+        "id": 2557,
+        "name": "Olympique Marseille"
+      },
+      "away": {
+        "id": 436,
+        "name": "Olympiakos Piräus"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87790,
+      "round": 2,
+      "kickoff_utc": "2026-10-15T19:00:00Z",
+      "home": {
+        "id": 2175,
+        "name": "Celta Vigo"
+      },
+      "away": {
+        "id": 369,
+        "name": "Juventus Turin"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87791,
+      "round": 2,
+      "kickoff_utc": "2026-10-15T19:00:00Z",
+      "home": {
+        "id": 1816,
+        "name": "Benfica Lissabon"
+      },
+      "away": {
+        "id": 2804,
+        "name": "Celtic Glasgow"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87792,
+      "round": 2,
+      "kickoff_utc": "2026-10-15T19:00:00Z",
+      "home": {
+        "id": 4639,
+        "name": "Stade Rennes"
+      },
+      "away": {
+        "id": 8811,
+        "name": "OFI Kreta"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87747,
+      "round": 3,
+      "kickoff_utc": "2026-10-22T16:45:00Z",
+      "home": {
+        "id": 8811,
+        "name": "OFI Kreta"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87806,
+      "round": 3,
+      "kickoff_utc": "2026-10-22T16:45:00Z",
+      "home": {
+        "id": 8876,
+        "name": "FC Ararat-Armenia"
+      },
+      "away": {
+        "id": 727,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87807,
+      "round": 3,
+      "kickoff_utc": "2026-10-22T16:45:00Z",
+      "home": {
+        "id": 5250,
+        "name": "Ferencváros Budapest"
+      },
+      "away": {
+        "id": 8877,
+        "name": "SC União Torreense"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87808,
+      "round": 3,
+      "kickoff_utc": "2026-10-22T16:45:00Z",
+      "home": {
+        "id": 1208,
+        "name": "Dinamo Zagreb"
+      },
+      "away": {
+        "id": 443,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87809,
+      "round": 3,
+      "kickoff_utc": "2026-10-22T16:45:00Z",
+      "home": {
+        "id": 369,
+        "name": "Juventus Turin"
+      },
+      "away": {
+        "id": 4639,
+        "name": "Stade Rennes"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87810,
+      "round": 3,
+      "kickoff_utc": "2026-10-22T16:45:00Z",
+      "home": {
+        "id": 449,
+        "name": "Lech Poznan"
+      },
+      "away": {
+        "id": 546,
+        "name": "Sunderland AFC"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87811,
+      "round": 3,
+      "kickoff_utc": "2026-10-22T16:45:00Z",
+      "home": {
+        "id": 4825,
+        "name": "Union Saint-Gilloise"
+      },
+      "away": {
+        "id": 4462,
+        "name": "Hapoel Beer Scheva"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87812,
+      "round": 3,
+      "kickoff_utc": "2026-10-22T16:45:00Z",
+      "home": {
+        "id": 2491,
+        "name": "SK Puntigamer Sturm Graz"
+      },
+      "away": {
+        "id": 2557,
+        "name": "Olympique Marseille"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87746,
+      "round": 3,
+      "kickoff_utc": "2026-10-22T19:00:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 1819,
+        "name": "Olympique Lyon"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87813,
+      "round": 3,
+      "kickoff_utc": "2026-10-22T19:00:00Z",
+      "home": {
+        "id": 2942,
+        "name": "AFC Bournemouth"
+      },
+      "away": {
+        "id": 441,
+        "name": "AC Mailand"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87814,
+      "round": 3,
+      "kickoff_utc": "2026-10-22T19:00:00Z",
+      "home": {
+        "id": 1837,
+        "name": "Besiktas Istanbul"
+      },
+      "away": {
+        "id": 2489,
+        "name": "Crystal Palace FC"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87815,
+      "round": 3,
+      "kickoff_utc": "2026-10-22T19:00:00Z",
+      "home": {
+        "id": 2804,
+        "name": "Celtic Glasgow"
+      },
+      "away": {
+        "id": 2175,
+        "name": "Celta Vigo"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87816,
+      "round": 3,
+      "kickoff_utc": "2026-10-22T19:00:00Z",
+      "home": {
+        "id": 4468,
+        "name": "Viktoria Pilsen"
+      },
+      "away": {
+        "id": 1206,
+        "name": "Levski Sofia"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87817,
+      "round": 3,
+      "kickoff_utc": "2026-10-22T19:00:00Z",
+      "home": {
+        "id": 632,
+        "name": "Jagiellonia Bialystok"
+      },
+      "away": {
+        "id": 1216,
+        "name": "RSC Anderlecht"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87818,
+      "round": 3,
+      "kickoff_utc": "2026-10-22T19:00:00Z",
+      "home": {
+        "id": 1472,
+        "name": "Lillestrøm SK"
+      },
+      "away": {
+        "id": 1275,
+        "name": "Real Sociedad"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        6
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87819,
+      "round": 3,
+      "kickoff_utc": "2026-10-22T19:00:00Z",
+      "home": {
+        "id": 8885,
+        "name": "NK Celje"
+      },
+      "away": {
+        "id": 1201,
+        "name": "FC Red Bull Salzburg"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87820,
+      "round": 3,
+      "kickoff_utc": "2026-10-22T19:00:00Z",
+      "home": {
+        "id": 436,
+        "name": "Olympiakos Piräus"
+      },
+      "away": {
+        "id": 4199,
+        "name": "Sparta Prag"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87821,
+      "round": 3,
+      "kickoff_utc": "2026-10-22T19:00:00Z",
+      "home": {
+        "id": 5705,
+        "name": "Omonia Nikosia"
+      },
+      "away": {
+        "id": 1816,
+        "name": "Benfica Lissabon"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88757,
+      "round": 4,
+      "kickoff_utc": "2026-11-04T15:30:00Z",
+      "home": {
+        "id": 4639,
+        "name": "Stade Rennes"
+      },
+      "away": {
+        "id": 436,
+        "name": "Olympiakos Piräus"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87753,
+      "round": 4,
+      "kickoff_utc": "2026-11-05T17:45:00Z",
+      "home": {
+        "id": 2489,
+        "name": "Crystal Palace FC"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87822,
+      "round": 4,
+      "kickoff_utc": "2026-11-05T17:45:00Z",
+      "home": {
+        "id": 441,
+        "name": "AC Mailand"
+      },
+      "away": {
+        "id": 5250,
+        "name": "Ferencváros Budapest"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87823,
+      "round": 4,
+      "kickoff_utc": "2026-11-05T17:45:00Z",
+      "home": {
+        "id": 4199,
+        "name": "Sparta Prag"
+      },
+      "away": {
+        "id": 2942,
+        "name": "AFC Bournemouth"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87824,
+      "round": 4,
+      "kickoff_utc": "2026-11-05T17:45:00Z",
+      "home": {
+        "id": 1472,
+        "name": "Lillestrøm SK"
+      },
+      "away": {
+        "id": 4468,
+        "name": "Viktoria Pilsen"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87825,
+      "round": 4,
+      "kickoff_utc": "2026-11-05T17:45:00Z",
+      "home": {
+        "id": 443,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 5705,
+        "name": "Omonia Nikosia"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87826,
+      "round": 4,
+      "kickoff_utc": "2026-11-05T17:45:00Z",
+      "home": {
+        "id": 1206,
+        "name": "Levski Sofia"
+      },
+      "away": {
+        "id": 632,
+        "name": "Jagiellonia Bialystok"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87827,
+      "round": 4,
+      "kickoff_utc": "2026-11-05T17:45:00Z",
+      "home": {
+        "id": 1275,
+        "name": "Real Sociedad"
+      },
+      "away": {
+        "id": 1819,
+        "name": "Olympique Lyon"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87828,
+      "round": 4,
+      "kickoff_utc": "2026-11-05T17:45:00Z",
+      "home": {
+        "id": 1216,
+        "name": "RSC Anderlecht"
+      },
+      "away": {
+        "id": 1201,
+        "name": "FC Red Bull Salzburg"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87749,
+      "round": 4,
+      "kickoff_utc": "2026-11-05T20:00:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 2557,
+        "name": "Olympique Marseille"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87830,
+      "round": 4,
+      "kickoff_utc": "2026-11-05T20:00:00Z",
+      "home": {
+        "id": 727,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 369,
+        "name": "Juventus Turin"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87832,
+      "round": 4,
+      "kickoff_utc": "2026-11-05T20:00:00Z",
+      "home": {
+        "id": 4462,
+        "name": "Hapoel Beer Scheva"
+      },
+      "away": {
+        "id": 8811,
+        "name": "OFI Kreta"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87833,
+      "round": 4,
+      "kickoff_utc": "2026-11-05T20:00:00Z",
+      "home": {
+        "id": 2175,
+        "name": "Celta Vigo"
+      },
+      "away": {
+        "id": 4825,
+        "name": "Union Saint-Gilloise"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87834,
+      "round": 4,
+      "kickoff_utc": "2026-11-05T20:00:00Z",
+      "home": {
+        "id": 8877,
+        "name": "SC União Torreense"
+      },
+      "away": {
+        "id": 8876,
+        "name": "FC Ararat-Armenia"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87835,
+      "round": 4,
+      "kickoff_utc": "2026-11-05T20:00:00Z",
+      "home": {
+        "id": 2491,
+        "name": "SK Puntigamer Sturm Graz"
+      },
+      "away": {
+        "id": 8885,
+        "name": "NK Celje"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87836,
+      "round": 4,
+      "kickoff_utc": "2026-11-05T20:00:00Z",
+      "home": {
+        "id": 1816,
+        "name": "Benfica Lissabon"
+      },
+      "away": {
+        "id": 449,
+        "name": "Lech Poznan"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87837,
+      "round": 4,
+      "kickoff_utc": "2026-11-05T20:00:00Z",
+      "home": {
+        "id": 546,
+        "name": "Sunderland AFC"
+      },
+      "away": {
+        "id": 1208,
+        "name": "Dinamo Zagreb"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88758,
+      "round": 4,
+      "kickoff_utc": "2026-11-05T20:00:00Z",
+      "home": {
+        "id": 2804,
+        "name": "Celtic Glasgow"
+      },
+      "away": {
+        "id": 1837,
+        "name": "Besiktas Istanbul"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87750,
+      "round": 5,
+      "kickoff_utc": "2026-11-26T17:45:00Z",
+      "home": {
+        "id": 1208,
+        "name": "Dinamo Zagreb"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87838,
+      "round": 5,
+      "kickoff_utc": "2026-11-26T17:45:00Z",
+      "home": {
+        "id": 1837,
+        "name": "Besiktas Istanbul"
+      },
+      "away": {
+        "id": 4462,
+        "name": "Hapoel Beer Scheva"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87839,
+      "round": 5,
+      "kickoff_utc": "2026-11-26T17:45:00Z",
+      "home": {
+        "id": 1201,
+        "name": "FC Red Bull Salzburg"
+      },
+      "away": {
+        "id": 8876,
+        "name": "FC Ararat-Armenia"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87840,
+      "round": 5,
+      "kickoff_utc": "2026-11-26T17:45:00Z",
+      "home": {
+        "id": 4468,
+        "name": "Viktoria Pilsen"
+      },
+      "away": {
+        "id": 1816,
+        "name": "Benfica Lissabon"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87841,
+      "round": 5,
+      "kickoff_utc": "2026-11-26T17:45:00Z",
+      "home": {
+        "id": 436,
+        "name": "Olympiakos Piräus"
+      },
+      "away": {
+        "id": 441,
+        "name": "AC Mailand"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87842,
+      "round": 5,
+      "kickoff_utc": "2026-11-26T17:45:00Z",
+      "home": {
+        "id": 2557,
+        "name": "Olympique Marseille"
+      },
+      "away": {
+        "id": 1206,
+        "name": "Levski Sofia"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87843,
+      "round": 5,
+      "kickoff_utc": "2026-11-26T17:45:00Z",
+      "home": {
+        "id": 4825,
+        "name": "Union Saint-Gilloise"
+      },
+      "away": {
+        "id": 449,
+        "name": "Lech Poznan"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87844,
+      "round": 5,
+      "kickoff_utc": "2026-11-26T17:45:00Z",
+      "home": {
+        "id": 2175,
+        "name": "Celta Vigo"
+      },
+      "away": {
+        "id": 2942,
+        "name": "AFC Bournemouth"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87754,
+      "round": 5,
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 2491,
+        "name": "SK Puntigamer Sturm Graz"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87845,
+      "round": 5,
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "home": {
+        "id": 4199,
+        "name": "Sparta Prag"
+      },
+      "away": {
+        "id": 727,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87846,
+      "round": 5,
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "home": {
+        "id": 2489,
+        "name": "Crystal Palace FC"
+      },
+      "away": {
+        "id": 1275,
+        "name": "Real Sociedad"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87847,
+      "round": 5,
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "home": {
+        "id": 5250,
+        "name": "Ferencváros Budapest"
+      },
+      "away": {
+        "id": 8885,
+        "name": "NK Celje"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87848,
+      "round": 5,
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "home": {
+        "id": 369,
+        "name": "Juventus Turin"
+      },
+      "away": {
+        "id": 5705,
+        "name": "Omonia Nikosia"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87849,
+      "round": 5,
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "home": {
+        "id": 443,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 4639,
+        "name": "Stade Rennes"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87850,
+      "round": 5,
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "home": {
+        "id": 8811,
+        "name": "OFI Kreta"
+      },
+      "away": {
+        "id": 1216,
+        "name": "RSC Anderlecht"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87851,
+      "round": 5,
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "home": {
+        "id": 1819,
+        "name": "Olympique Lyon"
+      },
+      "away": {
+        "id": 1472,
+        "name": "Lillestrøm SK"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87852,
+      "round": 5,
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "home": {
+        "id": 8877,
+        "name": "SC União Torreense"
+      },
+      "away": {
+        "id": 2804,
+        "name": "Celtic Glasgow"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87853,
+      "round": 5,
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "home": {
+        "id": 546,
+        "name": "Sunderland AFC"
+      },
+      "away": {
+        "id": 632,
+        "name": "Jagiellonia Bialystok"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87755,
+      "round": 6,
+      "kickoff_utc": "2026-12-10T17:45:00Z",
+      "home": {
+        "id": 1216,
+        "name": "RSC Anderlecht"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87854,
+      "round": 6,
+      "kickoff_utc": "2026-12-10T17:45:00Z",
+      "home": {
+        "id": 727,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 2491,
+        "name": "SK Puntigamer Sturm Graz"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87855,
+      "round": 6,
+      "kickoff_utc": "2026-12-10T17:45:00Z",
+      "home": {
+        "id": 8876,
+        "name": "FC Ararat-Armenia"
+      },
+      "away": {
+        "id": 443,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87856,
+      "round": 6,
+      "kickoff_utc": "2026-12-10T17:45:00Z",
+      "home": {
+        "id": 4462,
+        "name": "Hapoel Beer Scheva"
+      },
+      "away": {
+        "id": 369,
+        "name": "Juventus Turin"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        5
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87857,
+      "round": 6,
+      "kickoff_utc": "2026-12-10T17:45:00Z",
+      "home": {
+        "id": 632,
+        "name": "Jagiellonia Bialystok"
+      },
+      "away": {
+        "id": 2489,
+        "name": "Crystal Palace FC"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87858,
+      "round": 6,
+      "kickoff_utc": "2026-12-10T17:45:00Z",
+      "home": {
+        "id": 2557,
+        "name": "Olympique Marseille"
+      },
+      "away": {
+        "id": 2175,
+        "name": "Celta Vigo"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87859,
+      "round": 6,
+      "kickoff_utc": "2026-12-10T17:45:00Z",
+      "home": {
+        "id": 5705,
+        "name": "Omonia Nikosia"
+      },
+      "away": {
+        "id": 2804,
+        "name": "Celtic Glasgow"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87860,
+      "round": 6,
+      "kickoff_utc": "2026-12-10T17:45:00Z",
+      "home": {
+        "id": 4639,
+        "name": "Stade Rennes"
+      },
+      "away": {
+        "id": 1208,
+        "name": "Dinamo Zagreb"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87756,
+      "round": 6,
+      "kickoff_utc": "2026-12-10T20:00:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 1837,
+        "name": "Besiktas Istanbul"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87861,
+      "round": 6,
+      "kickoff_utc": "2026-12-10T20:00:00Z",
+      "home": {
+        "id": 441,
+        "name": "AC Mailand"
+      },
+      "away": {
+        "id": 546,
+        "name": "Sunderland AFC"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87862,
+      "round": 6,
+      "kickoff_utc": "2026-12-10T20:00:00Z",
+      "home": {
+        "id": 2942,
+        "name": "AFC Bournemouth"
+      },
+      "away": {
+        "id": 4468,
+        "name": "Viktoria Pilsen"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87863,
+      "round": 6,
+      "kickoff_utc": "2026-12-10T20:00:00Z",
+      "home": {
+        "id": 1201,
+        "name": "FC Red Bull Salzburg"
+      },
+      "away": {
+        "id": 4199,
+        "name": "Sparta Prag"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87864,
+      "round": 6,
+      "kickoff_utc": "2026-12-10T20:00:00Z",
+      "home": {
+        "id": 449,
+        "name": "Lech Poznan"
+      },
+      "away": {
+        "id": 5250,
+        "name": "Ferencváros Budapest"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87865,
+      "round": 6,
+      "kickoff_utc": "2026-12-10T20:00:00Z",
+      "home": {
+        "id": 8885,
+        "name": "NK Celje"
+      },
+      "away": {
+        "id": 436,
+        "name": "Olympiakos Piräus"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87866,
+      "round": 6,
+      "kickoff_utc": "2026-12-10T20:00:00Z",
+      "home": {
+        "id": 1819,
+        "name": "Olympique Lyon"
+      },
+      "away": {
+        "id": 4825,
+        "name": "Union Saint-Gilloise"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87867,
+      "round": 6,
+      "kickoff_utc": "2026-12-10T20:00:00Z",
+      "home": {
+        "id": 1206,
+        "name": "Levski Sofia"
+      },
+      "away": {
+        "id": 1472,
+        "name": "Lillestrøm SK"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87868,
+      "round": 6,
+      "kickoff_utc": "2026-12-10T20:00:00Z",
+      "home": {
+        "id": 1275,
+        "name": "Real Sociedad"
+      },
+      "away": {
+        "id": 8877,
+        "name": "SC União Torreense"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87869,
+      "round": 6,
+      "kickoff_utc": "2026-12-10T20:00:00Z",
+      "home": {
+        "id": 1816,
+        "name": "Benfica Lissabon"
+      },
+      "away": {
+        "id": 8811,
+        "name": "OFI Kreta"
+      },
+      "source_finished": true,
+      "score_90": [
+        6,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 87757,
+      "round": 7,
+      "kickoff_utc": "2027-01-21T17:45:00Z",
+      "home": {
+        "id": 436,
+        "name": "Olympiakos Piräus"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87870,
+      "round": 7,
+      "kickoff_utc": "2027-01-21T17:45:00Z",
+      "home": {
+        "id": 1837,
+        "name": "Besiktas Istanbul"
+      },
+      "away": {
+        "id": 4825,
+        "name": "Union Saint-Gilloise"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87871,
+      "round": 7,
+      "kickoff_utc": "2027-01-21T17:45:00Z",
+      "home": {
+        "id": 8876,
+        "name": "FC Ararat-Armenia"
+      },
+      "away": {
+        "id": 8885,
+        "name": "NK Celje"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87872,
+      "round": 7,
+      "kickoff_utc": "2027-01-21T17:45:00Z",
+      "home": {
+        "id": 5250,
+        "name": "Ferencváros Budapest"
+      },
+      "away": {
+        "id": 369,
+        "name": "Juventus Turin"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87873,
+      "round": 7,
+      "kickoff_utc": "2027-01-21T17:45:00Z",
+      "home": {
+        "id": 632,
+        "name": "Jagiellonia Bialystok"
+      },
+      "away": {
+        "id": 1819,
+        "name": "Olympique Lyon"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87874,
+      "round": 7,
+      "kickoff_utc": "2027-01-21T17:45:00Z",
+      "home": {
+        "id": 1472,
+        "name": "Lillestrøm SK"
+      },
+      "away": {
+        "id": 2942,
+        "name": "AFC Bournemouth"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87875,
+      "round": 7,
+      "kickoff_utc": "2027-01-21T17:45:00Z",
+      "home": {
+        "id": 443,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 1816,
+        "name": "Benfica Lissabon"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87876,
+      "round": 7,
+      "kickoff_utc": "2027-01-21T17:45:00Z",
+      "home": {
+        "id": 1275,
+        "name": "Real Sociedad"
+      },
+      "away": {
+        "id": 4468,
+        "name": "Viktoria Pilsen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87877,
+      "round": 7,
+      "kickoff_utc": "2027-01-21T17:45:00Z",
+      "home": {
+        "id": 2491,
+        "name": "SK Puntigamer Sturm Graz"
+      },
+      "away": {
+        "id": 8811,
+        "name": "OFI Kreta"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87758,
+      "round": 7,
+      "kickoff_utc": "2027-01-21T20:00:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 1201,
+        "name": "FC Red Bull Salzburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87878,
+      "round": 7,
+      "kickoff_utc": "2027-01-21T20:00:00Z",
+      "home": {
+        "id": 727,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 1208,
+        "name": "Dinamo Zagreb"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87879,
+      "round": 7,
+      "kickoff_utc": "2027-01-21T20:00:00Z",
+      "home": {
+        "id": 2804,
+        "name": "Celtic Glasgow"
+      },
+      "away": {
+        "id": 2557,
+        "name": "Olympique Marseille"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87880,
+      "round": 7,
+      "kickoff_utc": "2027-01-21T20:00:00Z",
+      "home": {
+        "id": 2489,
+        "name": "Crystal Palace FC"
+      },
+      "away": {
+        "id": 4199,
+        "name": "Sparta Prag"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87881,
+      "round": 7,
+      "kickoff_utc": "2027-01-21T20:00:00Z",
+      "home": {
+        "id": 4462,
+        "name": "Hapoel Beer Scheva"
+      },
+      "away": {
+        "id": 2175,
+        "name": "Celta Vigo"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87882,
+      "round": 7,
+      "kickoff_utc": "2027-01-21T20:00:00Z",
+      "home": {
+        "id": 449,
+        "name": "Lech Poznan"
+      },
+      "away": {
+        "id": 8877,
+        "name": "SC União Torreense"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87883,
+      "round": 7,
+      "kickoff_utc": "2027-01-21T20:00:00Z",
+      "home": {
+        "id": 1206,
+        "name": "Levski Sofia"
+      },
+      "away": {
+        "id": 441,
+        "name": "AC Mailand"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87884,
+      "round": 7,
+      "kickoff_utc": "2027-01-21T20:00:00Z",
+      "home": {
+        "id": 1216,
+        "name": "RSC Anderlecht"
+      },
+      "away": {
+        "id": 546,
+        "name": "Sunderland AFC"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87885,
+      "round": 7,
+      "kickoff_utc": "2027-01-21T20:00:00Z",
+      "home": {
+        "id": 4639,
+        "name": "Stade Rennes"
+      },
+      "away": {
+        "id": 5705,
+        "name": "Omonia Nikosia"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87759,
+      "round": 8,
+      "kickoff_utc": "2027-01-28T20:00:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 5250,
+        "name": "Ferencváros Budapest"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87760,
+      "round": 8,
+      "kickoff_utc": "2027-01-28T20:00:00Z",
+      "home": {
+        "id": 1819,
+        "name": "Olympique Lyon"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87886,
+      "round": 8,
+      "kickoff_utc": "2027-01-28T20:00:00Z",
+      "home": {
+        "id": 441,
+        "name": "AC Mailand"
+      },
+      "away": {
+        "id": 8876,
+        "name": "FC Ararat-Armenia"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87887,
+      "round": 8,
+      "kickoff_utc": "2027-01-28T20:00:00Z",
+      "home": {
+        "id": 4199,
+        "name": "Sparta Prag"
+      },
+      "away": {
+        "id": 4639,
+        "name": "Stade Rennes"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87888,
+      "round": 8,
+      "kickoff_utc": "2027-01-28T20:00:00Z",
+      "home": {
+        "id": 2942,
+        "name": "AFC Bournemouth"
+      },
+      "away": {
+        "id": 4462,
+        "name": "Hapoel Beer Scheva"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87889,
+      "round": 8,
+      "kickoff_utc": "2027-01-28T20:00:00Z",
+      "home": {
+        "id": 1201,
+        "name": "FC Red Bull Salzburg"
+      },
+      "away": {
+        "id": 2489,
+        "name": "Crystal Palace FC"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87890,
+      "round": 8,
+      "kickoff_utc": "2027-01-28T20:00:00Z",
+      "home": {
+        "id": 4468,
+        "name": "Viktoria Pilsen"
+      },
+      "away": {
+        "id": 632,
+        "name": "Jagiellonia Bialystok"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87891,
+      "round": 8,
+      "kickoff_utc": "2027-01-28T20:00:00Z",
+      "home": {
+        "id": 1208,
+        "name": "Dinamo Zagreb"
+      },
+      "away": {
+        "id": 2491,
+        "name": "SK Puntigamer Sturm Graz"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87892,
+      "round": 8,
+      "kickoff_utc": "2027-01-28T20:00:00Z",
+      "home": {
+        "id": 369,
+        "name": "Juventus Turin"
+      },
+      "away": {
+        "id": 1275,
+        "name": "Real Sociedad"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87893,
+      "round": 8,
+      "kickoff_utc": "2027-01-28T20:00:00Z",
+      "home": {
+        "id": 8885,
+        "name": "NK Celje"
+      },
+      "away": {
+        "id": 443,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87894,
+      "round": 8,
+      "kickoff_utc": "2027-01-28T20:00:00Z",
+      "home": {
+        "id": 8811,
+        "name": "OFI Kreta"
+      },
+      "away": {
+        "id": 449,
+        "name": "Lech Poznan"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87895,
+      "round": 8,
+      "kickoff_utc": "2027-01-28T20:00:00Z",
+      "home": {
+        "id": 2557,
+        "name": "Olympique Marseille"
+      },
+      "away": {
+        "id": 1216,
+        "name": "RSC Anderlecht"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87896,
+      "round": 8,
+      "kickoff_utc": "2027-01-28T20:00:00Z",
+      "home": {
+        "id": 5705,
+        "name": "Omonia Nikosia"
+      },
+      "away": {
+        "id": 1837,
+        "name": "Besiktas Istanbul"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87897,
+      "round": 8,
+      "kickoff_utc": "2027-01-28T20:00:00Z",
+      "home": {
+        "id": 4825,
+        "name": "Union Saint-Gilloise"
+      },
+      "away": {
+        "id": 2804,
+        "name": "Celtic Glasgow"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87898,
+      "round": 8,
+      "kickoff_utc": "2027-01-28T20:00:00Z",
+      "home": {
+        "id": 2175,
+        "name": "Celta Vigo"
+      },
+      "away": {
+        "id": 1472,
+        "name": "Lillestrøm SK"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87899,
+      "round": 8,
+      "kickoff_utc": "2027-01-28T20:00:00Z",
+      "home": {
+        "id": 8877,
+        "name": "SC União Torreense"
+      },
+      "away": {
+        "id": 436,
+        "name": "Olympiakos Piräus"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87900,
+      "round": 8,
+      "kickoff_utc": "2027-01-28T20:00:00Z",
+      "home": {
+        "id": 1816,
+        "name": "Benfica Lissabon"
+      },
+      "away": {
+        "id": 727,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 87901,
+      "round": 8,
+      "kickoff_utc": "2027-01-28T20:00:00Z",
+      "home": {
+        "id": 546,
+        "name": "Sunderland AFC"
+      },
+      "away": {
+        "id": 1206,
+        "name": "Levski Sofia"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    }
+  ]
+}

@@ -1,0 +1,5319 @@
+{
+  "season": "2026/27",
+  "competition": "Bundesliga",
+  "source": "https://api.openligadb.de/getmatchdata/bl1/2026",
+  "attribution": "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "round_revisions": {
+    "1": "2026-09-02T15:36:25.313",
+    "2": "2026-09-10T12:22:09.66",
+    "3": "2026-09-13T19:26:13.75",
+    "4": "2026-09-20T21:21:18.82",
+    "5": "2026-10-11T19:25:39.077",
+    "6": "2026-10-18T19:23:40.75",
+    "7": "2026-10-25T19:26:44.59",
+    "8": "2026-11-02T10:24:43.753",
+    "9": "2026-11-10T22:41:58.83",
+    "10": "2026-11-22T19:30:39.223",
+    "11": "2026-11-29T21:24:56.217",
+    "12": "2026-12-06T19:27:11.18",
+    "13": "2026-12-13T21:24:04.423",
+    "14": "2026-12-20T21:40:33.16",
+    "15": "2026-11-05T13:20:02.053",
+    "16": "2026-12-12T08:50:52.517",
+    "17": "2026-11-05T13:26:17.91",
+    "18": "2026-11-05T13:27:46.583",
+    "19": "2026-12-19T17:34:08.137",
+    "20": "2026-12-19T17:35:31.94",
+    "21": "2026-12-19T17:36:48.477",
+    "22": "2026-12-19T17:38:06.927",
+    "23": "2026-07-03T08:54:14.753",
+    "24": "2026-07-03T08:56:19.987",
+    "25": "2026-07-03T08:58:13.95",
+    "26": "2026-07-03T09:07:34.287",
+    "27": "2026-07-03T09:09:44.053",
+    "28": "2026-07-03T09:11:21.97",
+    "29": "2026-07-03T09:13:01.657",
+    "30": "2026-07-03T09:15:08.493",
+    "31": "2026-07-03T09:16:55.373",
+    "32": "2026-07-03T09:18:39.307",
+    "33": "2026-07-03T09:20:29.173",
+    "34": "2026-07-03T09:22:21.053"
+  },
+  "matches": [
+    {
+      "id": 83156,
+      "round": 1,
+      "kickoff_utc": "2026-08-28T18:30:00Z",
+      "home": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "away": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "source_finished": true,
+      "score_90": [
+        5,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83158,
+      "round": 1,
+      "kickoff_utc": "2026-08-29T13:30:00Z",
+      "home": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83161,
+      "round": 1,
+      "kickoff_utc": "2026-08-29T13:30:00Z",
+      "home": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "away": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83162,
+      "round": 1,
+      "kickoff_utc": "2026-08-29T13:30:00Z",
+      "home": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "away": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83163,
+      "round": 1,
+      "kickoff_utc": "2026-08-29T13:30:00Z",
+      "home": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83164,
+      "round": 1,
+      "kickoff_utc": "2026-08-29T13:30:00Z",
+      "home": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83157,
+      "round": 1,
+      "kickoff_utc": "2026-08-29T16:30:00Z",
+      "home": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "away": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83159,
+      "round": 1,
+      "kickoff_utc": "2026-08-30T13:30:00Z",
+      "home": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "away": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83160,
+      "round": 1,
+      "kickoff_utc": "2026-08-30T15:30:00Z",
+      "home": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "away": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83165,
+      "round": 2,
+      "kickoff_utc": "2026-09-04T18:30:00Z",
+      "home": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "away": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83166,
+      "round": 2,
+      "kickoff_utc": "2026-09-05T13:30:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83167,
+      "round": 2,
+      "kickoff_utc": "2026-09-05T13:30:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83169,
+      "round": 2,
+      "kickoff_utc": "2026-09-05T13:30:00Z",
+      "home": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "away": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83171,
+      "round": 2,
+      "kickoff_utc": "2026-09-05T13:30:00Z",
+      "home": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "away": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83173,
+      "round": 2,
+      "kickoff_utc": "2026-09-05T13:30:00Z",
+      "home": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "away": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83172,
+      "round": 2,
+      "kickoff_utc": "2026-09-05T16:30:00Z",
+      "home": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "away": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83170,
+      "round": 2,
+      "kickoff_utc": "2026-09-06T13:30:00Z",
+      "home": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "away": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        5
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83168,
+      "round": 2,
+      "kickoff_utc": "2026-09-06T15:30:00Z",
+      "home": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "away": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83180,
+      "round": 3,
+      "kickoff_utc": "2026-09-11T18:30:00Z",
+      "home": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "away": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83174,
+      "round": 3,
+      "kickoff_utc": "2026-09-12T13:30:00Z",
+      "home": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "away": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83176,
+      "round": 3,
+      "kickoff_utc": "2026-09-12T13:30:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83177,
+      "round": 3,
+      "kickoff_utc": "2026-09-12T13:30:00Z",
+      "home": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "away": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "source_finished": true,
+      "score_90": [
+        5,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83178,
+      "round": 3,
+      "kickoff_utc": "2026-09-12T13:30:00Z",
+      "home": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83179,
+      "round": 3,
+      "kickoff_utc": "2026-09-12T13:30:00Z",
+      "home": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "away": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83181,
+      "round": 3,
+      "kickoff_utc": "2026-09-12T16:30:00Z",
+      "home": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "away": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83175,
+      "round": 3,
+      "kickoff_utc": "2026-09-13T13:30:00Z",
+      "home": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "source_finished": true,
+      "score_90": [
+        5,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83182,
+      "round": 3,
+      "kickoff_utc": "2026-09-13T15:30:00Z",
+      "home": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "away": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83183,
+      "round": 4,
+      "kickoff_utc": "2026-09-18T18:30:00Z",
+      "home": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "away": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "source_finished": true,
+      "score_90": [
+        7,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83186,
+      "round": 4,
+      "kickoff_utc": "2026-09-19T13:30:00Z",
+      "home": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "away": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83187,
+      "round": 4,
+      "kickoff_utc": "2026-09-19T13:30:00Z",
+      "home": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "away": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83188,
+      "round": 4,
+      "kickoff_utc": "2026-09-19T13:30:00Z",
+      "home": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "away": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83189,
+      "round": 4,
+      "kickoff_utc": "2026-09-19T13:30:00Z",
+      "home": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "away": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83184,
+      "round": 4,
+      "kickoff_utc": "2026-09-19T16:30:00Z",
+      "home": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "away": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83185,
+      "round": 4,
+      "kickoff_utc": "2026-09-20T13:30:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83190,
+      "round": 4,
+      "kickoff_utc": "2026-09-20T15:30:00Z",
+      "home": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "away": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83191,
+      "round": 4,
+      "kickoff_utc": "2026-09-20T17:30:00Z",
+      "home": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83192,
+      "round": 5,
+      "kickoff_utc": "2026-10-09T18:30:00Z",
+      "home": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "away": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83194,
+      "round": 5,
+      "kickoff_utc": "2026-10-10T13:30:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83196,
+      "round": 5,
+      "kickoff_utc": "2026-10-10T13:30:00Z",
+      "home": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "away": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83197,
+      "round": 5,
+      "kickoff_utc": "2026-10-10T13:30:00Z",
+      "home": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83198,
+      "round": 5,
+      "kickoff_utc": "2026-10-10T13:30:00Z",
+      "home": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "away": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83200,
+      "round": 5,
+      "kickoff_utc": "2026-10-10T13:30:00Z",
+      "home": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "away": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83193,
+      "round": 5,
+      "kickoff_utc": "2026-10-10T16:30:00Z",
+      "home": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "source_finished": true,
+      "score_90": [
+        6,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83199,
+      "round": 5,
+      "kickoff_utc": "2026-10-11T13:30:00Z",
+      "home": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "away": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83195,
+      "round": 5,
+      "kickoff_utc": "2026-10-11T15:30:00Z",
+      "home": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "away": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83203,
+      "round": 6,
+      "kickoff_utc": "2026-10-16T18:30:00Z",
+      "home": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "away": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83204,
+      "round": 6,
+      "kickoff_utc": "2026-10-17T13:30:00Z",
+      "home": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "away": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83206,
+      "round": 6,
+      "kickoff_utc": "2026-10-17T13:30:00Z",
+      "home": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "away": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83207,
+      "round": 6,
+      "kickoff_utc": "2026-10-17T13:30:00Z",
+      "home": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "away": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83208,
+      "round": 6,
+      "kickoff_utc": "2026-10-17T13:30:00Z",
+      "home": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "away": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83209,
+      "round": 6,
+      "kickoff_utc": "2026-10-17T13:30:00Z",
+      "home": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "away": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83201,
+      "round": 6,
+      "kickoff_utc": "2026-10-17T16:30:00Z",
+      "home": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "away": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "source_finished": true,
+      "score_90": [
+        6,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83202,
+      "round": 6,
+      "kickoff_utc": "2026-10-18T13:30:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83205,
+      "round": 6,
+      "kickoff_utc": "2026-10-18T15:30:00Z",
+      "home": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83212,
+      "round": 7,
+      "kickoff_utc": "2026-10-23T18:30:00Z",
+      "home": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "away": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83211,
+      "round": 7,
+      "kickoff_utc": "2026-10-24T13:30:00Z",
+      "home": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83215,
+      "round": 7,
+      "kickoff_utc": "2026-10-24T13:30:00Z",
+      "home": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "away": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83216,
+      "round": 7,
+      "kickoff_utc": "2026-10-24T13:30:00Z",
+      "home": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "away": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83217,
+      "round": 7,
+      "kickoff_utc": "2026-10-24T13:30:00Z",
+      "home": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "away": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83218,
+      "round": 7,
+      "kickoff_utc": "2026-10-24T13:30:00Z",
+      "home": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "away": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83210,
+      "round": 7,
+      "kickoff_utc": "2026-10-24T16:30:00Z",
+      "home": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "away": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83213,
+      "round": 7,
+      "kickoff_utc": "2026-10-25T14:30:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83214,
+      "round": 7,
+      "kickoff_utc": "2026-10-25T16:30:00Z",
+      "home": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "away": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83227,
+      "round": 8,
+      "kickoff_utc": "2026-10-30T19:30:00Z",
+      "home": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "away": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83220,
+      "round": 8,
+      "kickoff_utc": "2026-10-31T14:30:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83222,
+      "round": 8,
+      "kickoff_utc": "2026-10-31T14:30:00Z",
+      "home": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "away": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83224,
+      "round": 8,
+      "kickoff_utc": "2026-10-31T14:30:00Z",
+      "home": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "away": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83225,
+      "round": 8,
+      "kickoff_utc": "2026-10-31T14:30:00Z",
+      "home": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83226,
+      "round": 8,
+      "kickoff_utc": "2026-10-31T14:30:00Z",
+      "home": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "away": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83219,
+      "round": 8,
+      "kickoff_utc": "2026-10-31T17:30:00Z",
+      "home": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "away": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83223,
+      "round": 8,
+      "kickoff_utc": "2026-11-01T14:30:00Z",
+      "home": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "away": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83221,
+      "round": 8,
+      "kickoff_utc": "2026-11-01T16:30:00Z",
+      "home": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "away": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83234,
+      "round": 9,
+      "kickoff_utc": "2026-11-06T19:30:00Z",
+      "home": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "away": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83228,
+      "round": 9,
+      "kickoff_utc": "2026-11-07T14:30:00Z",
+      "home": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "away": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83229,
+      "round": 9,
+      "kickoff_utc": "2026-11-07T14:30:00Z",
+      "home": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "source_finished": true,
+      "score_90": [
+        5,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83233,
+      "round": 9,
+      "kickoff_utc": "2026-11-07T14:30:00Z",
+      "home": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "away": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83236,
+      "round": 9,
+      "kickoff_utc": "2026-11-07T14:30:00Z",
+      "home": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "away": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83230,
+      "round": 9,
+      "kickoff_utc": "2026-11-07T17:30:00Z",
+      "home": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "away": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83235,
+      "round": 9,
+      "kickoff_utc": "2026-11-08T14:30:00Z",
+      "home": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83232,
+      "round": 9,
+      "kickoff_utc": "2026-11-08T16:30:00Z",
+      "home": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "away": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83231,
+      "round": 9,
+      "kickoff_utc": "2026-11-08T18:30:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83237,
+      "round": 10,
+      "kickoff_utc": "2026-11-20T19:30:00Z",
+      "home": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "away": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83238,
+      "round": 10,
+      "kickoff_utc": "2026-11-21T14:30:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83239,
+      "round": 10,
+      "kickoff_utc": "2026-11-21T14:30:00Z",
+      "home": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83241,
+      "round": 10,
+      "kickoff_utc": "2026-11-21T14:30:00Z",
+      "home": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "away": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        5
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83242,
+      "round": 10,
+      "kickoff_utc": "2026-11-21T14:30:00Z",
+      "home": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "away": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83245,
+      "round": 10,
+      "kickoff_utc": "2026-11-21T14:30:00Z",
+      "home": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "away": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83244,
+      "round": 10,
+      "kickoff_utc": "2026-11-21T17:30:00Z",
+      "home": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "away": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83240,
+      "round": 10,
+      "kickoff_utc": "2026-11-22T14:30:00Z",
+      "home": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "away": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83243,
+      "round": 10,
+      "kickoff_utc": "2026-11-22T16:30:00Z",
+      "home": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "away": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83253,
+      "round": 11,
+      "kickoff_utc": "2026-11-27T19:30:00Z",
+      "home": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "away": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83250,
+      "round": 11,
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "home": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "away": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83251,
+      "round": 11,
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "home": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "away": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83252,
+      "round": 11,
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "home": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "away": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "source_finished": true,
+      "score_90": [
+        5,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83254,
+      "round": 11,
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "home": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "away": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "source_finished": true,
+      "score_90": [
+        8,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83247,
+      "round": 11,
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "home": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "away": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83249,
+      "round": 11,
+      "kickoff_utc": "2026-11-29T14:30:00Z",
+      "home": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "away": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83248,
+      "round": 11,
+      "kickoff_utc": "2026-11-29T16:30:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83246,
+      "round": 11,
+      "kickoff_utc": "2026-11-29T18:30:00Z",
+      "home": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83255,
+      "round": 12,
+      "kickoff_utc": "2026-12-04T19:30:00Z",
+      "home": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "away": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83256,
+      "round": 12,
+      "kickoff_utc": "2026-12-05T14:30:00Z",
+      "home": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83257,
+      "round": 12,
+      "kickoff_utc": "2026-12-05T14:30:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83258,
+      "round": 12,
+      "kickoff_utc": "2026-12-05T14:30:00Z",
+      "home": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83260,
+      "round": 12,
+      "kickoff_utc": "2026-12-05T14:30:00Z",
+      "home": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "away": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83261,
+      "round": 12,
+      "kickoff_utc": "2026-12-05T14:30:00Z",
+      "home": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "away": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83259,
+      "round": 12,
+      "kickoff_utc": "2026-12-05T17:30:00Z",
+      "home": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "away": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83262,
+      "round": 12,
+      "kickoff_utc": "2026-12-06T14:30:00Z",
+      "home": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "away": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83263,
+      "round": 12,
+      "kickoff_utc": "2026-12-06T16:30:00Z",
+      "home": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "away": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "source_finished": true,
+      "score_90": [
+        5,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83269,
+      "round": 13,
+      "kickoff_utc": "2026-12-11T19:30:00Z",
+      "home": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "away": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83264,
+      "round": 13,
+      "kickoff_utc": "2026-12-12T14:30:00Z",
+      "home": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "away": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83265,
+      "round": 13,
+      "kickoff_utc": "2026-12-12T14:30:00Z",
+      "home": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "away": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83270,
+      "round": 13,
+      "kickoff_utc": "2026-12-12T14:30:00Z",
+      "home": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "away": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83272,
+      "round": 13,
+      "kickoff_utc": "2026-12-12T14:30:00Z",
+      "home": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "away": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83268,
+      "round": 13,
+      "kickoff_utc": "2026-12-12T17:30:00Z",
+      "home": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "away": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83267,
+      "round": 13,
+      "kickoff_utc": "2026-12-13T14:30:00Z",
+      "home": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "away": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83266,
+      "round": 13,
+      "kickoff_utc": "2026-12-13T16:30:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83271,
+      "round": 13,
+      "kickoff_utc": "2026-12-13T18:30:00Z",
+      "home": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83273,
+      "round": 14,
+      "kickoff_utc": "2026-12-18T19:30:00Z",
+      "home": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "away": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83275,
+      "round": 14,
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83277,
+      "round": 14,
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "home": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "away": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83278,
+      "round": 14,
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "home": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "away": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83281,
+      "round": 14,
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "home": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "away": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83274,
+      "round": 14,
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "home": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83276,
+      "round": 14,
+      "kickoff_utc": "2026-12-20T14:30:00Z",
+      "home": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "away": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83279,
+      "round": 14,
+      "kickoff_utc": "2026-12-20T16:30:00Z",
+      "home": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        5
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83280,
+      "round": 14,
+      "kickoff_utc": "2026-12-20T18:30:00Z",
+      "home": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "away": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 83282,
+      "round": 15,
+      "kickoff_utc": "2027-01-08T19:30:00Z",
+      "home": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "away": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83283,
+      "round": 15,
+      "kickoff_utc": "2027-01-09T14:30:00Z",
+      "home": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "away": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83284,
+      "round": 15,
+      "kickoff_utc": "2027-01-09T14:30:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83285,
+      "round": 15,
+      "kickoff_utc": "2027-01-09T14:30:00Z",
+      "home": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "away": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83288,
+      "round": 15,
+      "kickoff_utc": "2027-01-09T14:30:00Z",
+      "home": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "away": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83290,
+      "round": 15,
+      "kickoff_utc": "2027-01-09T14:30:00Z",
+      "home": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "away": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83286,
+      "round": 15,
+      "kickoff_utc": "2027-01-09T17:30:00Z",
+      "home": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "away": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83289,
+      "round": 15,
+      "kickoff_utc": "2027-01-10T14:30:00Z",
+      "home": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "away": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83287,
+      "round": 15,
+      "kickoff_utc": "2027-01-10T16:30:00Z",
+      "home": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83292,
+      "round": 16,
+      "kickoff_utc": "2027-01-12T17:30:00Z",
+      "home": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83294,
+      "round": 16,
+      "kickoff_utc": "2027-01-12T19:30:00Z",
+      "home": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "away": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83295,
+      "round": 16,
+      "kickoff_utc": "2027-01-12T19:30:00Z",
+      "home": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83297,
+      "round": 16,
+      "kickoff_utc": "2027-01-12T19:30:00Z",
+      "home": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "away": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83299,
+      "round": 16,
+      "kickoff_utc": "2027-01-13T17:30:00Z",
+      "home": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "away": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83291,
+      "round": 16,
+      "kickoff_utc": "2027-01-13T19:30:00Z",
+      "home": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83293,
+      "round": 16,
+      "kickoff_utc": "2027-01-13T19:30:00Z",
+      "home": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "away": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83296,
+      "round": 16,
+      "kickoff_utc": "2027-01-13T19:30:00Z",
+      "home": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "away": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83298,
+      "round": 16,
+      "kickoff_utc": "2027-01-14T19:30:00Z",
+      "home": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "away": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83301,
+      "round": 17,
+      "kickoff_utc": "2027-01-15T19:30:00Z",
+      "home": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "away": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83300,
+      "round": 17,
+      "kickoff_utc": "2027-01-16T14:30:00Z",
+      "home": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "away": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83302,
+      "round": 17,
+      "kickoff_utc": "2027-01-16T14:30:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83305,
+      "round": 17,
+      "kickoff_utc": "2027-01-16T14:30:00Z",
+      "home": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "away": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83306,
+      "round": 17,
+      "kickoff_utc": "2027-01-16T14:30:00Z",
+      "home": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "away": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83308,
+      "round": 17,
+      "kickoff_utc": "2027-01-16T14:30:00Z",
+      "home": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "away": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83304,
+      "round": 17,
+      "kickoff_utc": "2027-01-16T17:30:00Z",
+      "home": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "away": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83307,
+      "round": 17,
+      "kickoff_utc": "2027-01-17T14:30:00Z",
+      "home": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "away": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83303,
+      "round": 17,
+      "kickoff_utc": "2027-01-17T16:30:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83315,
+      "round": 18,
+      "kickoff_utc": "2027-01-22T19:30:00Z",
+      "home": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "away": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83309,
+      "round": 18,
+      "kickoff_utc": "2027-01-23T14:30:00Z",
+      "home": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "away": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83313,
+      "round": 18,
+      "kickoff_utc": "2027-01-23T14:30:00Z",
+      "home": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "away": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83316,
+      "round": 18,
+      "kickoff_utc": "2027-01-23T14:30:00Z",
+      "home": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "away": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83317,
+      "round": 18,
+      "kickoff_utc": "2027-01-23T14:30:00Z",
+      "home": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "away": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83314,
+      "round": 18,
+      "kickoff_utc": "2027-01-23T17:30:00Z",
+      "home": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "away": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83312,
+      "round": 18,
+      "kickoff_utc": "2027-01-24T14:30:00Z",
+      "home": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "away": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83311,
+      "round": 18,
+      "kickoff_utc": "2027-01-24T16:30:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83310,
+      "round": 18,
+      "kickoff_utc": "2027-01-24T18:30:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83322,
+      "round": 19,
+      "kickoff_utc": "2027-01-29T19:30:00Z",
+      "home": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "away": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83320,
+      "round": 19,
+      "kickoff_utc": "2027-01-30T14:30:00Z",
+      "home": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83321,
+      "round": 19,
+      "kickoff_utc": "2027-01-30T14:30:00Z",
+      "home": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "away": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83323,
+      "round": 19,
+      "kickoff_utc": "2027-01-30T14:30:00Z",
+      "home": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "away": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83326,
+      "round": 19,
+      "kickoff_utc": "2027-01-30T14:30:00Z",
+      "home": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "away": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83318,
+      "round": 19,
+      "kickoff_utc": "2027-01-30T17:30:00Z",
+      "home": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "away": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83324,
+      "round": 19,
+      "kickoff_utc": "2027-01-31T14:30:00Z",
+      "home": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83319,
+      "round": 19,
+      "kickoff_utc": "2027-01-31T16:30:00Z",
+      "home": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83325,
+      "round": 19,
+      "kickoff_utc": "2027-01-31T18:30:00Z",
+      "home": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "away": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83333,
+      "round": 20,
+      "kickoff_utc": "2027-02-05T19:30:00Z",
+      "home": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "away": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83328,
+      "round": 20,
+      "kickoff_utc": "2027-02-06T14:30:00Z",
+      "home": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83329,
+      "round": 20,
+      "kickoff_utc": "2027-02-06T14:30:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83330,
+      "round": 20,
+      "kickoff_utc": "2027-02-06T14:30:00Z",
+      "home": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "away": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83331,
+      "round": 20,
+      "kickoff_utc": "2027-02-06T14:30:00Z",
+      "home": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "away": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83334,
+      "round": 20,
+      "kickoff_utc": "2027-02-06T14:30:00Z",
+      "home": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "away": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83332,
+      "round": 20,
+      "kickoff_utc": "2027-02-06T17:30:00Z",
+      "home": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "away": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83327,
+      "round": 20,
+      "kickoff_utc": "2027-02-07T14:30:00Z",
+      "home": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "away": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83335,
+      "round": 20,
+      "kickoff_utc": "2027-02-07T16:30:00Z",
+      "home": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "away": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83344,
+      "round": 21,
+      "kickoff_utc": "2027-02-12T19:30:00Z",
+      "home": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "away": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83336,
+      "round": 21,
+      "kickoff_utc": "2027-02-13T14:30:00Z",
+      "home": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "away": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83337,
+      "round": 21,
+      "kickoff_utc": "2027-02-13T14:30:00Z",
+      "home": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83338,
+      "round": 21,
+      "kickoff_utc": "2027-02-13T14:30:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83341,
+      "round": 21,
+      "kickoff_utc": "2027-02-13T14:30:00Z",
+      "home": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "away": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83342,
+      "round": 21,
+      "kickoff_utc": "2027-02-13T14:30:00Z",
+      "home": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "away": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83343,
+      "round": 21,
+      "kickoff_utc": "2027-02-13T17:30:00Z",
+      "home": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "away": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83340,
+      "round": 21,
+      "kickoff_utc": "2027-02-14T14:30:00Z",
+      "home": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "away": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83339,
+      "round": 21,
+      "kickoff_utc": "2027-02-14T16:30:00Z",
+      "home": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "away": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83352,
+      "round": 22,
+      "kickoff_utc": "2027-02-19T19:30:00Z",
+      "home": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "away": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83345,
+      "round": 22,
+      "kickoff_utc": "2027-02-20T14:30:00Z",
+      "home": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "away": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83346,
+      "round": 22,
+      "kickoff_utc": "2027-02-20T14:30:00Z",
+      "home": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "away": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83351,
+      "round": 22,
+      "kickoff_utc": "2027-02-20T14:30:00Z",
+      "home": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "away": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83353,
+      "round": 22,
+      "kickoff_utc": "2027-02-20T14:30:00Z",
+      "home": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "away": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83348,
+      "round": 22,
+      "kickoff_utc": "2027-02-20T17:30:00Z",
+      "home": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "away": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83349,
+      "round": 22,
+      "kickoff_utc": "2027-02-21T14:30:00Z",
+      "home": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "away": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83350,
+      "round": 22,
+      "kickoff_utc": "2027-02-21T16:30:00Z",
+      "home": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83347,
+      "round": 22,
+      "kickoff_utc": "2027-02-21T18:30:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83354,
+      "round": 23,
+      "kickoff_utc": "2027-02-27T14:30:00Z",
+      "home": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "away": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83355,
+      "round": 23,
+      "kickoff_utc": "2027-02-27T14:30:00Z",
+      "home": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83356,
+      "round": 23,
+      "kickoff_utc": "2027-02-27T14:30:00Z",
+      "home": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "away": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83357,
+      "round": 23,
+      "kickoff_utc": "2027-02-27T14:30:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83358,
+      "round": 23,
+      "kickoff_utc": "2027-02-27T14:30:00Z",
+      "home": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83359,
+      "round": 23,
+      "kickoff_utc": "2027-02-27T14:30:00Z",
+      "home": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "away": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83360,
+      "round": 23,
+      "kickoff_utc": "2027-02-27T14:30:00Z",
+      "home": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "away": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83361,
+      "round": 23,
+      "kickoff_utc": "2027-02-27T14:30:00Z",
+      "home": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "away": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83362,
+      "round": 23,
+      "kickoff_utc": "2027-02-27T14:30:00Z",
+      "home": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "away": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83363,
+      "round": 24,
+      "kickoff_utc": "2027-03-02T19:30:00Z",
+      "home": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "away": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83364,
+      "round": 24,
+      "kickoff_utc": "2027-03-02T19:30:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83365,
+      "round": 24,
+      "kickoff_utc": "2027-03-02T19:30:00Z",
+      "home": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "away": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83366,
+      "round": 24,
+      "kickoff_utc": "2027-03-02T19:30:00Z",
+      "home": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "away": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83367,
+      "round": 24,
+      "kickoff_utc": "2027-03-02T19:30:00Z",
+      "home": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "away": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83368,
+      "round": 24,
+      "kickoff_utc": "2027-03-02T19:30:00Z",
+      "home": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "away": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83369,
+      "round": 24,
+      "kickoff_utc": "2027-03-02T19:30:00Z",
+      "home": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "away": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83370,
+      "round": 24,
+      "kickoff_utc": "2027-03-02T19:30:00Z",
+      "home": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "away": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83371,
+      "round": 24,
+      "kickoff_utc": "2027-03-02T19:30:00Z",
+      "home": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "away": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83372,
+      "round": 25,
+      "kickoff_utc": "2027-03-06T14:30:00Z",
+      "home": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "away": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83373,
+      "round": 25,
+      "kickoff_utc": "2027-03-06T14:30:00Z",
+      "home": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83374,
+      "round": 25,
+      "kickoff_utc": "2027-03-06T14:30:00Z",
+      "home": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83375,
+      "round": 25,
+      "kickoff_utc": "2027-03-06T14:30:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83376,
+      "round": 25,
+      "kickoff_utc": "2027-03-06T14:30:00Z",
+      "home": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "away": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83377,
+      "round": 25,
+      "kickoff_utc": "2027-03-06T14:30:00Z",
+      "home": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "away": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83378,
+      "round": 25,
+      "kickoff_utc": "2027-03-06T14:30:00Z",
+      "home": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "away": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83379,
+      "round": 25,
+      "kickoff_utc": "2027-03-06T14:30:00Z",
+      "home": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "away": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83380,
+      "round": 25,
+      "kickoff_utc": "2027-03-06T14:30:00Z",
+      "home": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "away": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83381,
+      "round": 26,
+      "kickoff_utc": "2027-03-13T14:30:00Z",
+      "home": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "away": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83382,
+      "round": 26,
+      "kickoff_utc": "2027-03-13T14:30:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83383,
+      "round": 26,
+      "kickoff_utc": "2027-03-13T14:30:00Z",
+      "home": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "away": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83384,
+      "round": 26,
+      "kickoff_utc": "2027-03-13T14:30:00Z",
+      "home": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "away": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83385,
+      "round": 26,
+      "kickoff_utc": "2027-03-13T14:30:00Z",
+      "home": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "away": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83386,
+      "round": 26,
+      "kickoff_utc": "2027-03-13T14:30:00Z",
+      "home": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "away": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83387,
+      "round": 26,
+      "kickoff_utc": "2027-03-13T14:30:00Z",
+      "home": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "away": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83388,
+      "round": 26,
+      "kickoff_utc": "2027-03-13T14:30:00Z",
+      "home": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83389,
+      "round": 26,
+      "kickoff_utc": "2027-03-13T14:30:00Z",
+      "home": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "away": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83390,
+      "round": 27,
+      "kickoff_utc": "2027-03-20T14:30:00Z",
+      "home": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "away": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83391,
+      "round": 27,
+      "kickoff_utc": "2027-03-20T14:30:00Z",
+      "home": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83392,
+      "round": 27,
+      "kickoff_utc": "2027-03-20T14:30:00Z",
+      "home": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "away": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83393,
+      "round": 27,
+      "kickoff_utc": "2027-03-20T14:30:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83394,
+      "round": 27,
+      "kickoff_utc": "2027-03-20T14:30:00Z",
+      "home": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "away": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83395,
+      "round": 27,
+      "kickoff_utc": "2027-03-20T14:30:00Z",
+      "home": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "away": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83396,
+      "round": 27,
+      "kickoff_utc": "2027-03-20T14:30:00Z",
+      "home": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "away": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83397,
+      "round": 27,
+      "kickoff_utc": "2027-03-20T14:30:00Z",
+      "home": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "away": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83398,
+      "round": 27,
+      "kickoff_utc": "2027-03-20T14:30:00Z",
+      "home": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83399,
+      "round": 28,
+      "kickoff_utc": "2027-04-03T13:30:00Z",
+      "home": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "away": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83400,
+      "round": 28,
+      "kickoff_utc": "2027-04-03T13:30:00Z",
+      "home": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83401,
+      "round": 28,
+      "kickoff_utc": "2027-04-03T13:30:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83402,
+      "round": 28,
+      "kickoff_utc": "2027-04-03T13:30:00Z",
+      "home": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "away": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83403,
+      "round": 28,
+      "kickoff_utc": "2027-04-03T13:30:00Z",
+      "home": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83404,
+      "round": 28,
+      "kickoff_utc": "2027-04-03T13:30:00Z",
+      "home": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "away": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83405,
+      "round": 28,
+      "kickoff_utc": "2027-04-03T13:30:00Z",
+      "home": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "away": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83406,
+      "round": 28,
+      "kickoff_utc": "2027-04-03T13:30:00Z",
+      "home": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "away": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83407,
+      "round": 28,
+      "kickoff_utc": "2027-04-03T13:30:00Z",
+      "home": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "away": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83408,
+      "round": 29,
+      "kickoff_utc": "2027-04-10T13:30:00Z",
+      "home": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "away": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83409,
+      "round": 29,
+      "kickoff_utc": "2027-04-10T13:30:00Z",
+      "home": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "away": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83410,
+      "round": 29,
+      "kickoff_utc": "2027-04-10T13:30:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83411,
+      "round": 29,
+      "kickoff_utc": "2027-04-10T13:30:00Z",
+      "home": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "away": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83412,
+      "round": 29,
+      "kickoff_utc": "2027-04-10T13:30:00Z",
+      "home": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83413,
+      "round": 29,
+      "kickoff_utc": "2027-04-10T13:30:00Z",
+      "home": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "away": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83414,
+      "round": 29,
+      "kickoff_utc": "2027-04-10T13:30:00Z",
+      "home": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "away": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83415,
+      "round": 29,
+      "kickoff_utc": "2027-04-10T13:30:00Z",
+      "home": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "away": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83416,
+      "round": 29,
+      "kickoff_utc": "2027-04-10T13:30:00Z",
+      "home": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "away": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83417,
+      "round": 30,
+      "kickoff_utc": "2027-04-17T13:30:00Z",
+      "home": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83418,
+      "round": 30,
+      "kickoff_utc": "2027-04-17T13:30:00Z",
+      "home": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83419,
+      "round": 30,
+      "kickoff_utc": "2027-04-17T13:30:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83420,
+      "round": 30,
+      "kickoff_utc": "2027-04-17T13:30:00Z",
+      "home": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "away": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83421,
+      "round": 30,
+      "kickoff_utc": "2027-04-17T13:30:00Z",
+      "home": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "away": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83422,
+      "round": 30,
+      "kickoff_utc": "2027-04-17T13:30:00Z",
+      "home": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "away": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83423,
+      "round": 30,
+      "kickoff_utc": "2027-04-17T13:30:00Z",
+      "home": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "away": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83424,
+      "round": 30,
+      "kickoff_utc": "2027-04-17T13:30:00Z",
+      "home": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "away": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83425,
+      "round": 30,
+      "kickoff_utc": "2027-04-17T13:30:00Z",
+      "home": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "away": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83426,
+      "round": 31,
+      "kickoff_utc": "2027-04-24T13:30:00Z",
+      "home": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "away": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83427,
+      "round": 31,
+      "kickoff_utc": "2027-04-24T13:30:00Z",
+      "home": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "away": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83428,
+      "round": 31,
+      "kickoff_utc": "2027-04-24T13:30:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83429,
+      "round": 31,
+      "kickoff_utc": "2027-04-24T13:30:00Z",
+      "home": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83430,
+      "round": 31,
+      "kickoff_utc": "2027-04-24T13:30:00Z",
+      "home": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "away": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83431,
+      "round": 31,
+      "kickoff_utc": "2027-04-24T13:30:00Z",
+      "home": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "away": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83432,
+      "round": 31,
+      "kickoff_utc": "2027-04-24T13:30:00Z",
+      "home": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "away": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83433,
+      "round": 31,
+      "kickoff_utc": "2027-04-24T13:30:00Z",
+      "home": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "away": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83434,
+      "round": 31,
+      "kickoff_utc": "2027-04-24T13:30:00Z",
+      "home": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "away": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83435,
+      "round": 32,
+      "kickoff_utc": "2027-05-08T13:30:00Z",
+      "home": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "away": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83436,
+      "round": 32,
+      "kickoff_utc": "2027-05-08T13:30:00Z",
+      "home": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83437,
+      "round": 32,
+      "kickoff_utc": "2027-05-08T13:30:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83438,
+      "round": 32,
+      "kickoff_utc": "2027-05-08T13:30:00Z",
+      "home": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "away": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83439,
+      "round": 32,
+      "kickoff_utc": "2027-05-08T13:30:00Z",
+      "home": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "away": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83440,
+      "round": 32,
+      "kickoff_utc": "2027-05-08T13:30:00Z",
+      "home": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "away": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83441,
+      "round": 32,
+      "kickoff_utc": "2027-05-08T13:30:00Z",
+      "home": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "away": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83442,
+      "round": 32,
+      "kickoff_utc": "2027-05-08T13:30:00Z",
+      "home": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "away": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83443,
+      "round": 32,
+      "kickoff_utc": "2027-05-08T13:30:00Z",
+      "home": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83444,
+      "round": 33,
+      "kickoff_utc": "2027-05-15T13:30:00Z",
+      "home": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "away": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83445,
+      "round": 33,
+      "kickoff_utc": "2027-05-15T13:30:00Z",
+      "home": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "away": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83446,
+      "round": 33,
+      "kickoff_utc": "2027-05-15T13:30:00Z",
+      "home": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "away": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83447,
+      "round": 33,
+      "kickoff_utc": "2027-05-15T13:30:00Z",
+      "home": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "away": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83448,
+      "round": 33,
+      "kickoff_utc": "2027-05-15T13:30:00Z",
+      "home": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "away": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83449,
+      "round": 33,
+      "kickoff_utc": "2027-05-15T13:30:00Z",
+      "home": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "away": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83450,
+      "round": 33,
+      "kickoff_utc": "2027-05-15T13:30:00Z",
+      "home": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "away": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83451,
+      "round": 33,
+      "kickoff_utc": "2027-05-15T13:30:00Z",
+      "home": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "away": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83452,
+      "round": 33,
+      "kickoff_utc": "2027-05-15T13:30:00Z",
+      "home": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "away": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83453,
+      "round": 34,
+      "kickoff_utc": "2027-05-22T13:30:00Z",
+      "home": {
+        "id": 40,
+        "name": "FC Bayern München"
+      },
+      "away": {
+        "id": 91,
+        "name": "Eintracht Frankfurt"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83454,
+      "round": 34,
+      "kickoff_utc": "2027-05-22T13:30:00Z",
+      "home": {
+        "id": 1635,
+        "name": "RB Leipzig"
+      },
+      "away": {
+        "id": 175,
+        "name": "TSG Hoffenheim"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83455,
+      "round": 34,
+      "kickoff_utc": "2027-05-22T13:30:00Z",
+      "home": {
+        "id": 112,
+        "name": "SC Freiburg"
+      },
+      "away": {
+        "id": 7,
+        "name": "Borussia Dortmund"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83456,
+      "round": 34,
+      "kickoff_utc": "2027-05-22T13:30:00Z",
+      "home": {
+        "id": 95,
+        "name": "FC Augsburg"
+      },
+      "away": {
+        "id": 100,
+        "name": "Hamburger SV"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83457,
+      "round": 34,
+      "kickoff_utc": "2027-05-22T13:30:00Z",
+      "home": {
+        "id": 81,
+        "name": "1. FSV Mainz 05"
+      },
+      "away": {
+        "id": 16,
+        "name": "VfB Stuttgart"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83458,
+      "round": 34,
+      "kickoff_utc": "2027-05-22T13:30:00Z",
+      "home": {
+        "id": 80,
+        "name": "1. FC Union Berlin"
+      },
+      "away": {
+        "id": 87,
+        "name": "Borussia Mönchengladbach"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83459,
+      "round": 34,
+      "kickoff_utc": "2027-05-22T13:30:00Z",
+      "home": {
+        "id": 65,
+        "name": "1. FC Köln"
+      },
+      "away": {
+        "id": 31,
+        "name": "SC Paderborn 07"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83460,
+      "round": 34,
+      "kickoff_utc": "2027-05-22T13:30:00Z",
+      "home": {
+        "id": 9,
+        "name": "FC Schalke 04"
+      },
+      "away": {
+        "id": 6,
+        "name": "Bayer 04 Leverkusen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 83461,
+      "round": 34,
+      "kickoff_utc": "2027-05-22T13:30:00Z",
+      "home": {
+        "id": 198,
+        "name": "SV 07 Elversberg"
+      },
+      "away": {
+        "id": 134,
+        "name": "SV Werder Bremen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    }
+  ]
+}

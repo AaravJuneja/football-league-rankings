@@ -1,0 +1,5394 @@
+{
+  "season": "2026/27",
+  "competition": "Eredivisie",
+  "source": "https://api.openligadb.de/getmatchdata/ere/2026",
+  "attribution": "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "round_revisions": {
+    "1": "2026-11-30T20:25:22.81",
+    "2": "2026-12-03T14:52:34.797",
+    "3": "2026-12-03T18:20:55.783",
+    "4": "2026-12-10T00:57:09.76",
+    "5": "2026-12-03T20:31:42.193",
+    "6": "2026-12-10T00:56:15.1",
+    "7": "2026-12-10T00:55:31.39",
+    "8": "2026-12-10T00:53:59.92",
+    "9": "2026-12-09T21:13:49.93",
+    "10": "2026-12-09T21:45:00.33",
+    "11": "2026-12-09T22:27:10.43",
+    "12": "2026-12-09T23:03:19.783",
+    "13": "2026-12-09T23:34:20.327",
+    "14": "2026-12-10T00:30:46.287",
+    "15": "2026-12-21T17:36:51.83",
+    "16": "2026-12-21T17:34:55.15",
+    "17": "2026-12-21T17:33:06.54",
+    "18": "2026-11-29T21:35:43.163",
+    "19": "2026-11-29T22:49:22.357",
+    "20": "2026-11-29T22:55:44.64",
+    "21": "2026-11-29T23:02:21.043",
+    "22": "2026-11-29T23:09:16.197",
+    "23": "2026-11-29T23:18:17.52",
+    "24": "2026-11-29T23:20:45.703",
+    "25": "2026-11-29T23:23:13.873",
+    "26": "2026-11-29T23:25:39.007",
+    "27": "2026-11-29T23:29:38.813",
+    "28": "2026-11-29T22:31:02.537",
+    "29": "2026-11-29T22:31:02.67",
+    "30": "2026-11-29T22:31:02.793",
+    "31": "2026-11-29T22:31:02.93",
+    "32": "2026-11-29T22:31:03.087",
+    "33": "2026-11-29T22:31:03.16",
+    "34": "2026-11-29T22:31:03.22"
+  },
+  "matches": [
+    {
+      "id": 89303,
+      "round": 1,
+      "kickoff_utc": "2026-08-07T18:00:00Z",
+      "home": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "away": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88808,
+      "round": 1,
+      "kickoff_utc": "2026-08-08T14:30:00Z",
+      "home": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88809,
+      "round": 1,
+      "kickoff_utc": "2026-08-08T16:45:00Z",
+      "home": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "away": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88810,
+      "round": 1,
+      "kickoff_utc": "2026-08-08T18:00:00Z",
+      "home": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "away": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88811,
+      "round": 1,
+      "kickoff_utc": "2026-08-08T19:00:00Z",
+      "home": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88812,
+      "round": 1,
+      "kickoff_utc": "2026-08-09T10:15:00Z",
+      "home": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "away": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88813,
+      "round": 1,
+      "kickoff_utc": "2026-08-09T12:30:00Z",
+      "home": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "away": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88814,
+      "round": 1,
+      "kickoff_utc": "2026-08-09T12:30:00Z",
+      "home": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "away": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88815,
+      "round": 1,
+      "kickoff_utc": "2026-08-09T14:45:00Z",
+      "home": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "away": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88816,
+      "round": 2,
+      "kickoff_utc": "2026-08-14T18:00:00Z",
+      "home": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "away": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88817,
+      "round": 2,
+      "kickoff_utc": "2026-08-15T14:30:00Z",
+      "home": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "away": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88818,
+      "round": 2,
+      "kickoff_utc": "2026-08-15T16:45:00Z",
+      "home": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "away": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 89304,
+      "round": 2,
+      "kickoff_utc": "2026-08-15T18:00:00Z",
+      "home": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "away": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88820,
+      "round": 2,
+      "kickoff_utc": "2026-08-15T19:00:00Z",
+      "home": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "away": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88821,
+      "round": 2,
+      "kickoff_utc": "2026-08-16T10:15:00Z",
+      "home": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "away": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88822,
+      "round": 2,
+      "kickoff_utc": "2026-08-16T12:30:00Z",
+      "home": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "away": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88823,
+      "round": 2,
+      "kickoff_utc": "2026-08-16T12:30:00Z",
+      "home": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "away": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88824,
+      "round": 2,
+      "kickoff_utc": "2026-08-16T14:45:00Z",
+      "home": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "away": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88825,
+      "round": 3,
+      "kickoff_utc": "2026-08-22T14:30:00Z",
+      "home": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "away": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88826,
+      "round": 3,
+      "kickoff_utc": "2026-08-22T16:45:00Z",
+      "home": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "away": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88827,
+      "round": 3,
+      "kickoff_utc": "2026-08-22T19:00:00Z",
+      "home": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "away": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88828,
+      "round": 3,
+      "kickoff_utc": "2026-08-23T10:15:00Z",
+      "home": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "away": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88829,
+      "round": 3,
+      "kickoff_utc": "2026-08-23T12:30:00Z",
+      "home": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "away": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "source_finished": true,
+      "score_90": [
+        5,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88830,
+      "round": 3,
+      "kickoff_utc": "2026-08-23T14:45:00Z",
+      "home": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "away": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        5
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88834,
+      "round": 4,
+      "kickoff_utc": "2026-08-28T18:00:00Z",
+      "home": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "away": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 89306,
+      "round": 4,
+      "kickoff_utc": "2026-08-29T14:30:00Z",
+      "home": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "away": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88836,
+      "round": 4,
+      "kickoff_utc": "2026-08-29T16:45:00Z",
+      "home": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "source_finished": true,
+      "score_90": [
+        5,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88837,
+      "round": 4,
+      "kickoff_utc": "2026-08-29T19:00:00Z",
+      "home": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "away": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88838,
+      "round": 4,
+      "kickoff_utc": "2026-08-30T10:15:00Z",
+      "home": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "away": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        6
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88839,
+      "round": 4,
+      "kickoff_utc": "2026-08-30T12:30:00Z",
+      "home": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "away": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88840,
+      "round": 4,
+      "kickoff_utc": "2026-08-30T12:30:00Z",
+      "home": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "away": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88841,
+      "round": 4,
+      "kickoff_utc": "2026-08-30T14:45:00Z",
+      "home": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "away": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88842,
+      "round": 4,
+      "kickoff_utc": "2026-08-30T18:00:00Z",
+      "home": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "away": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88843,
+      "round": 5,
+      "kickoff_utc": "2026-09-04T18:00:00Z",
+      "home": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "away": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88844,
+      "round": 5,
+      "kickoff_utc": "2026-09-05T14:30:00Z",
+      "home": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88845,
+      "round": 5,
+      "kickoff_utc": "2026-09-05T18:00:00Z",
+      "home": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "away": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 89307,
+      "round": 5,
+      "kickoff_utc": "2026-09-05T19:00:00Z",
+      "home": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "away": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88847,
+      "round": 5,
+      "kickoff_utc": "2026-09-06T10:15:00Z",
+      "home": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "away": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88848,
+      "round": 5,
+      "kickoff_utc": "2026-09-06T12:30:00Z",
+      "home": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "away": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88849,
+      "round": 5,
+      "kickoff_utc": "2026-09-06T12:30:00Z",
+      "home": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "away": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88850,
+      "round": 5,
+      "kickoff_utc": "2026-09-06T14:45:00Z",
+      "home": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "away": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88851,
+      "round": 5,
+      "kickoff_utc": "2026-09-08T12:00:00Z",
+      "home": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "away": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 89305,
+      "round": 3,
+      "kickoff_utc": "2026-09-08T16:45:00Z",
+      "home": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88832,
+      "round": 3,
+      "kickoff_utc": "2026-09-09T16:45:00Z",
+      "home": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "away": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88852,
+      "round": 6,
+      "kickoff_utc": "2026-09-11T18:00:00Z",
+      "home": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88853,
+      "round": 6,
+      "kickoff_utc": "2026-09-12T14:30:00Z",
+      "home": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "away": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88854,
+      "round": 6,
+      "kickoff_utc": "2026-09-12T16:45:00Z",
+      "home": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "away": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88855,
+      "round": 6,
+      "kickoff_utc": "2026-09-12T18:00:00Z",
+      "home": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "away": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        5
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88856,
+      "round": 6,
+      "kickoff_utc": "2026-09-12T19:00:00Z",
+      "home": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "away": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 89308,
+      "round": 6,
+      "kickoff_utc": "2026-09-13T10:15:00Z",
+      "home": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "away": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88858,
+      "round": 6,
+      "kickoff_utc": "2026-09-13T12:30:00Z",
+      "home": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "away": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88859,
+      "round": 6,
+      "kickoff_utc": "2026-09-13T14:45:00Z",
+      "home": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "away": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        7
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88860,
+      "round": 6,
+      "kickoff_utc": "2026-09-13T18:00:00Z",
+      "home": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "away": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88833,
+      "round": 3,
+      "kickoff_utc": "2026-09-15T18:00:00Z",
+      "home": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "away": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "source_finished": true,
+      "score_90": [
+        5,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88861,
+      "round": 7,
+      "kickoff_utc": "2026-09-18T18:00:00Z",
+      "home": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "away": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88862,
+      "round": 7,
+      "kickoff_utc": "2026-09-19T14:30:00Z",
+      "home": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "away": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88864,
+      "round": 7,
+      "kickoff_utc": "2026-09-19T16:45:00Z",
+      "home": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "away": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 89309,
+      "round": 7,
+      "kickoff_utc": "2026-09-19T18:00:00Z",
+      "home": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "away": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88866,
+      "round": 7,
+      "kickoff_utc": "2026-09-19T19:00:00Z",
+      "home": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "away": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88867,
+      "round": 7,
+      "kickoff_utc": "2026-09-20T10:15:00Z",
+      "home": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "away": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "source_finished": true,
+      "score_90": [
+        5,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88868,
+      "round": 7,
+      "kickoff_utc": "2026-09-20T12:30:00Z",
+      "home": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88869,
+      "round": 7,
+      "kickoff_utc": "2026-09-20T12:30:00Z",
+      "home": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "away": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88870,
+      "round": 7,
+      "kickoff_utc": "2026-09-20T14:45:00Z",
+      "home": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88871,
+      "round": 8,
+      "kickoff_utc": "2026-10-09T18:00:00Z",
+      "home": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "away": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88872,
+      "round": 8,
+      "kickoff_utc": "2026-10-10T14:30:00Z",
+      "home": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "away": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88873,
+      "round": 8,
+      "kickoff_utc": "2026-10-10T16:45:00Z",
+      "home": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "away": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88874,
+      "round": 8,
+      "kickoff_utc": "2026-10-10T18:00:00Z",
+      "home": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "away": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88875,
+      "round": 8,
+      "kickoff_utc": "2026-10-10T19:00:00Z",
+      "home": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "away": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88876,
+      "round": 8,
+      "kickoff_utc": "2026-10-11T10:15:00Z",
+      "home": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "away": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88877,
+      "round": 8,
+      "kickoff_utc": "2026-10-11T12:30:00Z",
+      "home": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "away": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88878,
+      "round": 8,
+      "kickoff_utc": "2026-10-11T12:30:00Z",
+      "home": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "away": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 89310,
+      "round": 8,
+      "kickoff_utc": "2026-10-11T14:45:00Z",
+      "home": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "away": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        5
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 89311,
+      "round": 9,
+      "kickoff_utc": "2026-10-16T18:00:00Z",
+      "home": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "away": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88881,
+      "round": 9,
+      "kickoff_utc": "2026-10-17T14:30:00Z",
+      "home": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "away": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88882,
+      "round": 9,
+      "kickoff_utc": "2026-10-17T18:00:00Z",
+      "home": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "away": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88883,
+      "round": 9,
+      "kickoff_utc": "2026-10-17T19:00:00Z",
+      "home": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "away": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88884,
+      "round": 9,
+      "kickoff_utc": "2026-10-18T10:15:00Z",
+      "home": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "away": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88885,
+      "round": 9,
+      "kickoff_utc": "2026-10-18T12:30:00Z",
+      "home": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "away": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88886,
+      "round": 9,
+      "kickoff_utc": "2026-10-18T14:45:00Z",
+      "home": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "away": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        5
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88887,
+      "round": 9,
+      "kickoff_utc": "2026-10-18T18:00:00Z",
+      "home": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88888,
+      "round": 9,
+      "kickoff_utc": "2026-10-18T18:00:00Z",
+      "home": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "away": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88889,
+      "round": 10,
+      "kickoff_utc": "2026-10-23T18:00:00Z",
+      "home": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "away": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88890,
+      "round": 10,
+      "kickoff_utc": "2026-10-24T14:30:00Z",
+      "home": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "away": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88891,
+      "round": 10,
+      "kickoff_utc": "2026-10-24T16:45:00Z",
+      "home": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "away": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        6
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88892,
+      "round": 10,
+      "kickoff_utc": "2026-10-24T19:00:00Z",
+      "home": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "away": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 89312,
+      "round": 10,
+      "kickoff_utc": "2026-10-25T11:15:00Z",
+      "home": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "away": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88894,
+      "round": 10,
+      "kickoff_utc": "2026-10-25T13:30:00Z",
+      "home": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88895,
+      "round": 10,
+      "kickoff_utc": "2026-10-25T13:30:00Z",
+      "home": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "away": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88896,
+      "round": 10,
+      "kickoff_utc": "2026-10-25T15:45:00Z",
+      "home": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "away": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88897,
+      "round": 10,
+      "kickoff_utc": "2026-10-25T19:00:00Z",
+      "home": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88898,
+      "round": 11,
+      "kickoff_utc": "2026-10-31T15:30:00Z",
+      "home": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "away": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88899,
+      "round": 11,
+      "kickoff_utc": "2026-10-31T17:45:00Z",
+      "home": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "away": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "source_finished": true,
+      "score_90": [
+        7,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88900,
+      "round": 11,
+      "kickoff_utc": "2026-10-31T17:45:00Z",
+      "home": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "away": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88901,
+      "round": 11,
+      "kickoff_utc": "2026-10-31T20:00:00Z",
+      "home": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "away": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88902,
+      "round": 11,
+      "kickoff_utc": "2026-10-31T20:00:00Z",
+      "home": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "away": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88903,
+      "round": 11,
+      "kickoff_utc": "2026-11-01T11:15:00Z",
+      "home": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "away": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88905,
+      "round": 11,
+      "kickoff_utc": "2026-11-01T13:30:00Z",
+      "home": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "away": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 89313,
+      "round": 11,
+      "kickoff_utc": "2026-11-01T13:30:00Z",
+      "home": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "away": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        9
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88906,
+      "round": 11,
+      "kickoff_utc": "2026-11-01T15:45:00Z",
+      "home": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "away": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88907,
+      "round": 12,
+      "kickoff_utc": "2026-11-06T19:00:00Z",
+      "home": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "away": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88908,
+      "round": 12,
+      "kickoff_utc": "2026-11-07T15:30:00Z",
+      "home": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "away": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88909,
+      "round": 12,
+      "kickoff_utc": "2026-11-07T17:45:00Z",
+      "home": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "away": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 89314,
+      "round": 12,
+      "kickoff_utc": "2026-11-07T20:00:00Z",
+      "home": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "away": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88911,
+      "round": 12,
+      "kickoff_utc": "2026-11-08T11:15:00Z",
+      "home": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "away": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        5,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88912,
+      "round": 12,
+      "kickoff_utc": "2026-11-08T13:30:00Z",
+      "home": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "away": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88913,
+      "round": 12,
+      "kickoff_utc": "2026-11-08T15:45:00Z",
+      "home": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "away": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        5
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88914,
+      "round": 12,
+      "kickoff_utc": "2026-11-08T15:45:00Z",
+      "home": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88915,
+      "round": 12,
+      "kickoff_utc": "2026-11-08T19:00:00Z",
+      "home": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "away": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88916,
+      "round": 13,
+      "kickoff_utc": "2026-11-21T15:30:00Z",
+      "home": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88917,
+      "round": 13,
+      "kickoff_utc": "2026-11-21T17:45:00Z",
+      "home": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "away": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 89315,
+      "round": 13,
+      "kickoff_utc": "2026-11-21T17:45:00Z",
+      "home": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "away": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88919,
+      "round": 13,
+      "kickoff_utc": "2026-11-21T20:00:00Z",
+      "home": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "away": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88920,
+      "round": 13,
+      "kickoff_utc": "2026-11-21T20:00:00Z",
+      "home": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "away": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88921,
+      "round": 13,
+      "kickoff_utc": "2026-11-22T11:15:00Z",
+      "home": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "away": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88922,
+      "round": 13,
+      "kickoff_utc": "2026-11-22T13:30:00Z",
+      "home": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "away": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88923,
+      "round": 13,
+      "kickoff_utc": "2026-11-22T13:30:00Z",
+      "home": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "away": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        5
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88924,
+      "round": 13,
+      "kickoff_utc": "2026-11-22T15:45:00Z",
+      "home": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "away": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88925,
+      "round": 14,
+      "kickoff_utc": "2026-11-27T19:00:00Z",
+      "home": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "away": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 89316,
+      "round": 14,
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "home": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "away": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88927,
+      "round": 14,
+      "kickoff_utc": "2026-11-28T17:45:00Z",
+      "home": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "away": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88928,
+      "round": 14,
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "home": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "away": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88929,
+      "round": 14,
+      "kickoff_utc": "2026-11-29T11:15:00Z",
+      "home": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "away": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88930,
+      "round": 14,
+      "kickoff_utc": "2026-11-29T13:30:00Z",
+      "home": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "away": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88931,
+      "round": 14,
+      "kickoff_utc": "2026-11-29T13:30:00Z",
+      "home": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "away": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88932,
+      "round": 14,
+      "kickoff_utc": "2026-11-29T15:45:00Z",
+      "home": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "away": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88933,
+      "round": 14,
+      "kickoff_utc": "2026-11-29T19:00:00Z",
+      "home": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88943,
+      "round": 15,
+      "kickoff_utc": "2026-12-04T19:00:00Z",
+      "home": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "away": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88944,
+      "round": 15,
+      "kickoff_utc": "2026-12-05T15:30:00Z",
+      "home": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "away": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88945,
+      "round": 15,
+      "kickoff_utc": "2026-12-05T17:45:00Z",
+      "home": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "away": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88946,
+      "round": 15,
+      "kickoff_utc": "2026-12-05T19:00:00Z",
+      "home": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88947,
+      "round": 15,
+      "kickoff_utc": "2026-12-05T20:00:00Z",
+      "home": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "away": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88948,
+      "round": 15,
+      "kickoff_utc": "2026-12-06T11:15:00Z",
+      "home": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "away": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88949,
+      "round": 15,
+      "kickoff_utc": "2026-12-06T13:30:00Z",
+      "home": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "away": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88950,
+      "round": 15,
+      "kickoff_utc": "2026-12-06T13:30:00Z",
+      "home": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "away": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88952,
+      "round": 16,
+      "kickoff_utc": "2026-12-12T15:30:00Z",
+      "home": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "away": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88953,
+      "round": 16,
+      "kickoff_utc": "2026-12-12T17:45:00Z",
+      "home": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "away": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 89318,
+      "round": 16,
+      "kickoff_utc": "2026-12-12T20:00:00Z",
+      "home": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "away": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88955,
+      "round": 16,
+      "kickoff_utc": "2026-12-13T11:15:00Z",
+      "home": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "away": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "source_finished": true,
+      "score_90": [
+        4,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88956,
+      "round": 16,
+      "kickoff_utc": "2026-12-13T13:30:00Z",
+      "home": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "away": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        6,
+        5
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88957,
+      "round": 16,
+      "kickoff_utc": "2026-12-13T13:30:00Z",
+      "home": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "away": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88958,
+      "round": 16,
+      "kickoff_utc": "2026-12-13T15:45:00Z",
+      "home": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88959,
+      "round": 16,
+      "kickoff_utc": "2026-12-13T19:00:00Z",
+      "home": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "away": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        1
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88961,
+      "round": 17,
+      "kickoff_utc": "2026-12-18T19:00:00Z",
+      "home": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "away": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "source_finished": true,
+      "score_90": [
+        2,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 89319,
+      "round": 17,
+      "kickoff_utc": "2026-12-19T15:30:00Z",
+      "home": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "away": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        3
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88963,
+      "round": 17,
+      "kickoff_utc": "2026-12-19T17:45:00Z",
+      "home": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "away": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88964,
+      "round": 17,
+      "kickoff_utc": "2026-12-19T20:00:00Z",
+      "home": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "away": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88965,
+      "round": 17,
+      "kickoff_utc": "2026-12-20T11:15:00Z",
+      "home": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "source_finished": true,
+      "score_90": [
+        3,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88966,
+      "round": 17,
+      "kickoff_utc": "2026-12-20T13:30:00Z",
+      "home": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "away": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        4
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88967,
+      "round": 17,
+      "kickoff_utc": "2026-12-20T13:30:00Z",
+      "home": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "away": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        2
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88968,
+      "round": 17,
+      "kickoff_utc": "2026-12-20T15:45:00Z",
+      "home": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "away": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "source_finished": true,
+      "score_90": [
+        0,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88969,
+      "round": 17,
+      "kickoff_utc": "2026-12-20T19:00:00Z",
+      "home": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "away": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "source_finished": true,
+      "score_90": [
+        1,
+        0
+      ],
+      "score_issue": null
+    },
+    {
+      "id": 88970,
+      "round": 18,
+      "kickoff_utc": "2027-01-08T19:00:00Z",
+      "home": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "away": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89320,
+      "round": 18,
+      "kickoff_utc": "2027-01-09T15:30:00Z",
+      "home": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "away": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88972,
+      "round": 18,
+      "kickoff_utc": "2027-01-09T17:45:00Z",
+      "home": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "away": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88973,
+      "round": 18,
+      "kickoff_utc": "2027-01-09T19:00:00Z",
+      "home": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "away": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88974,
+      "round": 18,
+      "kickoff_utc": "2027-01-09T20:00:00Z",
+      "home": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88975,
+      "round": 18,
+      "kickoff_utc": "2027-01-10T11:15:00Z",
+      "home": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88976,
+      "round": 18,
+      "kickoff_utc": "2027-01-10T13:30:00Z",
+      "home": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "away": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88977,
+      "round": 18,
+      "kickoff_utc": "2027-01-10T13:30:00Z",
+      "home": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "away": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88978,
+      "round": 18,
+      "kickoff_utc": "2027-01-10T15:45:00Z",
+      "home": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "away": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88979,
+      "round": 19,
+      "kickoff_utc": "2027-01-15T19:00:00Z",
+      "home": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "away": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88980,
+      "round": 19,
+      "kickoff_utc": "2027-01-16T15:30:00Z",
+      "home": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "away": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89321,
+      "round": 19,
+      "kickoff_utc": "2027-01-16T17:45:00Z",
+      "home": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "away": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88982,
+      "round": 19,
+      "kickoff_utc": "2027-01-16T19:00:00Z",
+      "home": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "away": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88983,
+      "round": 19,
+      "kickoff_utc": "2027-01-16T20:00:00Z",
+      "home": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "away": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88984,
+      "round": 19,
+      "kickoff_utc": "2027-01-17T11:15:00Z",
+      "home": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "away": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88985,
+      "round": 19,
+      "kickoff_utc": "2027-01-17T13:30:00Z",
+      "home": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "away": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88986,
+      "round": 19,
+      "kickoff_utc": "2027-01-17T13:30:00Z",
+      "home": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "away": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88987,
+      "round": 19,
+      "kickoff_utc": "2027-01-17T15:45:00Z",
+      "home": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "away": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89322,
+      "round": 20,
+      "kickoff_utc": "2027-01-22T19:00:00Z",
+      "home": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "away": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88989,
+      "round": 20,
+      "kickoff_utc": "2027-01-23T15:30:00Z",
+      "home": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "away": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88990,
+      "round": 20,
+      "kickoff_utc": "2027-01-23T17:45:00Z",
+      "home": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "away": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88991,
+      "round": 20,
+      "kickoff_utc": "2027-01-23T19:00:00Z",
+      "home": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "away": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88992,
+      "round": 20,
+      "kickoff_utc": "2027-01-23T20:00:00Z",
+      "home": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "away": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88993,
+      "round": 20,
+      "kickoff_utc": "2027-01-24T11:15:00Z",
+      "home": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "away": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88994,
+      "round": 20,
+      "kickoff_utc": "2027-01-24T13:30:00Z",
+      "home": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88995,
+      "round": 20,
+      "kickoff_utc": "2027-01-24T13:30:00Z",
+      "home": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "away": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88996,
+      "round": 20,
+      "kickoff_utc": "2027-01-24T15:45:00Z",
+      "home": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89323,
+      "round": 21,
+      "kickoff_utc": "2027-01-29T19:00:00Z",
+      "home": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "away": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88998,
+      "round": 21,
+      "kickoff_utc": "2027-01-30T15:30:00Z",
+      "home": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "away": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88999,
+      "round": 21,
+      "kickoff_utc": "2027-01-30T17:45:00Z",
+      "home": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "away": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89000,
+      "round": 21,
+      "kickoff_utc": "2027-01-30T19:00:00Z",
+      "home": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "away": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89001,
+      "round": 21,
+      "kickoff_utc": "2027-01-30T20:00:00Z",
+      "home": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "away": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89002,
+      "round": 21,
+      "kickoff_utc": "2027-01-31T11:15:00Z",
+      "home": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "away": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89003,
+      "round": 21,
+      "kickoff_utc": "2027-01-31T13:30:00Z",
+      "home": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89004,
+      "round": 21,
+      "kickoff_utc": "2027-01-31T13:30:00Z",
+      "home": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "away": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89005,
+      "round": 21,
+      "kickoff_utc": "2027-01-31T15:45:00Z",
+      "home": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "away": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89317,
+      "round": 15,
+      "kickoff_utc": "2027-02-05T20:00:00Z",
+      "home": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "away": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 88960,
+      "round": 16,
+      "kickoff_utc": "2027-02-06T19:00:00Z",
+      "home": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "away": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89007,
+      "round": 22,
+      "kickoff_utc": "2027-02-13T13:30:00Z",
+      "home": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "away": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89008,
+      "round": 22,
+      "kickoff_utc": "2027-02-13T13:30:00Z",
+      "home": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "away": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89009,
+      "round": 22,
+      "kickoff_utc": "2027-02-13T13:30:00Z",
+      "home": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "away": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89010,
+      "round": 22,
+      "kickoff_utc": "2027-02-13T13:30:00Z",
+      "home": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "away": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89011,
+      "round": 22,
+      "kickoff_utc": "2027-02-13T13:30:00Z",
+      "home": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "away": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89012,
+      "round": 22,
+      "kickoff_utc": "2027-02-13T13:30:00Z",
+      "home": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "away": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89013,
+      "round": 22,
+      "kickoff_utc": "2027-02-13T13:30:00Z",
+      "home": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "away": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89014,
+      "round": 22,
+      "kickoff_utc": "2027-02-13T13:30:00Z",
+      "home": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "away": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89324,
+      "round": 22,
+      "kickoff_utc": "2027-02-13T13:30:00Z",
+      "home": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "away": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89015,
+      "round": 23,
+      "kickoff_utc": "2027-02-20T13:30:00Z",
+      "home": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "away": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89016,
+      "round": 23,
+      "kickoff_utc": "2027-02-20T13:30:00Z",
+      "home": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89018,
+      "round": 23,
+      "kickoff_utc": "2027-02-20T13:30:00Z",
+      "home": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "away": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89019,
+      "round": 23,
+      "kickoff_utc": "2027-02-20T13:30:00Z",
+      "home": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "away": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89020,
+      "round": 23,
+      "kickoff_utc": "2027-02-20T13:30:00Z",
+      "home": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89021,
+      "round": 23,
+      "kickoff_utc": "2027-02-20T13:30:00Z",
+      "home": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "away": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89022,
+      "round": 23,
+      "kickoff_utc": "2027-02-20T13:30:00Z",
+      "home": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "away": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89023,
+      "round": 23,
+      "kickoff_utc": "2027-02-20T13:30:00Z",
+      "home": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "away": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89325,
+      "round": 23,
+      "kickoff_utc": "2027-02-20T13:30:00Z",
+      "home": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "away": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89024,
+      "round": 24,
+      "kickoff_utc": "2027-02-27T13:30:00Z",
+      "home": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "away": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89025,
+      "round": 24,
+      "kickoff_utc": "2027-02-27T13:30:00Z",
+      "home": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "away": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89027,
+      "round": 24,
+      "kickoff_utc": "2027-02-27T13:30:00Z",
+      "home": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "away": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89028,
+      "round": 24,
+      "kickoff_utc": "2027-02-27T13:30:00Z",
+      "home": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89029,
+      "round": 24,
+      "kickoff_utc": "2027-02-27T13:30:00Z",
+      "home": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "away": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89030,
+      "round": 24,
+      "kickoff_utc": "2027-02-27T13:30:00Z",
+      "home": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "away": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89031,
+      "round": 24,
+      "kickoff_utc": "2027-02-27T13:30:00Z",
+      "home": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "away": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89032,
+      "round": 24,
+      "kickoff_utc": "2027-02-27T13:30:00Z",
+      "home": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "away": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89326,
+      "round": 24,
+      "kickoff_utc": "2027-02-27T13:30:00Z",
+      "home": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "away": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89033,
+      "round": 25,
+      "kickoff_utc": "2027-03-06T13:30:00Z",
+      "home": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "away": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89034,
+      "round": 25,
+      "kickoff_utc": "2027-03-06T13:30:00Z",
+      "home": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "away": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89035,
+      "round": 25,
+      "kickoff_utc": "2027-03-06T13:30:00Z",
+      "home": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "away": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89036,
+      "round": 25,
+      "kickoff_utc": "2027-03-06T13:30:00Z",
+      "home": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "away": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89037,
+      "round": 25,
+      "kickoff_utc": "2027-03-06T13:30:00Z",
+      "home": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "away": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89039,
+      "round": 25,
+      "kickoff_utc": "2027-03-06T13:30:00Z",
+      "home": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "away": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89040,
+      "round": 25,
+      "kickoff_utc": "2027-03-06T13:30:00Z",
+      "home": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "away": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89041,
+      "round": 25,
+      "kickoff_utc": "2027-03-06T13:30:00Z",
+      "home": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "away": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89327,
+      "round": 25,
+      "kickoff_utc": "2027-03-06T13:30:00Z",
+      "home": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "away": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89042,
+      "round": 26,
+      "kickoff_utc": "2027-03-13T13:30:00Z",
+      "home": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "away": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89043,
+      "round": 26,
+      "kickoff_utc": "2027-03-13T13:30:00Z",
+      "home": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89045,
+      "round": 26,
+      "kickoff_utc": "2027-03-13T13:30:00Z",
+      "home": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "away": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89046,
+      "round": 26,
+      "kickoff_utc": "2027-03-13T13:30:00Z",
+      "home": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "away": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89047,
+      "round": 26,
+      "kickoff_utc": "2027-03-13T13:30:00Z",
+      "home": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "away": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89048,
+      "round": 26,
+      "kickoff_utc": "2027-03-13T13:30:00Z",
+      "home": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "away": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89049,
+      "round": 26,
+      "kickoff_utc": "2027-03-13T13:30:00Z",
+      "home": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "away": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89050,
+      "round": 26,
+      "kickoff_utc": "2027-03-13T13:30:00Z",
+      "home": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "away": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89328,
+      "round": 26,
+      "kickoff_utc": "2027-03-13T13:30:00Z",
+      "home": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "away": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89051,
+      "round": 27,
+      "kickoff_utc": "2027-03-20T13:30:00Z",
+      "home": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "away": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89053,
+      "round": 27,
+      "kickoff_utc": "2027-03-20T13:30:00Z",
+      "home": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "away": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89054,
+      "round": 27,
+      "kickoff_utc": "2027-03-20T13:30:00Z",
+      "home": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "away": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89055,
+      "round": 27,
+      "kickoff_utc": "2027-03-20T13:30:00Z",
+      "home": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "away": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89056,
+      "round": 27,
+      "kickoff_utc": "2027-03-20T13:30:00Z",
+      "home": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89057,
+      "round": 27,
+      "kickoff_utc": "2027-03-20T13:30:00Z",
+      "home": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "away": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89058,
+      "round": 27,
+      "kickoff_utc": "2027-03-20T13:30:00Z",
+      "home": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "away": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89059,
+      "round": 27,
+      "kickoff_utc": "2027-03-20T13:30:00Z",
+      "home": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "away": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89329,
+      "round": 27,
+      "kickoff_utc": "2027-03-20T13:30:00Z",
+      "home": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89060,
+      "round": 28,
+      "kickoff_utc": "2027-04-03T12:30:00Z",
+      "home": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "away": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89062,
+      "round": 28,
+      "kickoff_utc": "2027-04-03T12:30:00Z",
+      "home": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "away": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89063,
+      "round": 28,
+      "kickoff_utc": "2027-04-03T12:30:00Z",
+      "home": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "away": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89064,
+      "round": 28,
+      "kickoff_utc": "2027-04-03T12:30:00Z",
+      "home": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "away": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89065,
+      "round": 28,
+      "kickoff_utc": "2027-04-03T12:30:00Z",
+      "home": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "away": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89066,
+      "round": 28,
+      "kickoff_utc": "2027-04-03T12:30:00Z",
+      "home": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "away": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89067,
+      "round": 28,
+      "kickoff_utc": "2027-04-03T12:30:00Z",
+      "home": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "away": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89068,
+      "round": 28,
+      "kickoff_utc": "2027-04-03T12:30:00Z",
+      "home": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "away": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89330,
+      "round": 28,
+      "kickoff_utc": "2027-04-03T12:30:00Z",
+      "home": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "away": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89069,
+      "round": 29,
+      "kickoff_utc": "2027-04-10T12:30:00Z",
+      "home": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "away": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89071,
+      "round": 29,
+      "kickoff_utc": "2027-04-10T12:30:00Z",
+      "home": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "away": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89072,
+      "round": 29,
+      "kickoff_utc": "2027-04-10T12:30:00Z",
+      "home": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89073,
+      "round": 29,
+      "kickoff_utc": "2027-04-10T12:30:00Z",
+      "home": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "away": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89074,
+      "round": 29,
+      "kickoff_utc": "2027-04-10T12:30:00Z",
+      "home": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "away": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89075,
+      "round": 29,
+      "kickoff_utc": "2027-04-10T12:30:00Z",
+      "home": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "away": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89076,
+      "round": 29,
+      "kickoff_utc": "2027-04-10T12:30:00Z",
+      "home": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "away": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89077,
+      "round": 29,
+      "kickoff_utc": "2027-04-10T12:30:00Z",
+      "home": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "away": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89331,
+      "round": 29,
+      "kickoff_utc": "2027-04-10T12:30:00Z",
+      "home": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "away": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89078,
+      "round": 30,
+      "kickoff_utc": "2027-04-24T12:30:00Z",
+      "home": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89080,
+      "round": 30,
+      "kickoff_utc": "2027-04-24T12:30:00Z",
+      "home": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "away": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89081,
+      "round": 30,
+      "kickoff_utc": "2027-04-24T12:30:00Z",
+      "home": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "away": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89082,
+      "round": 30,
+      "kickoff_utc": "2027-04-24T12:30:00Z",
+      "home": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "away": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89083,
+      "round": 30,
+      "kickoff_utc": "2027-04-24T12:30:00Z",
+      "home": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "away": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89084,
+      "round": 30,
+      "kickoff_utc": "2027-04-24T12:30:00Z",
+      "home": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "away": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89085,
+      "round": 30,
+      "kickoff_utc": "2027-04-24T12:30:00Z",
+      "home": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "away": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89086,
+      "round": 30,
+      "kickoff_utc": "2027-04-24T12:30:00Z",
+      "home": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "away": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89332,
+      "round": 30,
+      "kickoff_utc": "2027-04-24T12:30:00Z",
+      "home": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "away": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89087,
+      "round": 31,
+      "kickoff_utc": "2027-05-01T12:30:00Z",
+      "home": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "away": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89089,
+      "round": 31,
+      "kickoff_utc": "2027-05-01T12:30:00Z",
+      "home": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "away": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89090,
+      "round": 31,
+      "kickoff_utc": "2027-05-01T12:30:00Z",
+      "home": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "away": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89091,
+      "round": 31,
+      "kickoff_utc": "2027-05-01T12:30:00Z",
+      "home": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "away": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89092,
+      "round": 31,
+      "kickoff_utc": "2027-05-01T12:30:00Z",
+      "home": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89093,
+      "round": 31,
+      "kickoff_utc": "2027-05-01T12:30:00Z",
+      "home": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "away": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89094,
+      "round": 31,
+      "kickoff_utc": "2027-05-01T12:30:00Z",
+      "home": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "away": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89095,
+      "round": 31,
+      "kickoff_utc": "2027-05-01T12:30:00Z",
+      "home": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "away": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89333,
+      "round": 31,
+      "kickoff_utc": "2027-05-01T12:30:00Z",
+      "home": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "away": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89096,
+      "round": 32,
+      "kickoff_utc": "2027-05-08T12:30:00Z",
+      "home": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "away": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89097,
+      "round": 32,
+      "kickoff_utc": "2027-05-08T12:30:00Z",
+      "home": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89098,
+      "round": 32,
+      "kickoff_utc": "2027-05-08T12:30:00Z",
+      "home": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "away": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89099,
+      "round": 32,
+      "kickoff_utc": "2027-05-08T12:30:00Z",
+      "home": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "away": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89100,
+      "round": 32,
+      "kickoff_utc": "2027-05-08T12:30:00Z",
+      "home": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "away": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89102,
+      "round": 32,
+      "kickoff_utc": "2027-05-08T12:30:00Z",
+      "home": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "away": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89103,
+      "round": 32,
+      "kickoff_utc": "2027-05-08T12:30:00Z",
+      "home": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "away": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89104,
+      "round": 32,
+      "kickoff_utc": "2027-05-08T12:30:00Z",
+      "home": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "away": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89334,
+      "round": 32,
+      "kickoff_utc": "2027-05-08T12:30:00Z",
+      "home": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "away": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89105,
+      "round": 33,
+      "kickoff_utc": "2027-05-16T12:30:00Z",
+      "home": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "away": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89106,
+      "round": 33,
+      "kickoff_utc": "2027-05-16T12:30:00Z",
+      "home": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "away": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89108,
+      "round": 33,
+      "kickoff_utc": "2027-05-16T12:30:00Z",
+      "home": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "away": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89109,
+      "round": 33,
+      "kickoff_utc": "2027-05-16T12:30:00Z",
+      "home": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "away": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89110,
+      "round": 33,
+      "kickoff_utc": "2027-05-16T12:30:00Z",
+      "home": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "away": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89111,
+      "round": 33,
+      "kickoff_utc": "2027-05-16T12:30:00Z",
+      "home": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "away": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89112,
+      "round": 33,
+      "kickoff_utc": "2027-05-16T12:30:00Z",
+      "home": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "away": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89113,
+      "round": 33,
+      "kickoff_utc": "2027-05-16T12:30:00Z",
+      "home": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "away": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89335,
+      "round": 33,
+      "kickoff_utc": "2027-05-16T12:30:00Z",
+      "home": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "away": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89114,
+      "round": 34,
+      "kickoff_utc": "2027-05-23T12:30:00Z",
+      "home": {
+        "id": 8979,
+        "name": "ADO Den Haag"
+      },
+      "away": {
+        "id": 355,
+        "name": "AZ Alkmaar"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89115,
+      "round": 34,
+      "kickoff_utc": "2027-05-23T12:30:00Z",
+      "home": {
+        "id": 377,
+        "name": "Feyenoord Rotterdam"
+      },
+      "away": {
+        "id": 8983,
+        "name": "FC Groningen"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89116,
+      "round": 34,
+      "kickoff_utc": "2027-05-23T12:30:00Z",
+      "home": {
+        "id": 8985,
+        "name": "NEC Nijmegen"
+      },
+      "away": {
+        "id": 8991,
+        "name": "FC Utrecht"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89117,
+      "round": 34,
+      "kickoff_utc": "2027-05-23T12:30:00Z",
+      "home": {
+        "id": 8986,
+        "name": "PEC Zwolle"
+      },
+      "away": {
+        "id": 8990,
+        "name": "FC Twente Enschede"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89118,
+      "round": 34,
+      "kickoff_utc": "2027-05-23T12:30:00Z",
+      "home": {
+        "id": 1279,
+        "name": "SC Cambuur"
+      },
+      "away": {
+        "id": 1135,
+        "name": "AFC Ajax"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89119,
+      "round": 34,
+      "kickoff_utc": "2027-05-23T12:30:00Z",
+      "home": {
+        "id": 8984,
+        "name": "SC Heerenveen"
+      },
+      "away": {
+        "id": 8987,
+        "name": "PSV Eindhoven"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89120,
+      "round": 34,
+      "kickoff_utc": "2027-05-23T12:30:00Z",
+      "home": {
+        "id": 8988,
+        "name": "Sparta Rotterdam"
+      },
+      "away": {
+        "id": 8980,
+        "name": "Fortuna Sittard"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89122,
+      "round": 34,
+      "kickoff_utc": "2027-05-23T12:30:00Z",
+      "home": {
+        "id": 8992,
+        "name": "Willem II"
+      },
+      "away": {
+        "id": 8981,
+        "name": "Go Ahead Eagles"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    },
+    {
+      "id": 89336,
+      "round": 34,
+      "kickoff_utc": "2027-05-23T12:30:00Z",
+      "home": {
+        "id": 8989,
+        "name": "SC Telstar"
+      },
+      "away": {
+        "id": 1769,
+        "name": "Excelsior Rotterdam"
+      },
+      "source_finished": false,
+      "score_90": null,
+      "score_issue": null
+    }
+  ]
+}
