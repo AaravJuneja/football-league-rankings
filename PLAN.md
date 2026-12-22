@@ -150,7 +150,7 @@ Use the pattern seen in [doubletake's README](https://github.com/rexdotsh/double
 | --- | --- |
 | Purpose and research scope | Public strength comparison of senior men's domestic leagues, including smaller markets and lower tiers where supported. |
 | Hosting budget | Free only, with no billing enabled. |
-| Repo visibility | Private for now. Make it public when that has a concrete benefit, such as a corrections channel or free hosted automation. |
+| Repo visibility | Public on GitHub for [Hack Club SLOP](https://slop.hackclub.com/) as of 22 December 2026. Keep upstream clones and local input ledgers out of the repository. |
 | Lead method | Hierarchical league-effect model with ranges. Elo with explicit league terms is the challenger; plain Elo is a forecasting benchmark only. |
 | First release | Experimental comparison of the nine audited European divisions, with ranges. Observed tables are supporting pages. |
 | Ranking target | Compare entire leagues, every eligible club weighted equally, with top, middle, and bottom thirds and the median shown beside the headline. Lead calculation: expected result against a common opponent pool, provisional. |

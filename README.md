@@ -2,7 +2,7 @@
 
 Research for a public comparison of entire domestic men's football leagues, with regularly updated ratings and about a decade of season-by-season history where the evidence supports it. The scope includes smaller countries and lower divisions. A league can have a domestic profile or regional comparison even if it lacks evidence for a global position.
 
-**Status (22 December 2026):** research stage, with nothing published yet. Match results can compare well-connected leagues, but only with wide ranges: in a first check of nine European divisions, about half the pairs could not be separated. A complete domestic season shows how clubs compare within a league, not where that league stands globally.
+**Status (22 December 2026):** the research repository is public for [Hack Club SLOP](https://slop.hackclub.com/). No rankings site has been released. In a first check of nine European divisions, the estimates were too uncertain to separate about half the pairs.
 
 **Next:** extend the European match history and rebuild the league-strength model so that every estimate has a range. The first release will be an experimental comparison of those nine divisions. The [corrected plan](PLAN.md#path-correction-22-december-2026) explains the order of work and [what changed](EXPERIMENTS.md#post-hoc-review-22-december-2026).
 
@@ -18,4 +18,4 @@ Research for a public comparison of entire domestic men's football leagues, with
 | [RANKING-SYSTEMS.md](RANKING-SYSTEMS.md) | How existing rankings calculate scores, link leagues, and handle historical comparisons. |
 | [HOSTING.md](HOSTING.md) | The free hosting direction and the alternatives, all without billing. |
 
-The repository is private for now and intended to be public later. The research documents link to their sources. Any future example data or rating releases will need their own reuse and attribution review.
+Keep Git sources in `refs/<owner>/<repo>/`, which is ignored by this repository. The pilot links to the commit for each pinned input. For example, run `git clone --depth=1 --revision=abfaeddc2ee3d14f99ecc163c9ddb46cb4d67cef https://github.com/openfootball/champions-league.git refs/openfootball/champions-league` for the UEFA files. Local copies are for research; example data and ratings carry their own reuse and attribution requirements.
