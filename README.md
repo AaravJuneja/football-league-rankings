@@ -2,7 +2,7 @@
 
 [OpenLigaDB](https://www.openligadb.de) community data, licensed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 GitHub Actions checks for updates daily. These snapshots have not been reconciled for rankings.
-[Report a problem](https://github.com/AaravJuneja/football-league-rankings/issues/new?template=report-a-problem.yml) · [View refresh runs](https://github.com/AaravJuneja/football-league-rankings/actions/workflows/refresh-results.yml)
+[Report a problem](https://github.com/AaravJuneja/whole-table/issues/new?template=report-a-problem.yml) · [View refresh runs](https://github.com/AaravJuneja/whole-table/actions/workflows/refresh-results.yml)
 
 | Competition | Fixtures | With a 90-minute score | Flagged | Latest scored fixture (UTC) |
 | --- | ---: | ---: | ---: | --- |
