@@ -4,6 +4,8 @@ Research for a public comparison of entire domestic men's football leagues, with
 
 **Status (22 December 2026):** the research repository is public for [Hack Club SLOP](https://slop.hackclub.com/). No rankings site has been released. In a first check of nine European divisions, the estimates were too uncertain to separate about half the pairs.
 
+[Match results updated daily](https://github.com/AaravJuneja/football-league-rankings/tree/live-results) · [Report a problem](https://github.com/AaravJuneja/football-league-rankings/issues/new?template=report-a-problem.yml)
+
 **Next:** finish reconciling the [expanded European match history](PILOT.md#european-history-extension-22-december-2026) and rebuild the league-strength model so that every estimate has a range. The first release will be an experimental comparison of those nine divisions. The [plan](PLAN.md#path-correction-22-december-2026) explains the order of work.
 
 | Document | What it covers |

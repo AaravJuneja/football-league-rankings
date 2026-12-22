@@ -1,0 +1,26 @@
+name: Report a problem
+description: Report incorrect football data, a methodology concern, or a site problem.
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - Fixture, score, venue, or club identity
+        - Coverage, methodology, or estimate
+        - Site, download, or scheduled update
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What did you find?
+      description: Include what you saw and what you expected. For data corrections, give the competition, season, clubs and date. For a site problem, include the steps to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Links or evidence
+      description: Link to the affected page, snapshot or Actions run if possible. An organizer or club match report helps verify a correction. Issues are public.

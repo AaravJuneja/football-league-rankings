@@ -35,7 +35,8 @@ Each step ends with a result that can change the next one.
 - **Second tiers:** the Championship and Segunda appear on the shared scale only if they pass the release checks on cross-tier matches. Otherwise they get domestic profiles.
 - **Observed league tables are supporting pages,** not the product. A set of league tables does not compare leagues. Publish a table only when it matches the organizer's final record, with points adjustments sourced.
 - **Open data decision:** 2024/25 is the release candidate because its UEFA matches are complete in CC0 files. The [2025/26 review](DATA.md#202526-uefa-reuse-review) found a complete CC BY-SA source for the Europa League and Conference League main stages but did not resolve reuse for public estimates. The 2025/26 matches remain available for local retrospective evaluation.
-- **Also needed before going public:** a corrections contact chosen by the owner, and a plain title. The name Soundings stays on hold until it is cleared.
+- **Public corrections:** link to the [GitHub Issues form](https://github.com/AaravJuneja/football-league-rankings/issues/new?template=report-a-problem.yml). Use a plain title while Soundings is on hold pending clearance.
+- **Refresh:** [GitHub Actions](HOSTING.md#scheduled-match-results) fetches current match data. A refresh does not validate a ranking, and only checked static builds go to Cloudflare.
 
 If the ranges are too wide to separate most leagues, publish that finding with the ranges. Do not narrow them with market values or reputation.
 
