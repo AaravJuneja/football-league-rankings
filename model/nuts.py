@@ -70,6 +70,13 @@ class JointPosterior:
             parent_bases,
             parent_gaps,
         ) = self._prior_structure(network)
+        dependency_levels = np.zeros(self.state_count, dtype=np.int32)
+        for row in range(self.state_count):
+            parents = parent_indices[row]
+            parents = parents[parents >= 0]
+            if len(parents):
+                dependency_levels[row] = dependency_levels[parents].max() + 1
+        dependency_level_count = int(dependency_levels.max()) + 1
 
         mean_array = jnp.asarray(means)
         fixed_scale_array = jnp.asarray(fixed_scales)
@@ -79,6 +86,7 @@ class JointPosterior:
         parent_kind_array = jnp.asarray(parent_kinds, dtype=jnp.int32)
         parent_base_array = jnp.asarray(parent_bases)
         parent_gap_array = jnp.asarray(parent_gaps, dtype=jnp.int32)
+        dependency_level_array = jnp.asarray(dependency_levels, dtype=jnp.int32)
         threshold_index_array = jnp.asarray(self.threshold_indices, dtype=jnp.int32)
         nonthreshold_index_array = jnp.asarray(nonthreshold_indices, dtype=jnp.int32)
 
@@ -135,13 +143,16 @@ class JointPosterior:
             rhs = mean_array + scales * innovations
             rhs = rhs.at[threshold_index_array].set(jnp.exp(innovations[threshold_index_array]))
 
-            def solve_row(index, state):
-                parents = parent_index_array[index]
-                parent_values = state[parents]
-                contribution = jnp.sum(jnp.where(parents >= 0, coefficients[index] * parent_values, 0.0))
-                return state.at[index].set(rhs[index] - contribution)
+            def solve_level(level, state):
+                parent_values = state[parent_index_array]
+                contributions = jnp.sum(
+                    jnp.where(parent_index_array >= 0, coefficients * parent_values, 0.0),
+                    axis=1,
+                )
+                candidate = rhs - contributions
+                return jnp.where(dependency_level_array == level, candidate, state)
 
-            return lax.fori_loop(0, self.state_count, solve_row, jnp.zeros_like(rhs))
+            return lax.fori_loop(0, dependency_level_count, solve_level, jnp.zeros_like(rhs))
 
         def log_likelihood_one(state, outcomes):
             gaps = jnp.zeros((fixture_count,), dtype=state.dtype)

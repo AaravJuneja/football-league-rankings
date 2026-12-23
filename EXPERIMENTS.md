@@ -707,12 +707,14 @@ Report tree-depth saturation and energy Bayesian fraction of missing information
 
 **Synthetic development screen, before the gate run.** First test the exact prior transform, the actual NumPyro model log density, and its automatic gradient against the existing sparse prior and centered finite differences on small synthetic networks. Then run the full registered NUTS configuration on eight fixed full-network S0 synthetic worlds, IDs 0 through 7, using development seed root `2026122234`. Check all chain diagnostics, the rank-subset ESS bound, and per-world runtime. These are development checks only and cannot clear an S0 gate. If any development check fails, make and review another amendment before the formal run.
 
+**Implementation amendment, before rerunning development.** The first development invocation exceeded the 600-second shell limit before completing or writing any world rows. Preserve its metadata and empty output at `.pilot-local/europe-history/registered-nuts-20261224/development/`; do not resume or overwrite that attempt. The state transform now solves the same lower-triangular prior equations by six topological dependency levels, evaluating independent rows in parallel within each level. This changes only evaluation order, not the target, prior, seed streams, sampler settings, diagnostics, or gates. The serial and level-parallel transforms match the sparse-triangular prior solve across all 1,404 full-network states. A Strobe full-network gradient comparison (experiment `exp_f865fc`) measured the warmed target value-and-gradient at 26.2 ms before and 1.04 ms after; this is a runtime measurement only and cannot clear any model gate. Rerun all eight development worlds from the registered seed into a separate output directory.
+
 Run the development screen with the pinned environment and registered GPU settings:
 
 ```sh
 JAX_PLATFORM_NAME=gpu JAX_ENABLE_X64=true OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
   uv run --with-requirements requirements-nuts.txt --python 3.13 \
-  python -m model.simulate S0 .pilot-local/europe-history/registered-nuts-20261224/development --development
+  python -m model.simulate S0 .pilot-local/europe-history/registered-nuts-20261224/development-level-parallel --development
 ```
 
 **Formal rerun.** Reserve seed root `2026122233`, distinct from the original `2026122231`, amended BFGS `2026122232`, and development `2026122234` roots. For each world use `SeedSequence([seed_root, scenario_id, world_id, int(smoke)]).spawn(3)` for truth, fit, and randomized-rank streams. Spawn four chain streams in order from the fit stream. Each chain stream spawns separate initialization and NUTS-key streams; initialize with `default_rng` on the first and convert one `uint32` from `generate_state` to `jax.random.PRNGKey` for the second. Rerun all 300 S0 worlds from scratch. Preserve prior attempts. S2 and S3 remain blocked unless this complete run passes every S0 gate. Real held-out outcomes remain unopened.

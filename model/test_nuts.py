@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import numpy as np
 from scipy.optimize import approx_fprime
+from scipy.sparse.linalg import spsolve_triangular
 
 from model.inputs import Fixture
 from model.nuts import JointPosterior
@@ -42,6 +43,10 @@ class JointPosteriorTests(unittest.TestCase):
         innovations[network.thresholds] = np.log([0.62, 0.71])
         state = posterior.decode(coordinates, innovations)
         matrix, mean, scale = network.prior(coordinates)
+        prior_residual = mean + scale * innovations
+        prior_residual[network.thresholds] = np.exp(innovations[network.thresholds])
+        reference = spsolve_triangular(matrix, prior_residual, lower=True, unit_diagonal=True)
+        np.testing.assert_allclose(state, reference, atol=1e-11)
         residual = matrix @ state - mean
         nonthreshold = np.ones(len(network.index), dtype=bool)
         nonthreshold[network.thresholds] = False
