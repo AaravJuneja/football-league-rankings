@@ -688,6 +688,35 @@ The amended gate run uses the independent seed root `2026122232` and reruns all 
 
 As a separate data-boundary guard, the S0 builder loads and verifies only the historical freeze; it does not parse the target roster or schedule. The registered target-manifest hash remains metadata only and is labelled accordingly in `run.json`. The synthetic network remains the same 19,370 main-phase historical fixtures and membership through 2024. This guard does not alter the estimand or any gate.
 
+### S0 NUTS fallback preregistration, 24 December 2026
+
+**Trigger.** The amended BFGS run at `.pilot-local/europe-history/registered-92ef3bd/S0/` completed all 300 worlds with zero fit errors. The reviewer independently recomputed the gates from the stored rows. All nine coverage rates were between 0.85 and 0.95, and the false-claim rate was 19/8,437 (0.2252%). Only rank uniformity failed: `outside_spread` had `p = 0.0000189112` and `log_likelihood` had `p = 0.0000001538`, both below `0.05/6`. The other four rank checks passed. This fallback therefore follows the existing rule at line 670: keep the model and gates, register NUTS and a new seed, and rerun all S0 worlds.
+
+**Target.** Replace both the importance integration and conditional Laplace approximation with NUTS draws from the exact joint posterior of the unchanged model. The target has the five standardized hyperparameters and all 1,404 latent model states in the 19,370-fixture historical network. Keep the ordered-logit likelihood, historical fixture set, hyperpriors, state priors, truncation of positive draw thresholds, simulation truth, league figures, and S0 gates unchanged. Use a non-centered parameterization: standard-normal innovations reconstruct the state vector through the same unit lower-triangular prior equations in `Network.prior`. Represent each positive draw threshold as `t = exp(q)`, with its registered truncated-normal density and the `q` transformation Jacobian. The truncation normalizer is constant. No Laplace evidence, importance weights, BFGS mode, held-out outcome, or target roster enters this fallback.
+
+**Registered sampler configuration.** Use NumPyro NUTS with JAX CUDA 12 and float64. Pin Python 3.13 and the direct environment dependencies in [`requirements-nuts.txt`](requirements-nuts.txt): JAX CUDA 12 0.12.2, NumPyro 0.23.0, NumPy 2.5.5, and SciPy 1.18.1. The available GTX 1650 Ti is a Turing GPU (compute capability 7.5), supported by JAX CUDA 12; the installed NVIDIA driver is 620.85.02. Use four independently initialized chains, run sequentially. Each chain has 1,500 warmup transitions and 2,000 post-warmup transitions. Adapt step size by dual averaging and a diagonal mass matrix during warmup only, with target acceptance probability 0.90 and maximum tree depth 12. Initialize each chain with independent `N(0, 0.1²)` jitter for the five standardized hyperparameters and non-threshold innovations; initialize log thresholds at `log(0.55) + N(0, 0.1²)`. Set `JAX_PLATFORM_NAME=gpu`, `JAX_ENABLE_X64=true`, `OPENBLAS_NUM_THREADS=1`, and `OMP_NUM_THREADS=1`. The runner fails rather than silently falling back to CPU.
+
+Keep every fourth post-warmup draw within each chain, giving 2,000 draws total for league figures and interval coverage. The rank subset takes every second kept draw within each chain, giving 1,000 candidates. Drop the final candidate from chain four to retain the registered 999 draws for randomized ranks. Do not select rank draws by outcome, parameter value, or diagnostic result.
+
+**Sampler diagnostics and failure handling.** A world is a fit failure if any chain is incomplete or nonfinite, any post-warmup transition diverges, or the post-warmup draws miss any of these diagnostics:
+
+- Rank-normalized split `R-hat` must be below 1.01, and bulk and tail effective sample sizes must each be at least 400 for all five hyperparameters, joint match log likelihood, nine headline league figures, 36 headline pair contrasts, nine roster-mean strengths, and 36 roster-mean contrasts.
+- The raw-scale effective sample size of each of the six rank quantities on the balanced 1,000-candidate rank subset must be at least 900, before dropping the final candidate. This is an MCMC diagnostic threshold, not proof that the 999 rank draws are independent.
+
+Report tree-depth saturation and energy Bayesian fraction of missing information for every chain. They are diagnostics, not additional pass thresholds. Count every fit failure as uncovered under the existing 1% failure gate. Do not remove a failed chain, replace a world, selectively retry worlds, or tune the sampler after inspecting formal rank results. The six randomized-rank KS tests, coverage bounds, false-claim rule, and all other S0 gates remain unchanged.
+
+**Synthetic development screen, before the gate run.** First test the exact prior transform, the actual NumPyro model log density, and its automatic gradient against the existing sparse prior and centered finite differences on small synthetic networks. Then run the full registered NUTS configuration on eight fixed full-network S0 synthetic worlds, IDs 0 through 7, using development seed root `2026122234`. Check all chain diagnostics, the rank-subset ESS bound, and per-world runtime. These are development checks only and cannot clear an S0 gate. If any development check fails, make and review another amendment before the formal run.
+
+Run the development screen with the pinned environment and registered GPU settings:
+
+```sh
+JAX_PLATFORM_NAME=gpu JAX_ENABLE_X64=true OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  uv run --with-requirements requirements-nuts.txt --python 3.13 \
+  python -m model.simulate S0 .pilot-local/europe-history/registered-nuts-20261224/development --development
+```
+
+**Formal rerun.** Reserve seed root `2026122233`, distinct from the original `2026122231`, amended BFGS `2026122232`, and development `2026122234` roots. For each world use `SeedSequence([seed_root, scenario_id, world_id, int(smoke)]).spawn(3)` for truth, fit, and randomized-rank streams. Spawn four chain streams in order from the fit stream. Each chain stream spawns separate initialization and NUTS-key streams; initialize with `default_rng` on the first and convert one `uint32` from `generate_state` to `jax.random.PRNGKey` for the second. Rerun all 300 S0 worlds from scratch. Preserve prior attempts. S2 and S3 remain blocked unless this complete run passes every S0 gate. Real held-out outcomes remain unopened.
+
 ### Checks before publication
 
 - **Starting influence:** perturb each first-season division mean by `±200` Elo-equivalent points. Check that no more than 25 points of the corresponding offset relative to the other eight divisions remain at the final season. A finite range from continuity alone does not place an isolated division; require direct cross-division links for each placed division and separately test removing all domestic cups.
@@ -696,4 +725,12 @@ As a separate data-boundary guard, the S0 builder loads and verifies only the hi
 - **Removing links:** omit each division's most-linked club (all ties) and each UEFA competition across the window. For each division, divide the change in the relative roster mean by `sqrt(V_reduced − V_full)`, holding hyperparameters fixed at the full-fit mode. Investigate absolute shifts above 2 and withhold above 3; report the unscaled shifts and both ranges. An undefined normalization needs review, and removing all cups tests disconnection separately. Report refitted-hyperparameter and 2024/25 qualifying sensitivities alongside the main checks.
 - **Prospective confirmation:** begin only at a future cutoff and keep a timestamped, pre-kickoff forecast record. No earlier 2026/27 match or development origin can count toward confirmation.
 
-The numerical simulation and placement checks come first. The forecast runner and exact definitions of its uncertainty and calibration resampling must be recorded before opening the held-out outcomes. For now the registered command is `OPENBLAS_NUM_THREADS=1 python3 -m model.simulate S0 RUN_DIRECTORY`; repeat with `S2` and `S3` only if S0 clears its gates. The scripts require NumPy and SciPy and write aggregate synthetic diagnostics only.
+The numerical simulation and placement checks come first. The forecast runner and exact definitions of its uncertainty and calibration resampling must be recorded before opening the held-out outcomes. After the development screen and its review, the formal NUTS gate command is:
+
+```sh
+JAX_PLATFORM_NAME=gpu JAX_ENABLE_X64=true OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  uv run --with-requirements requirements-nuts.txt --python 3.13 \
+  python -m model.simulate S0 .pilot-local/europe-history/registered-nuts-20261224/S0
+```
+
+Repeat with `S2` and `S3` only if the complete S0 run clears every gate. The NUTS fallback uses the pinned JAX CUDA and NumPyro environment and writes synthetic diagnostics only.

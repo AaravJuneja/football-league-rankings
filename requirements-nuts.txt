@@ -1,0 +1,4 @@
+jax[cuda12]==0.12.2
+numpyro==0.23.0
+numpy==2.5.5
+scipy==1.18.1
