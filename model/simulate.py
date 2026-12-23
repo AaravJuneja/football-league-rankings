@@ -176,6 +176,17 @@ def json_float(value):
     return value if np.isfinite(value) else None
 
 
+def smoke_solver_metadata():
+    kept_per_chain = len(range(0, SMOKE_DRAWS_PER_CHAIN, NUTS_KEEP_EVERY))
+    rank_candidates_per_chain = len(range(0, SMOKE_DRAWS_PER_CHAIN, NUTS_KEEP_EVERY * 2))
+    return {
+        'warmup_per_chain': SMOKE_WARMUP,
+        'draws_per_chain': SMOKE_DRAWS_PER_CHAIN,
+        'kept_posterior_draws': NUTS_CHAINS * kept_per_chain,
+        'rank_draws': NUTS_CHAINS * rank_candidates_per_chain - 1,
+    }
+
+
 def simulate_world(request):
     scenario, index, smoke, seed = request
     world_sequence, fit_sequence, rank_sequence = np.random.SeedSequence(
@@ -380,12 +391,7 @@ def main():
         'scenario': args.scenario, 'engine': ENGINE,
         'solver': {
             **SOLVER,
-            **({
-                'warmup_per_chain': SMOKE_WARMUP,
-                'draws_per_chain': SMOKE_DRAWS_PER_CHAIN,
-                'kept_posterior_draws': NUTS_CHAINS * (SMOKE_DRAWS_PER_CHAIN // NUTS_KEEP_EVERY),
-                'rank_draws': NUTS_CHAINS * (SMOKE_DRAWS_PER_CHAIN // (NUTS_KEEP_EVERY * 2)) - 1,
-            } if args.smoke else {}),
+            **(smoke_solver_metadata() if args.smoke else {}),
         },
         'seed': seed,
         'development': args.development, 'smoke': args.smoke, 'world_count': world_count,

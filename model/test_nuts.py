@@ -11,7 +11,7 @@ from scipy.sparse.linalg import spsolve_triangular
 
 from model.inputs import Fixture
 from model.nuts import JointPosterior
-from model.simulate import main as simulate_main, rank_chain_diagnostics, review
+from model.simulate import main as simulate_main, rank_chain_diagnostics, review, smoke_solver_metadata
 from model.strength import Network, log_probability
 
 
@@ -171,6 +171,11 @@ class JointPosteriorTests(unittest.TestCase):
         self.assertEqual(failed['world'], 7)
         self.assertEqual(failed['nuts_diagnostics']['max_tree_depth_hits_by_chain'], [1, 0, 2, 0])
         self.assertEqual(failed['nuts_diagnostics']['energy_bfmi'], [0.8, 0.9, None, 0.7])
+
+    def test_smoke_metadata_matches_zero_based_draw_slices(self):
+        metadata = smoke_solver_metadata()
+        self.assertEqual(metadata['kept_posterior_draws'], 44)
+        self.assertEqual(metadata['rank_draws'], 23)
 
     def test_nuts_smoke_runs_four_independent_chains(self):
         network = small_network()
