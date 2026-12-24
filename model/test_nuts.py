@@ -11,6 +11,7 @@ from scipy.sparse.linalg import spsolve_triangular
 
 from model.inputs import Fixture
 from model.nuts import JointPosterior
+from model.rank_ess_reference import binomial_upper_bound
 from model.simulate import main as simulate_main, rank_chain_diagnostics, review, smoke_solver_metadata
 from model.strength import Network, log_probability
 
@@ -176,6 +177,11 @@ class JointPosteriorTests(unittest.TestCase):
         metadata = smoke_solver_metadata()
         self.assertEqual(metadata['kept_posterior_draws'], 44)
         self.assertEqual(metadata['rank_draws'], 23)
+
+    def test_reference_failure_bound_is_one_sided_exact_binomial(self):
+        expected_zero_failure_bound = 1 - 0.05 ** (1 / 1000)
+        self.assertAlmostEqual(binomial_upper_bound(0, 1000), expected_zero_failure_bound, places=12)
+        self.assertEqual(binomial_upper_bound(1000, 1000), 1.0)
 
     def test_nuts_smoke_runs_four_independent_chains(self):
         network = small_network()
