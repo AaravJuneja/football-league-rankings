@@ -35,6 +35,11 @@ SMOKE_WARMUP = 50
 SMOKE_DRAWS_PER_CHAIN = 64
 
 
+def step_cap_reachable(step_size):
+    """Whether the longest registered trajectory could be shortened by the step cap."""
+    return not TRAJECTORY_LENGTH * (1 + TRAJECTORY_JITTER) < (MAX_LEAPFROG_STEPS - 1) * step_size
+
+
 class SamplerFitError(RuntimeError):
     def __init__(self, message, diagnostics=None):
         super().__init__(message)
@@ -574,7 +579,7 @@ class JointPosterior:
         diagnostics = self._sampling_diagnostics(fields, step_sizes, warmup, draws_per_chain)
         if positions.shape != (CHAINS, draws_per_chain, position_count) or not np.isfinite(positions).all():
             raise SamplerFitError('The sampler returned an incomplete or nonfinite chain', diagnostics)
-        if not lengths.max() < (MAX_LEAPFROG_STEPS - 1) * np.min(step_sizes):
+        if any(step_cap_reachable(step_size) for step_size in step_sizes):
             raise SamplerFitError(f'An adapted step size needs more than {MAX_LEAPFROG_STEPS} leapfrog steps', diagnostics)
         if diagnostics['divergences']:
             raise SamplerFitError(

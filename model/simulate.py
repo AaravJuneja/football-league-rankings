@@ -47,6 +47,7 @@ from model.sampler import (
     WARMUP,
     JointPosterior,
     SamplerFitError,
+    step_cap_reachable,
 )
 from model.strength import ELO_UNIT, PRIOR_LOCATION, Network, log_probability, sample_results
 from model.summary import whole_rosters
@@ -539,9 +540,9 @@ def formal_s0_gate_error(run_directory, divisions, model_tree):
                 and type(row.get('draws_per_chain')) is int and row['draws_per_chain'] == DRAWS_PER_CHAIN
                 and type(row.get('keep_every')) is int and row['keep_every'] == KEEP_EVERY
                 and type(row.get('divergences')) is int and row['divergences'] == 0
-                and finite_number(leapfrog_steps) and leapfrog_steps >= 1
+                and finite_number(leapfrog_steps) and 1 <= leapfrog_steps <= MAX_LEAPFROG_STEPS
                 and isinstance(step_sizes, list) and len(step_sizes) == CHAINS
-                and all(finite_number(value) and value > 0 for value in step_sizes)
+                and all(finite_number(value) and not step_cap_reachable(value) for value in step_sizes)
                 and isinstance(energy_bfmi, list) and len(energy_bfmi) == CHAINS
                 and all(value is None or (finite_number(value) and value >= 0) for value in energy_bfmi)
                 and finite_number(mean_accept_prob) and 0 <= mean_accept_prob <= 1

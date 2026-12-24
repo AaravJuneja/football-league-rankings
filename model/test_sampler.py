@@ -240,7 +240,9 @@ class JointPosteriorTests(unittest.TestCase):
                 ('energy_bfmi', []),
                 ('step_sizes', [0.3] * 3),
                 ('step_sizes', [0.3, 0.3, 0.3, 0.0]),
+                ('step_sizes', [0.3, 0.3, 0.3, 0.01317]),
                 ('mean_leapfrog_steps', None),
+                ('mean_leapfrog_steps', 1000.0),
             )
             for key, invalid in invalid_values:
                 original = rows[0][key]
