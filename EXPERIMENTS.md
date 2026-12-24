@@ -726,7 +726,9 @@ JAX_PLATFORM_NAME=cpu JAX_ENABLE_X64=true OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS
 
 **Reference result and calibrated ESS amendment.** The saved no-fit result reports 67,770 failures among 100,000 independent arrays at threshold 900, with a one-sided 95% upper bound of 0.680132. The preregistered rule selected threshold 630: 457 failures and an upper bound of 0.004937, below the 0.005 risk budget. Apply 630 to the rank-subset ESS fit-failure check. Keep the 999-rank protocol, the current 3,000 post-warmup transitions per chain, every-sixth-draw retention, target, warmup, seeds, and every other diagnostic or model gate unchanged. This calibrates only finite-sample variability of the raw ESS estimator under the registered independent-normal reference; it is not evidence that NUTS chains are independent. Rerun all eight fixed development worlds from scratch in `.pilot-local/europe-history/registered-nuts-20261224/development-calibrated-ess/`. Do not start formal S0 unless this screen passes and the same reviewer approves it.
 
-After the cutoff amendment is reviewed and pushed, run the new development screen with the pinned GPU environment:
+**Calibrated development result.** All eight fixed worlds completed with zero fit failures. The minimum rank-subset ESS was 756.070, above the calibrated 630 cutoff; maximum split R-hat was 1.002675, minimum bulk ESS 2,033.084, and minimum tail ESS 4,105.392. There were zero divergences and zero maximum-tree-depth hits. The minimum of the six development rank KS p-values was 0.071824, above `0.05/6`. The saved rows and KS values were independently recomputed and matched the summary. This is a development-only sampler check, not evidence for the formal 300-world coverage or rank gates. Its coverage summaries at eight worlds do not clear any formal gate. The same reviewer must confirm these saved results before the formal S0 run.
+
+Command used for the completed calibrated development screen:
 
 ```sh
 JAX_PLATFORM_NAME=gpu JAX_ENABLE_X64=true OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
