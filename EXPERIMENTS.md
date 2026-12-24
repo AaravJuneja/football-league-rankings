@@ -659,7 +659,7 @@ The release figure averages each 2024/25 roster over a common league-balanced po
 
 ### Known-answer checks
 
-[Simulation code](model/simulate.py) runs 300 worlds per scenario, 100 hyperparameter importance nodes and 2,000 posterior draws per world. The five transformed hyperparameters are integrated with a six-degrees-of-freedom Student-t proposal fitted to the conditional Laplace marginal posterior. Use rank statistics from 999 draws. Seed root `2026122231` is independent of the pilots. The `--smoke` mode uses a different stream and cannot clear a gate. Run S0 first. The earlier exploratory code, outcomes and rankings are not fit inputs.
+[Simulation code](model/simulate.py) runs 300 worlds per scenario. The registered NUTS engine draws from the exact joint posterior and retains 2,000 posterior draws per world; S0 randomized ranks use 999 draws. Seed root `2026122233` is independent of the earlier runs. The `--smoke` mode uses a different stream and cannot clear a gate. Run S0 first. The earlier exploratory code, outcomes and rankings are not fit inputs.
 
 | Scenario | Truth | Central 90% league-figure gate |
 | --- | --- | --- |
@@ -684,7 +684,7 @@ Before the independent gate run, check the new gradient on synthetic development
 
 **Development screen result, 22 December 2026.** All eight preregistered cases passed. The largest adjacent-gradient difference was `0.002326` at the zero start and `0.004667` at the fitted mode; the largest fitted-mode `h = 0.00625` gradient norm was `0.139498`. This result clears only the development screen and does not establish that any formal S0 gate passes.
 
-The amended gate run uses the independent seed root `2026122232` and reruns all 300 S0 worlds from scratch. It does not retry selected worlds from the failed attempt. Run S2 and S3 only if this complete amended S0 run passes every registered gate. Real held-out outcomes remain unopened.
+The amended gate run uses the independent seed root `2026122232` and reruns all 300 S0 worlds from scratch. It does not retry selected worlds from the failed attempt. Run S2 and S3 only if this complete amended S0 run passes every registered gate. These are synthetic runs and do not use real target outcomes; earlier U and C forecast evaluations are documented separately in this file.
 
 As a separate data-boundary guard, the S0 builder loads and verifies only the historical freeze; it does not parse the target roster or schedule. The registered target-manifest hash remains metadata only and is labelled accordingly in `run.json`. The synthetic network remains the same 19,370 main-phase historical fixtures and membership through 2024. This guard does not alter the estimand or any gate.
 
@@ -704,6 +704,8 @@ Keep every sixth post-warmup draw within each chain, giving 2,000 draws total fo
 - The raw-scale effective sample size of each of the six rank quantities on the balanced 1,000-candidate rank subset must be at least 630, before dropping the final candidate. This is an MCMC diagnostic threshold, not proof that the 999 rank draws are independent.
 
 Report tree-depth saturation and energy Bayesian fraction of missing information for every chain. They are diagnostics, not additional pass thresholds. Count every fit failure as uncovered under the existing 1% failure gate. Do not remove a failed chain, replace a world, selectively retry worlds, or tune the sampler after inspecting formal rank results. The six randomized-rank KS tests, coverage bounds, false-claim rule, and all other S0 gates remain unchanged.
+
+In `summary.json`, the `nuts_diagnostics` rollup is explicitly for successful worlds only; `failed_worlds` retains diagnostics available from failed fits. A diagnostic absent from a failed-world record was not available, not zero.
 
 **Synthetic development screen, before the gate run.** First test the exact prior transform, the actual NumPyro model log density, and its automatic gradient against the existing sparse prior and centered finite differences on small synthetic networks. Then run the full registered NUTS configuration on eight fixed full-network S0 synthetic worlds, IDs 0 through 7, using development seed root `2026122234`. Check all chain diagnostics, the rank-subset ESS bound, and per-world runtime. These are development checks only and cannot clear an S0 gate. If any development check fails, make and review another amendment before the formal run.
 
@@ -726,7 +728,9 @@ JAX_PLATFORM_NAME=cpu JAX_ENABLE_X64=true OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS
 
 **Reference result and calibrated ESS amendment.** The saved no-fit result reports 67,770 failures among 100,000 independent arrays at threshold 900, with a one-sided 95% upper bound of 0.680132. The preregistered rule selected threshold 630: 457 failures and an upper bound of 0.004937, below the 0.005 risk budget. Apply 630 to the rank-subset ESS fit-failure check. Keep the 999-rank protocol, the current 3,000 post-warmup transitions per chain, every-sixth-draw retention, target, warmup, seeds, and every other diagnostic or model gate unchanged. This calibrates only finite-sample variability of the raw ESS estimator under the registered independent-normal reference; it is not evidence that NUTS chains are independent. Rerun all eight fixed development worlds from scratch in `.pilot-local/europe-history/registered-nuts-20261224/development-calibrated-ess/`. Do not start formal S0 unless this screen passes and the same reviewer approves it.
 
-**Calibrated development result.** All eight fixed worlds completed with zero fit failures. The minimum rank-subset ESS was 756.070, above the calibrated 630 cutoff; maximum split R-hat was 1.002675, minimum bulk ESS 2,033.084, and minimum tail ESS 4,105.392. There were zero divergences and zero maximum-tree-depth hits. The minimum of the six development rank KS p-values was 0.071824, above `0.05/6`. The saved rows and KS values were independently recomputed and matched the summary. This is a development-only sampler check, not evidence for the formal 300-world coverage or rank gates. Its coverage summaries at eight worlds do not clear any formal gate. The same reviewer must confirm these saved results before the formal S0 run.
+The 0.005 reference-array risk budget is not a 0.005 risk for the complete 300-world gate. If independent world failures occurred at the saved one-sided upper bound of 0.004936698, the exact binomial probability of more than three failures would be about 0.06282. This is an illustrative run-level risk calculation, not an estimate of NUTS failure probability, and it does not change the registered per-world threshold or formal gate.
+
+**Calibrated development result.** All eight fixed worlds completed with zero fit failures. The minimum rank-subset ESS was 756.070, above the calibrated 630 cutoff; maximum split R-hat was 1.002674, minimum bulk ESS 2,033.084, and minimum tail ESS 4,105.392. There were zero divergences and zero maximum-tree-depth hits. The minimum of the six development rank KS p-values was 0.071824, above `0.05/6`. The saved rows and KS values were independently recomputed and matched the summary. This is a development-only sampler check, not evidence for the formal 300-world coverage or rank gates. Its coverage summaries at eight worlds do not clear any formal gate. GPT-6.2 Sol high independently checked `run.json`, all eight rows, and `summary.json`, and authorized formal S0 on 24 December 2026; the review ran no fit.
 
 Command used for the completed calibrated development screen:
 
@@ -744,7 +748,13 @@ JAX_PLATFORM_NAME=gpu JAX_ENABLE_X64=true OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS
   python -m model.simulate S0 .pilot-local/europe-history/registered-nuts-20261224/development-rank-ess --development
 ```
 
-**Formal rerun.** Reserve seed root `2026122233`, distinct from the original `2026122231`, amended BFGS `2026122232`, and development `2026122234` roots. For each world use `SeedSequence([seed_root, scenario_id, world_id, int(smoke)]).spawn(3)` for truth, fit, and randomized-rank streams. Spawn four chain streams in order from the fit stream. Each chain stream spawns separate initialization and NUTS-key streams; initialize with `default_rng` on the first and convert one `uint32` from `generate_state` to `jax.random.PRNGKey` for the second. Rerun all 300 S0 worlds from scratch. Preserve prior attempts. S2 and S3 remain blocked unless this complete run passes every S0 gate. Real held-out outcomes remain unopened.
+**Formal rerun.** Reserve seed root `2026122233`, distinct from the original `2026122231`, amended BFGS `2026122232`, and development `2026122234` roots. For each world use `SeedSequence([seed_root, scenario_id, world_id, int(smoke)]).spawn(3)` for truth, fit, and randomized-rank streams. Spawn four chain streams in order from the fit stream. Each chain stream spawns separate initialization and NUTS-key streams; initialize with `default_rng` on the first and convert one `uint32` from `generate_state` to `jax.random.PRNGKey` for the second. Record the source commit, whether the working tree is clean, Python version, worker count, and `spawn` process start method in `run.json`. Rerun all 300 S0 worlds from scratch. Preserve prior attempts. S2 and S3 remain blocked unless this complete run passes every S0 gate. These synthetic runs do not use real target outcomes; earlier U and C forecast evaluations are documented separately in this file.
+
+**Infrastructure interruption, 24 December 2026.** The server daemon stopped the formal S0 process after worlds 0 through 6 were saved in `.pilot-local/europe-history/registered-nuts-20261224/S0/`. The seven rows contain no fit errors, but `summary.json` was not produced and no formal gate was evaluated. The process started from commit `f058f51` with a clean working tree. Preserve this partial attempt as-is; it cannot clear a gate or supply rows to a later run. S2 and S3 remain blocked.
+
+**Restart amendment, before another formal fit.** Preserve the interrupted directory above and start all 300 worlds from scratch with the same registered seed root `2026122233` in `.pilot-local/europe-history/registered-nuts-20261224/S0-restart-01/`. Recompute worlds 0 through 299; do not import, reuse, or selectively retry any of the seven saved rows. This is an infrastructure restart, not a sampler or model failure, and it changes no target, seed, sampler setting, or gate. The two attempts remain separate because the observed GPU NUTS diagnostics need not reproduce bit for bit. The same reviewer must approve this operational amendment before the restart.
+
+Repeated development runs with the same seed and sampler settings produced different NUTS diagnostics. JAX random functions are deterministic for a given key, but the full GPU NUTS outputs differed; the source of the observed differences has not been isolated. Preserve each attempt separately and do not combine rows across attempts.
 
 ### Checks before publication
 
@@ -759,7 +769,14 @@ The numerical simulation and placement checks come first. The forecast runner an
 ```sh
 JAX_PLATFORM_NAME=gpu JAX_ENABLE_X64=true OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
   uv run --with-requirements requirements-nuts.txt --python 3.13 \
-  python -m model.simulate S0 .pilot-local/europe-history/registered-nuts-20261224/S0
+  python -m model.simulate S0 .pilot-local/europe-history/registered-nuts-20261224/S0-restart-01
 ```
 
-Repeat with `S2` and `S3` only if the complete S0 run clears every gate. The NUTS fallback uses the pinned JAX CUDA and NumPyro environment and writes synthetic diagnostics only.
+Before creating output, a formal run checks the executing checkout has a clean source tree, the pinned Python and CUDA 12 JAX packages are installed, and the live JAX backend is GPU with float64 enabled. Formal S0 requires one worker, and all process-pool workers use the `spawn` start method so they do not fork the initialized JAX runtime. The CLI requires `--s0-run <directory>` for a formal S2 or S3 run. It validates the referenced S0 solver, software, seed, inputs, source revision, and divisions. It requires all 300 ordered world IDs, checks each successful row against the registered NUTS diagnostics, reconciles row failures with the saved summary, permits no more than three failures, and recomputes the coverage, false-claim, and randomized-rank gates from the rows. Repeat with `S2` and `S3` only if the complete S0 run clears every gate:
+
+```sh
+python -m model.simulate S2 <new-s2-output-directory> --s0-run <passing-s0-run-directory>
+python -m model.simulate S3 <new-s3-output-directory> --s0-run <passing-s0-run-directory>
+```
+
+The NUTS fallback uses the pinned JAX CUDA and NumPyro environment and writes synthetic diagnostics only.

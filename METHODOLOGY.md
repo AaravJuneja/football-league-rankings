@@ -81,7 +81,7 @@ The first league-effect model was deliberately simple: one strength per club per
 | **Spread within each league** | A shared spread distorts the top and bottom of unusually even or uneven leagues, and so the thirds. | A separate spread for each league, pulled toward the average where data are thin. |
 | **Goals, attack, defence, and scoring pace** | Goals carry more information than results. A high-scoring league is not a stronger one. | Separate attack and defence, with league scoring pace as its own term. Compare with the results-only version on the same matches. |
 | **Home advantage** | It differs by league and season, and fell in some leagues when grounds were closed. | By league and season, partly pooled; a separate term for international matches; none at neutral grounds; closed-door and relocated matches flagged. |
-| **Promotion and relegation** | A careless rule slowly inflates or deflates a league. | The club keeps its rating with a wider range. Check that moves between divisions create no drift in league levels. |
+| **Promotion and relegation** | A careless rule slowly inflates or deflates a league. | Model a mover relative to the destination division's prior level, with transition uncertainty; give new entrants a separate prior. Check that moves create no drift in league levels. |
 | **Two-leg ties** | A side protecting a lead plays differently. | Score every leg at 90 minutes and record the aggregate score before the second leg. Then test a term for it. |
 
 **Test one at a time, after the core model works.**
@@ -107,7 +107,7 @@ The lead calculation, provisional until evaluated:
 2. **Expected result.** For each club, calculate the expected share of points at 90 minutes against every other club in the pool, once at home and once away, using the same cross-border home advantage for all. A win counts 1, a draw 0.5, and a loss 0. Distribute the weight of a club's own league across its other clubs, leaving the weights of the other leagues intact. After averaging all club figures, the own-league component is exactly 0.5.
 3. **League figure.** Average over all clubs in the league, equally weighted. For the thirds and median, sort each draw by the same club figures and put any remainder in the middle third. The [whole-roster calculation](model/summary.py) works from strength draws; it does not decide which comparisons to publish.
 4. **Two leagues directly.** Average the expected result over every pairing between their clubs, home and away. This is the figure for the later league-versus-league view.
-5. **Ranges.** Repeat the calculation for each draw from the model's distribution. Show the central 90% as the range for strength and for rank. Say one league is stronger than another only when it comes out ahead in at least 95% of draws; otherwise say the evidence does not separate them.
+5. **Ranges.** Repeat the calculation for each draw from the model's distribution. Show the central 90% as the range for strength and for rank. Say one league is stronger than another only when it comes out ahead in at least 95.5% of draws; otherwise say the evidence does not separate them.
 
 Report the plain average of club ratings as a check. If the two disagree on order, a few very strong or weak clubs are probably driving the result, and the page should say so. Because the pool changes between seasons, use a fixed set of leagues for any history chart.
 

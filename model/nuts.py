@@ -467,33 +467,49 @@ class JointPosterior:
                     extra_fields=tuple(fields),
                 )
             except Exception as error:
+                diagnostics = self._sampling_diagnostics(fields, warmup, draws_per_chain)
+                diagnostics.update(completed_chains=len(chains), failed_chain=len(chains))
                 raise NUTSFitError(
                     f'NUTS chain {len(chains)} failed: {error}',
-                    self._sampling_diagnostics(fields, warmup, draws_per_chain),
+                    diagnostics,
                 ) from error
-            sample_dict = sampler.get_samples()
-            coordinates = np.asarray(sample_dict['coordinates'])
-            innovations = np.asarray(sample_dict['innovations'])
-            samples = np.concatenate((coordinates, innovations), axis=1)
-            extra = sampler.get_extra_fields()
-            for name in fields:
-                fields[name].append(np.asarray(extra[name]))
+            try:
+                extra = sampler.get_extra_fields()
+                chain_fields = {name: np.asarray(extra[name]) for name in fields}
+                for name, values in chain_fields.items():
+                    fields[name].append(values)
+                sample_dict = sampler.get_samples()
+                coordinates = np.asarray(sample_dict['coordinates'])
+                innovations = np.asarray(sample_dict['innovations'])
+                samples = np.concatenate((coordinates, innovations), axis=1)
+            except Exception as error:
+                diagnostics = self._sampling_diagnostics(fields, warmup, draws_per_chain)
+                diagnostics.update(completed_chains=len(chains), failed_chain=len(chains))
+                raise NUTSFitError(
+                    f'NUTS chain {len(chains)} result extraction failed: {error}', diagnostics,
+                ) from error
             if samples.shape != (draws_per_chain, position_count) or not np.isfinite(samples).all():
+                diagnostics = self._sampling_diagnostics(fields, warmup, draws_per_chain)
+                diagnostics.update(completed_chains=len(chains), failed_chain=len(chains))
                 raise NUTSFitError(
                     'NUTS returned an incomplete or nonfinite chain',
-                    self._sampling_diagnostics(fields, warmup, draws_per_chain),
+                    diagnostics,
                 )
             chains.append(samples)
 
-        positions = np.stack(chains)
-        coordinates = positions[:, :, :5]
-        innovations = positions[:, :, 5:]
-        flat_states = np.asarray(self._decode_many(
-            self.jnp.asarray(coordinates.reshape(-1, 5)),
-            self.jnp.asarray(innovations.reshape(-1, self.state_count)),
-        ))
-        chain_states = flat_states.reshape(NUTS_CHAINS, draws_per_chain, self.state_count)
         diagnostics = self._sampling_diagnostics(fields, warmup, draws_per_chain)
+        diagnostics.update(completed_chains=len(chains), failed_chain=None)
+        try:
+            positions = np.stack(chains)
+            coordinates = positions[:, :, :5]
+            innovations = positions[:, :, 5:]
+            flat_states = np.asarray(self._decode_many(
+                self.jnp.asarray(coordinates.reshape(-1, 5)),
+                self.jnp.asarray(innovations.reshape(-1, self.state_count)),
+            ))
+            chain_states = flat_states.reshape(NUTS_CHAINS, draws_per_chain, self.state_count)
+        except Exception as error:
+            raise NUTSFitError(f'NUTS state reconstruction failed: {error}', diagnostics) from error
         if diagnostics['divergences']:
             raise NUTSFitError(
                 f'NUTS had {diagnostics["divergences"]} post-warmup divergent transitions',
