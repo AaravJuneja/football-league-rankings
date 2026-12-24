@@ -1,4 +1,4 @@
-"""Exact joint-posterior NUTS sampler for the registered synthetic checks."""
+"""Exact joint-posterior HMC sampler for the registered synthetic checks."""
 
 import os
 
@@ -6,35 +6,58 @@ os.environ.setdefault('JAX_PLATFORM_NAME', 'gpu')
 os.environ.setdefault('JAX_ENABLE_X64', 'true')
 
 from dataclasses import dataclass
+from typing import NamedTuple
 
 import numpy as np
+from scipy.linalg import cho_solve, cholesky
+
+from model.strength import conditional_fit, fit_hyperparameters
 
 
-NUTS_CHAINS = 4
-NUTS_WARMUP = 1500
-NUTS_DRAWS_PER_CHAIN = 3000
-NUTS_KEEP_EVERY = 6
-NUTS_TARGET_ACCEPT = 0.90
-NUTS_MAX_TREE_DEPTH = 12
-NUTS_RANK_SUBSET_ESS_MIN = 630
-NUTS_RHAT_MAX = 1.01
-NUTS_BULK_ESS_MIN = 400
-NUTS_TAIL_ESS_MIN = 400
+CHAINS = 4
+WARMUP = 200
+DRAWS_PER_CHAIN = 2000
+KEEP_EVERY = 4
+TARGET_ACCEPT = 0.85
+TRAJECTORY_LENGTH = 2.4
+TRAJECTORY_JITTER = 0.4
+INITIAL_STEP_SIZE = 0.25
+MAX_LEAPFROG_STEPS = 256
+MAP_CURVATURE_STEP = 0.15
+MAP_CURVATURE_FLOOR = 0.5
+MAP_NODE_DISTANCE = 1.2
+MAP_TAPER = 2.0
+RANK_SUBSET_ESS_MIN = 500
+RHAT_MAX = 1.01
+BULK_ESS_MIN = 400
+TAIL_ESS_MIN = 400
 SMOKE_WARMUP = 50
 SMOKE_DRAWS_PER_CHAIN = 64
 
 
-class NUTSFitError(RuntimeError):
+class SamplerFitError(RuntimeError):
     def __init__(self, message, diagnostics=None):
         super().__init__(message)
         self.diagnostics = {} if diagnostics is None else diagnostics
 
 
 @dataclass(frozen=True, slots=True)
-class NUTSResult:
+class SampleResult:
     chain_states: np.ndarray
     chain_coordinates: np.ndarray
     diagnostics: dict
+
+
+class TransportMap(NamedTuple):
+    """Hyperparameters h = center + axes g; innovations z = m(g) + exp(s(g)) * (factor v)."""
+
+    center: np.ndarray
+    axes: np.ndarray
+    mean: np.ndarray
+    mean_linear: np.ndarray
+    mean_quadratic: np.ndarray
+    log_scale_linear: np.ndarray
+    factor: np.ndarray
 
 
 class JointPosterior:
@@ -46,11 +69,11 @@ class JointPosterior:
             import jax.numpy as jnp
             from jax import lax
         except ImportError as error:
-            raise RuntimeError('The NUTS runner requires the pinned JAX and NumPyro environment') from error
+            raise RuntimeError('The sampler requires the pinned JAX and NumPyro environment') from error
 
         jax.config.update('jax_enable_x64', True)
         if jax.default_backend() != 'gpu':
-            raise RuntimeError('The registered NUTS runner requires the CUDA-enabled JAX GPU backend')
+            raise RuntimeError('The registered sampler requires the CUDA-enabled JAX GPU backend')
         self.jax = jax
         self.jnp = jnp
         self.network = network
@@ -187,6 +210,13 @@ class JointPosterior:
         self._log_likelihood_one = log_likelihood_one
         self._log_likelihood_many = jax.jit(jax.vmap(log_likelihood_one, in_axes=(0, None)))
         self._potential = jax.jit(lambda position, outcomes: -log_joint(position, outcomes))
+        self._runners = {}
+
+        def untransport_one(position, transport):
+            coordinates, innovations, _ = self.transport(position, transport)
+            return coordinates, decode_one(coordinates, innovations)
+
+        self._untransport_many = jax.jit(jax.vmap(untransport_one, in_axes=(0, None)))
 
     def _numpyro_model(self, outcomes):
         import numpyro
@@ -254,34 +284,26 @@ class JointPosterior:
         result = float(value)
         return result if np.isfinite(result) else None
 
-    def _sampling_diagnostics(self, fields, warmup, draws_per_chain):
-        depth_hits = []
+    def _sampling_diagnostics(self, fields, step_sizes, warmup, draws_per_chain):
         energy_bfmi = []
-        accept_probs = []
-        divergences = 0
-        for chain_index in range(len(fields['diverging'])):
-            diverging = np.asarray(fields['diverging'][chain_index], dtype=bool)
-            steps = np.asarray(fields['num_steps'][chain_index], dtype=float)
-            energy = np.asarray(fields['energy'][chain_index], dtype=float)
-            accept = np.asarray(fields['accept_prob'][chain_index], dtype=float)
-            divergences += int(diverging.sum())
-            depth_hits.append(int((steps >= (2**NUTS_MAX_TREE_DEPTH - 1)).sum()))
+        for energy in np.asarray(fields['energy'], dtype=float):
             if energy.size >= 2 and np.isfinite(energy).all() and np.var(energy) > 0:
                 energy_bfmi.append(self._finite_float(np.mean(np.diff(energy) ** 2) / np.var(energy)))
             else:
                 energy_bfmi.append(None)
-            accept_probs.extend(accept[np.isfinite(accept)].tolist())
+        accept = np.asarray(fields['accept_prob'], dtype=float)
+        accept = accept[np.isfinite(accept)]
         return {
-            'divergences': divergences,
-            'max_tree_depth_hits': sum(depth_hits),
-            'max_tree_depth_hits_by_chain': depth_hits,
-            'mean_accept_prob': self._finite_float(np.mean(accept_probs)) if accept_probs else None,
+            'divergences': int(np.asarray(fields['diverging'], dtype=bool).sum()),
+            'mean_leapfrog_steps': self._finite_float(np.mean(fields['num_steps'])),
+            'step_sizes': [self._finite_float(value) for value in step_sizes],
+            'mean_accept_prob': self._finite_float(np.mean(accept)) if accept.size else None,
             'energy_bfmi': energy_bfmi,
             'backend': self.jax.default_backend(),
             'devices': [str(device) for device in self.jax.devices()],
             'warmup_per_chain': warmup,
             'draws_per_chain': draws_per_chain,
-            'keep_every': NUTS_KEEP_EVERY,
+            'keep_every': KEEP_EVERY,
         }
 
     @staticmethod
@@ -416,105 +438,154 @@ class JointPosterior:
             parent_gap_matrix,
         )
 
-    def sample(self, outcomes, chain_sequences, *, smoke=False):
-        """Draw four independent chains from the exact joint posterior."""
-        try:
-            from numpyro.infer import MCMC, NUTS
-        except ImportError as error:
-            raise RuntimeError('The NUTS runner requires the pinned NumPyro environment') from error
+    def _innovation_approximation(self, outcomes, coordinates, start):
+        """Conditional Laplace mean and covariance of the sampled innovations."""
+        fit = conditional_fit(self.network, outcomes, coordinates, start)
+        matrix, mean, scale = self.network.prior(coordinates)
+        innovations = (matrix @ fit.mode - mean) / scale
+        jacobian = matrix.toarray() / scale[:, None]
+        thresholds = self.threshold_indices
+        innovations[thresholds] = np.log(fit.mode[thresholds])
+        jacobian[thresholds] = 0
+        jacobian[thresholds, thresholds] = 1 / fit.mode[thresholds]
+        covariance = jacobian @ cho_solve((fit.factor, True), jacobian.T, check_finite=False)
+        return fit.mode, innovations, covariance
 
-        warmup = SMOKE_WARMUP if smoke else NUTS_WARMUP
-        draws_per_chain = SMOKE_DRAWS_PER_CHAIN if smoke else NUTS_DRAWS_PER_CHAIN
-        if len(chain_sequences) != NUTS_CHAINS:
-            raise ValueError(f'Expected {NUTS_CHAINS} independent NUTS chain seeds')
-        outcome_array = self.jnp.asarray(outcomes, dtype=self.jnp.int32)
+    def transport_map(self, outcomes):
+        """Fit the fixed change of variables before sampling; it does not alter the target."""
+        optimum, objective, _, current_warm_start = fit_hyperparameters(self.network, outcomes)
+        center = optimum.x
+        dimensions = len(center)
+        offsets = np.eye(dimensions) * MAP_CURVATURE_STEP
+        center_value = objective(center)
+        plus = [objective(center + offset) for offset in offsets]
+        minus = [objective(center - offset) for offset in offsets]
+        curvature = np.diag((np.add(plus, minus) - 2 * center_value) / MAP_CURVATURE_STEP**2)
+        for index in range(dimensions):
+            for other in range(index):
+                both = objective(center + offsets[index] + offsets[other])
+                derivative = (both - plus[index] - plus[other] + center_value) / MAP_CURVATURE_STEP**2
+                curvature[index, other] = curvature[other, index] = derivative
+        eigenvalues, vectors = np.linalg.eigh(curvature)
+        axes = vectors / np.sqrt(np.maximum(eigenvalues, MAP_CURVATURE_FLOOR))
+
+        mode, mean, covariance = self._innovation_approximation(outcomes, center, current_warm_start())
+        mean_linear, mean_quadratic, log_scale_linear = (np.zeros((self.state_count, dimensions)) for _ in range(3))
+        distance = MAP_NODE_DISTANCE
+        for index in range(dimensions):
+            _, mean_plus, covariance_plus = self._innovation_approximation(
+                outcomes, center + distance * axes[:, index], mode)
+            _, mean_minus, covariance_minus = self._innovation_approximation(
+                outcomes, center - distance * axes[:, index], mode)
+            mean_linear[:, index] = (mean_plus - mean_minus) / (2 * distance)
+            mean_quadratic[:, index] = (mean_plus + mean_minus - 2 * mean) / (2 * distance**2)
+            log_scale_linear[:, index] = (
+                np.log(np.diag(covariance_plus)) - np.log(np.diag(covariance_minus))
+            ) / (4 * distance)
+        return TransportMap(
+            center, axes, mean, mean_linear, mean_quadratic, log_scale_linear, cholesky(covariance, lower=True),
+        )
+
+    def transport(self, position, transport):
+        """Return coordinates, innovations and the log-determinant, up to a constant, of the map."""
+        base, noise = position[:5], position[5:]
+        # Both terms match the fitted quadratic map near zero and grow more slowly beyond the fitted nodes.
+        curved = 2 * MAP_TAPER**2 * (self.jnp.sqrt(1 + (base / MAP_TAPER) ** 2) - 1)
+        log_scale = transport.log_scale_linear @ (MAP_TAPER * self.jnp.tanh(base / MAP_TAPER))
+        coordinates = transport.center + transport.axes @ base
+        innovations = (
+            transport.mean + transport.mean_linear @ base + transport.mean_quadratic @ curved
+            + self.jnp.exp(log_scale) * (transport.factor @ noise)
+        )
+        return coordinates, innovations, self.jnp.sum(log_scale)
+
+    def transport_potential(self, position, transport, outcomes):
+        coordinates, innovations, log_determinant = self.transport(position, transport)
+        return self._potential(self.jnp.concatenate((coordinates, innovations)), outcomes) - log_determinant
+
+    def _chain_runner(self, warmup, draws_per_chain):
+        if (warmup, draws_per_chain) in self._runners:
+            return self._runners[warmup, draws_per_chain]
+        from numpyro.infer.hmc import hmc
+
+        def run_chain(key, initial, lengths, transport, outcomes):
+            initialize, kernel = hmc(
+                potential_fn_gen=lambda transport, outcomes: (
+                    lambda position: self.transport_potential(position, transport, outcomes)
+                ),
+                algo='HMC',
+            )
+            arguments = (transport, outcomes)
+            state = initialize(
+                initial, warmup, step_size=INITIAL_STEP_SIZE, trajectory_length=TRAJECTORY_LENGTH,
+                adapt_mass_matrix=False, target_accept_prob=TARGET_ACCEPT, model_args=arguments, rng_key=key,
+            )
+
+            def advance(state, length):
+                # The cap bounds a badly adapted chain; sample() fails any fit whose draws could reach it.
+                length = self.jnp.minimum(length, (MAX_LEAPFROG_STEPS - 1) * state.adapt_state.step_size)
+                return kernel(state._replace(trajectory_length=length), model_args=arguments)
+
+            def warm(state, length):
+                return advance(state, length), None
+
+            def draw(state, length):
+                state = advance(state, length)
+                return state, (state.z, {
+                    'diverging': state.diverging, 'num_steps': state.num_steps,
+                    'accept_prob': state.accept_prob, 'energy': state.energy,
+                })
+
+            state, _ = self.jax.lax.scan(warm, state, lengths[:warmup])
+            state, (positions, fields) = self.jax.lax.scan(draw, state, lengths[warmup:])
+            return positions, fields, state.adapt_state.step_size
+
+        runner = self.jax.jit(self.jax.vmap(run_chain, in_axes=(0, 0, None, None, None)))
+        self._runners[warmup, draws_per_chain] = runner
+        return runner
+
+    def sample(self, outcomes, fit_sequence, *, smoke=False):
+        """Draw four chains from the exact joint posterior in transported coordinates."""
+        warmup = SMOKE_WARMUP if smoke else WARMUP
+        draws_per_chain = SMOKE_DRAWS_PER_CHAIN if smoke else DRAWS_PER_CHAIN
+        *chain_sequences, length_sequence = fit_sequence.spawn(CHAINS + 1)
         position_count = 5 + self.state_count
-        chains = []
-        fields = {name: [] for name in ('diverging', 'num_steps', 'accept_prob', 'energy')}
-        threshold_positions = 5 + self.threshold_indices
-
+        initial, keys = [], []
         for chain_sequence in chain_sequences:
-            init_sequence, nuts_sequence = chain_sequence.spawn(2)
-            init_rng = np.random.default_rng(init_sequence)
-            initial = init_rng.normal(0.0, 0.1, size=position_count)
-            initial[threshold_positions] = np.log(0.55) + init_rng.normal(0.0, 0.1, size=len(threshold_positions))
-            key_seed = int(nuts_sequence.generate_state(1, dtype=np.uint32)[0])
-            nuts_key = self.jax.random.PRNGKey(key_seed)
-            kernel = NUTS(
-                model=self._numpyro_model,
-                adapt_step_size=True,
-                adapt_mass_matrix=True,
-                dense_mass=False,
-                target_accept_prob=NUTS_TARGET_ACCEPT,
-                max_tree_depth=NUTS_MAX_TREE_DEPTH,
-            )
-            sampler = MCMC(
-                kernel,
-                num_warmup=warmup,
-                num_samples=draws_per_chain,
-                num_chains=1,
-                chain_method='sequential',
-                progress_bar=False,
-            )
-            try:
-                sampler.run(
-                    nuts_key,
-                    outcome_array,
-                    init_params={
-                        'coordinates': self.jnp.asarray(initial[:5]),
-                        'innovations': self.jnp.asarray(initial[5:]),
-                    },
-                    extra_fields=tuple(fields),
-                )
-            except Exception as error:
-                diagnostics = self._sampling_diagnostics(fields, warmup, draws_per_chain)
-                diagnostics.update(completed_chains=len(chains), failed_chain=len(chains))
-                raise NUTSFitError(
-                    f'NUTS chain {len(chains)} failed: {error}',
-                    diagnostics,
-                ) from error
-            try:
-                extra = sampler.get_extra_fields()
-                chain_fields = {name: np.asarray(extra[name]) for name in fields}
-                for name, values in chain_fields.items():
-                    fields[name].append(values)
-                sample_dict = sampler.get_samples()
-                coordinates = np.asarray(sample_dict['coordinates'])
-                innovations = np.asarray(sample_dict['innovations'])
-                samples = np.concatenate((coordinates, innovations), axis=1)
-            except Exception as error:
-                diagnostics = self._sampling_diagnostics(fields, warmup, draws_per_chain)
-                diagnostics.update(completed_chains=len(chains), failed_chain=len(chains))
-                raise NUTSFitError(
-                    f'NUTS chain {len(chains)} result extraction failed: {error}', diagnostics,
-                ) from error
-            if samples.shape != (draws_per_chain, position_count) or not np.isfinite(samples).all():
-                diagnostics = self._sampling_diagnostics(fields, warmup, draws_per_chain)
-                diagnostics.update(completed_chains=len(chains), failed_chain=len(chains))
-                raise NUTSFitError(
-                    'NUTS returned an incomplete or nonfinite chain',
-                    diagnostics,
-                )
-            chains.append(samples)
-
-        diagnostics = self._sampling_diagnostics(fields, warmup, draws_per_chain)
-        diagnostics.update(completed_chains=len(chains), failed_chain=None)
+            init_sequence, key_sequence = chain_sequence.spawn(2)
+            initial.append(np.random.default_rng(init_sequence).standard_normal(position_count))
+            keys.append(self.jax.random.PRNGKey(int(key_sequence.generate_state(1, dtype=np.uint32)[0])))
+        # Lengths are drawn without looking at any chain, so sharing them keeps every kernel valid.
+        lengths = TRAJECTORY_LENGTH * np.random.default_rng(length_sequence).uniform(
+            1 - TRAJECTORY_JITTER, 1 + TRAJECTORY_JITTER, warmup + draws_per_chain,
+        )
         try:
-            positions = np.stack(chains)
-            coordinates = positions[:, :, :5]
-            innovations = positions[:, :, 5:]
-            flat_states = np.asarray(self._decode_many(
-                self.jnp.asarray(coordinates.reshape(-1, 5)),
-                self.jnp.asarray(innovations.reshape(-1, self.state_count)),
-            ))
-            chain_states = flat_states.reshape(NUTS_CHAINS, draws_per_chain, self.state_count)
-        except Exception as error:
-            raise NUTSFitError(f'NUTS state reconstruction failed: {error}', diagnostics) from error
+            transport = self.transport_map(np.asarray(outcomes))
+        except (RuntimeError, ValueError, np.linalg.LinAlgError) as error:
+            raise SamplerFitError(f'Transport map failed: {error}') from error
+        if not all(np.isfinite(values).all() for values in transport):
+            raise SamplerFitError('Transport map failed: nonfinite values')
+        transport = TransportMap(*map(self.jnp.asarray, transport))
+        positions, fields, step_sizes = self.jax.device_get(self._chain_runner(warmup, draws_per_chain)(
+            self.jnp.stack(keys), self.jnp.asarray(np.stack(initial)), self.jnp.asarray(lengths),
+            transport, self.jnp.asarray(outcomes, dtype=self.jnp.int32),
+        ))
+
+        diagnostics = self._sampling_diagnostics(fields, step_sizes, warmup, draws_per_chain)
+        if positions.shape != (CHAINS, draws_per_chain, position_count) or not np.isfinite(positions).all():
+            raise SamplerFitError('The sampler returned an incomplete or nonfinite chain', diagnostics)
+        if not lengths.max() < (MAX_LEAPFROG_STEPS - 1) * np.min(step_sizes):
+            raise SamplerFitError(f'An adapted step size needs more than {MAX_LEAPFROG_STEPS} leapfrog steps', diagnostics)
         if diagnostics['divergences']:
-            raise NUTSFitError(
-                f'NUTS had {diagnostics["divergences"]} post-warmup divergent transitions',
-                diagnostics,
+            raise SamplerFitError(
+                f'The sampler had {diagnostics["divergences"]} post-warmup divergent transitions', diagnostics,
             )
+        chain_coordinates, chain_states = [], []
+        for chain in positions:
+            coordinates, states = self._untransport_many(self.jnp.asarray(chain), transport)
+            chain_coordinates.append(np.asarray(coordinates))
+            chain_states.append(np.asarray(states))
+        chain_coordinates, chain_states = np.stack(chain_coordinates), np.stack(chain_states)
         if not np.isfinite(chain_states).all():
-            raise NUTSFitError('NUTS returned nonfinite decoded states', diagnostics)
-        return NUTSResult(chain_states, coordinates, diagnostics)
+            raise SamplerFitError('The sampler returned nonfinite decoded states', diagnostics)
+        return SampleResult(chain_states, chain_coordinates, diagnostics)

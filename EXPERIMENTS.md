@@ -659,7 +659,7 @@ The release figure averages each 2024/25 roster over a common league-balanced po
 
 ### Known-answer checks
 
-[Simulation code](model/simulate.py) runs 300 worlds per scenario. The registered NUTS engine draws from the exact joint posterior and retains 2,000 posterior draws per world; S0 randomized ranks use 999 draws. Seed root `2026122233` is independent of the earlier runs. The `--smoke` mode uses a different stream and cannot clear a gate. Run S0 first. The earlier exploratory code, outcomes and rankings are not fit inputs.
+[Simulation code](model/simulate.py) runs 300 worlds per scenario. The [registered HMC engine](#s0-hmc-amendment-25-december-2026) draws from the exact joint posterior and retains 2,000 posterior draws per world; S0 randomized ranks use 999 draws. Seed root `2026122501` is independent of the earlier runs. The `--smoke` mode uses a different stream and cannot clear a gate. Run S0 first. The earlier exploratory code, outcomes and rankings are not fit inputs.
 
 | Scenario | Truth | Central 90% league-figure gate |
 | --- | --- | --- |
@@ -756,6 +756,30 @@ JAX_PLATFORM_NAME=gpu JAX_ENABLE_X64=true OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS
 
 Repeated development runs with the same seed and sampler settings produced different NUTS diagnostics. JAX random functions are deterministic for a given key, but the full GPU NUTS outputs differed; the source of the observed differences has not been isolated. Preserve each attempt separately and do not combine rows across attempts.
 
+### S0 HMC amendment, 25 December 2026
+
+**Reason.** The restarted NUTS run saved nine worlds at a mean of 1,222 seconds each, which projects to about 102 hours for S0 alone. It was interrupted, and is not being continued because of that cost. No formal gate was evaluated, and only its timing informed this amendment. Preserve `.pilot-local/europe-history/registered-nuts-20261224/S0/` and `S0-restart-01/` as they are. Neither may supply rows to another run. This amendment replaces the NUTS configuration and its restart rule. The model, priors, likelihood, simulation truth, league figures, 999 randomized ranks, and every S0, S2 and S3 gate stay unchanged. One sampler diagnostic changes: the rank-subset ESS cutoff, explained below. The R-hat, bulk ESS and tail ESS limits do not.
+
+**Target check.** An independent rebuild of the registered model table matched every prior term and all 19,370 match likelihoods in the code. The sampler draws from the same joint density as the NUTS fallback.
+
+**Coordinates.** Before sampling a world, fit a fixed, invertible map from its outcomes. Take the hyperparameter mode from the existing BFGS fit and scale the five axes by the curvature there. Compute the conditional Laplace mean and covariance of the innovations at the mode and at 1.2 units either side along each axis. The map shifts and rescales the innovations smoothly with the hyperparameters, and tapers its curved terms beyond about 2 units. Its log-determinant is included in the density, so an imperfect map affects speed and not the target. The earlier fallback excluded the BFGS mode and Laplace fits from the calculation. They are used here only to choose coordinates, never as posterior draws or weights.
+
+**Sampler.** Use HMC with four chains started from `N(0, 1)` in the new coordinates, 200 warmup and 2,000 retained transitions per chain. Adapt only the step size, with target acceptance 0.85 and an identity mass matrix. Draw each trajectory length from `U(0.6, 1.4) × 2.4`. The four chains share the lengths, which are drawn without reference to any chain. Cap every transition at 256 leapfrog steps so that a badly adapted chain cannot stall the run. The cap applies in warmup; a fit whose adapted step size could reach it afterwards is a fit failure. NUTS was dropped for cost: in these coordinates it reached 511 steps on development world 1, while a run capped at 15 steps gave similar effective sample sizes. That is consistent with the known problem of NUTS missing its stopping point when all directions have nearly equal scale, but the cause was not isolated.
+
+Keep every fourth draw, giving 2,000 for the figures. Every second kept draw gives 1,000 rank candidates, and the last is dropped. The exact settings are recorded in `run.json`.
+
+**Fit failures.** A failed map fit, a nonfinite chain, a reachable step cap, any divergence after warmup, or a missed R-hat or ESS bound counts as a fit failure under the existing 1% allowance. A fault reported by the JAX runtime at any stage, or a worker that dies, stops the run without recording that world. The world, stage and error go to `faults.jsonl`. After a memory fault, resume with `--workers 1`. If the same world faults three times with one worker, stop for review; do not skip it or record it as a pass or a failure.
+
+**Rank-subset ESS cutoff.** Lower it from 630 to 500 of the 1,000 candidates. The old cutoff was calibrated for one world, not for 300. These are plug-in estimates from 20,000 simulated worlds of six independent Gaussian AR(1) quantities, not estimates for the real chains. With no autocorrelation, 0.48% fell below 630, which gives a 5.8% chance of more than three failures in 300 from estimator noise alone. A lag-1 correlation of 0.02 raises that to 29%, and 0.05 raises it to 93%. At 500 the estimate is below 0.01% in all three cases, while a lag-1 correlation of 0.1 gives 3.6%. The development screen below had minima from 690 to 917, so it would pass either cutoff. This was decided after seeing the development rows and before any formal run under this amendment. The cutoff applies to raw values and does not bound the effective sample size of the ranks themselves.
+
+**Pause and resume.** Worlds have independent seeds, and each row is written to disk when it finishes. `--resume` continues at the first missing world. It keeps every saved row, including failures, and discards only a final line cut off during writing. Rows are saved in world order, so a world that finished while an earlier one was still running is unsaved and will be recomputed from its own seed after an interruption. It requires a clean source tree and refuses to continue if the `model/` tree, settings, inputs, or pinned software differ from the start of the run. Each resumption is logged in `resumptions.jsonl`. A saved world is never rerun. At most two worlds run at a time, which changes scheduling and not the calculation for a world.
+
+**Seeds.** Reserve seed root `2026122501` for formal S0, S2 and S3. Use `SeedSequence([seed_root, scenario_id, world_id, int(smoke)]).spawn(3)` for the truth, fit and rank streams. The fit stream spawns four chain streams and one trajectory-length stream; each chain stream spawns its initialization and key streams. Development keeps root `2026122234`.
+
+**Tuning evidence.** All tuning used development worlds. With trajectory length 2.4 and 2,000 draws, three worlds gave minimum bulk ESS of at least 2,111 and maximum R-hat of 1.0053. Longer trajectories cost more without raising the minimum ESS consistently. At target acceptance 0.70 without the taper, world 1 diverged once in each of two stress runs of 16,000 and 64,000 transitions. With the taper and target 0.85 it had no divergences in 64,000, and almost no transitions had acceptance below 0.05.
+
+**Development screen result.** All eight worlds passed in `.pilot-local/europe-history/registered-hmc-20261225/development/`, run at the 630 cutoff. There were no divergences; maximum R-hat was 1.0043, minimum bulk ESS 1,814, minimum tail ESS 2,557, and minimum rank-subset ESS 690. Rank positions were within 0.05 of the saved NUTS rows for the same worlds, and median half-widths within 3.4 points. The run was killed on purpose after two worlds and resumed at the third with no worker left behind. Worlds averaged 207 seconds with two running at once, which projects to about 8.6 hours for 300. The source tree was not yet committed and the step cap and fault handling were added afterwards, so repeat the screen from a clean commit before the formal run. This screen clears no formal gate.
+
 ### Checks before publication
 
 - **Starting influence:** perturb each first-season division mean by `±200` Elo-equivalent points. Check that no more than 25 points of the corresponding offset relative to the other eight divisions remain at the final season. A finite range from continuity alone does not place an isolated division; require direct cross-division links for each placed division and separately test removing all domestic cups.
@@ -764,19 +788,21 @@ Repeated development runs with the same seed and sampler settings produced diffe
 - **Removing links:** omit each division's most-linked club (all ties) and each UEFA competition across the window. For each division, divide the change in the relative roster mean by `sqrt(V_reduced − V_full)`, holding hyperparameters fixed at the full-fit mode. Investigate absolute shifts above 2 and withhold above 3; report the unscaled shifts and both ranges. An undefined normalization needs review, and removing all cups tests disconnection separately. Report refitted-hyperparameter and 2024/25 qualifying sensitivities alongside the main checks.
 - **Prospective confirmation:** begin only at a future cutoff and keep a timestamped, pre-kickoff forecast record. No earlier 2026/27 match or development origin can count toward confirmation.
 
-The numerical simulation and placement checks come first. The forecast runner and exact definitions of its uncertainty and calibration resampling must be recorded before opening the held-out outcomes. After the development screen and its review, the formal NUTS gate command is:
+The numerical simulation and placement checks come first. The forecast runner and exact definitions of its uncertainty and calibration resampling must be recorded before opening the held-out outcomes. The formal S0 command is:
 
 ```sh
-JAX_PLATFORM_NAME=gpu JAX_ENABLE_X64=true OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+JAX_PLATFORM_NAME=gpu JAX_ENABLE_X64=true XLA_PYTHON_CLIENT_PREALLOCATE=false OPENBLAS_NUM_THREADS=3 OMP_NUM_THREADS=3 \
   uv run --with-requirements requirements-nuts.txt --python 3.13 \
-  python -m model.simulate S0 .pilot-local/europe-history/registered-nuts-20261224/S0-restart-01
+  python -m model.simulate S0 .pilot-local/europe-history/registered-hmc-20261225/S0
 ```
 
-Before creating output, a formal run checks the executing checkout has a clean source tree, the pinned Python and CUDA 12 JAX packages are installed, and the live JAX backend is GPU with float64 enabled. Formal S0 requires one worker, and all process-pool workers use the `spawn` start method so they do not fork the initialized JAX runtime. The CLI requires `--s0-run <directory>` for a formal S2 or S3 run. It validates the referenced S0 solver, software, seed, inputs, source revision, and divisions. It requires all 300 ordered world IDs, checks each successful row against the registered NUTS diagnostics, reconciles row failures with the saved summary, permits no more than three failures, and recomputes the coverage, false-claim, and randomized-rank gates from the rows. Repeat with `S2` and `S3` only if the complete S0 run clears every gate:
+If it stops, run the same command with `--resume` added.
+
+Before creating output, a formal run checks for a clean source tree, the pinned Python and CUDA 12 JAX packages, and a live JAX GPU backend with float64. Formal runs use at most two worker processes with the `spawn` start method. Formal S2 and S3 require `--s0-run <directory>`. The runner then checks the S0 solver, software, seed, inputs and divisions, requires the same `model/` tree, records hashes of the S0 files, requires all 300 ordered world rows, checks each successful row against the registered diagnostics, permits at most three failures, and recomputes every S0 gate from the rows. Run them only if the complete S0 run passes:
 
 ```sh
-python -m model.simulate S2 <new-s2-output-directory> --s0-run <passing-s0-run-directory>
-python -m model.simulate S3 <new-s3-output-directory> --s0-run <passing-s0-run-directory>
+python -m model.simulate S2 .pilot-local/europe-history/registered-hmc-20261225/S2 --s0-run .pilot-local/europe-history/registered-hmc-20261225/S0
+python -m model.simulate S3 .pilot-local/europe-history/registered-hmc-20261225/S3 --s0-run .pilot-local/europe-history/registered-hmc-20261225/S0
 ```
 
-The NUTS fallback uses the pinned JAX CUDA and NumPyro environment and writes synthetic diagnostics only.
+Use the same environment variables and `uv run` prefix as for S0. The output contains synthetic diagnostics only.

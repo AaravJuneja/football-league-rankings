@@ -1,5 +1,5 @@
 from datetime import date
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 import json
 from pathlib import Path
@@ -14,12 +14,12 @@ from scipy.optimize import approx_fprime
 from scipy.sparse.linalg import spsolve_triangular
 
 from model.inputs import HISTORY_MANIFEST, Fixture
-from model.nuts import JointPosterior, NUTSFitError
+from model.sampler import DRAWS_PER_CHAIN, KEEP_EVERY, WARMUP, JointPosterior, SamplerFitError
 from model.rank_ess_reference import binomial_upper_bound
 from model.simulate import (
-    ENGINE, PINNED_SOFTWARE, POOL_START_METHOD, SEED, SOLVER, TARGET_MANIFEST, WORLDS,
+    ENGINE, FORMAL_WORKERS, InfrastructureError, PINNED_SOFTWARE, POOL_START_METHOD, SEED, SOLVER, TARGET_MANIFEST, WORLDS,
     formal_s0_gate_error, create_worker_pool, formal_software_error, initialize, main as simulate_main,
-    rank_chain_diagnostics, review, simulate_world, smoke_solver_metadata, source_metadata,
+    rank_chain_diagnostics, read_completed_rows, resume_error, review, simulate_world, smoke_solver_metadata, source_metadata,
 )
 from model.strength import Network, log_probability
 
@@ -188,9 +188,9 @@ class JointPosteriorTests(unittest.TestCase):
                 'development': False, 'smoke': False, 'world_count': WORLDS,
                 'history_manifest': HISTORY_MANIFEST,
                 'registered_target_manifest': TARGET_MANIFEST,
-                'source': {'commit': 'a1b2c3d4' * 5, 'working_tree_clean': True},
+                'source': {'commit': 'a1b2c3d4' * 5, 'model_tree': 'b1b2c3d4' * 5, 'working_tree_clean': True},
                 'software': {'python': '3.13.11', **PINNED_SOFTWARE},
-                'workers': 1, 'process_start_method': POOL_START_METHOD,
+                'workers': FORMAL_WORKERS, 'process_start_method': POOL_START_METHOD,
                 'divisions': list(divisions), 'fixtures': 19370,
             }
             rows = []
@@ -206,12 +206,11 @@ class JointPosteriorTests(unittest.TestCase):
                     'world': world, 'coverage': [coverage] * len(divisions),
                     'pair_coverage': [True] * 36, 'elo_pair_coverage': [True] * 36,
                     'elo_pair_median_half_width': 3.0, 'claims': 0, 'false_claims': 0,
-                    'divergences': 0, 'max_tree_depth_hits': 0,
+                    'divergences': 0, 'mean_leapfrog_steps': 12.0, 'step_sizes': [0.3] * 4,
                     'max_rank_normalized_rhat': 1.0, 'min_bulk_ess': 700.0,
                     'min_tail_ess': 700.0, 'rank_subset_ess': [800.0] * 6,
                     'energy_bfmi': [0.8] * 4, 'backend': 'gpu', 'devices': ['cuda:0'],
-                    'warmup_per_chain': 1500, 'draws_per_chain': 3000, 'keep_every': 6,
-                    'completed_chains': 4, 'failed_chain': None, 'max_tree_depth_hits_by_chain': [0] * 4,
+                    'warmup_per_chain': WARMUP, 'draws_per_chain': DRAWS_PER_CHAIN, 'keep_every': KEEP_EVERY,
                     'mean_accept_prob': 0.9,
                     'ranks': [rank] * 6,
                 })
@@ -223,7 +222,7 @@ class JointPosteriorTests(unittest.TestCase):
             summary = review(rows, divisions, 'S0')
             self.assertTrue(summary['passed'])
             summary_path.write_text(json.dumps(summary), encoding='utf-8')
-            self.assertIsNone(formal_s0_gate_error(run_directory, divisions))
+            self.assertIsNone(formal_s0_gate_error(run_directory, divisions, 'b1b2c3d4' * 5))
 
             coverage_with_failures = review(rows, divisions, 'S0')['coverage']
             rows[-1]['coverage'] = [True] * len(divisions)
@@ -239,40 +238,42 @@ class JointPosteriorTests(unittest.TestCase):
                 ('min_tail_ess', float('inf')),
                 ('rank_subset_ess', [float('inf')] * 6),
                 ('energy_bfmi', []),
-                ('max_tree_depth_hits_by_chain', [0] * 3),
-                ('max_tree_depth_hits_by_chain', [3001, 0, 0, 0]),
+                ('step_sizes', [0.3] * 3),
+                ('step_sizes', [0.3, 0.3, 0.3, 0.0]),
+                ('mean_leapfrog_steps', None),
             )
             for key, invalid in invalid_values:
                 original = rows[0][key]
                 rows[0][key] = invalid
                 rows_path.write_text(''.join(json.dumps(row) + '\n' for row in rows), encoding='utf-8')
-                self.assertIn('registered NUTS row requirements', formal_s0_gate_error(run_directory, divisions), key)
+                self.assertIn('registered sampler row requirements', formal_s0_gate_error(run_directory, divisions, 'b1b2c3d4' * 5), key)
                 rows[0][key] = original
             rows_path.write_text(''.join(json.dumps(row) + '\n' for row in rows), encoding='utf-8')
 
             summary['false_claim_rate'] = False
             summary_path.write_text(json.dumps(summary), encoding='utf-8')
-            self.assertIn('gate inputs', formal_s0_gate_error(run_directory, divisions))
+            self.assertIn('gate inputs', formal_s0_gate_error(run_directory, divisions, 'b1b2c3d4' * 5))
             summary = review(rows, divisions, 'S0')
             summary['worlds'] = float(WORLDS)
             summary_path.write_text(json.dumps(summary), encoding='utf-8')
-            self.assertIn('failure count', formal_s0_gate_error(run_directory, divisions))
+            self.assertIn('failure count', formal_s0_gate_error(run_directory, divisions, 'b1b2c3d4' * 5))
             summary = review(rows, divisions, 'S0')
             summary_path.write_text(json.dumps(summary), encoding='utf-8')
 
+            self.assertIn('registered formal S0 configuration', formal_s0_gate_error(run_directory, divisions, 'c' * 40))
             run['solver']['chains'] = 4.0
             run_path.write_text(json.dumps(run), encoding='utf-8')
-            self.assertIn('registered formal S0 configuration', formal_s0_gate_error(run_directory, divisions))
+            self.assertIn('registered formal S0 configuration', formal_s0_gate_error(run_directory, divisions, 'b1b2c3d4' * 5))
             run['solver'] = SOLVER
 
             run.pop('process_start_method')
             run_path.write_text(json.dumps(run), encoding='utf-8')
-            self.assertIn('registered formal S0 configuration', formal_s0_gate_error(run_directory, divisions))
+            self.assertIn('registered formal S0 configuration', formal_s0_gate_error(run_directory, divisions, 'b1b2c3d4' * 5))
             run['process_start_method'] = POOL_START_METHOD
 
             run.pop('solver')
             run_path.write_text(json.dumps(run), encoding='utf-8')
-            self.assertIn('registered formal S0 configuration', formal_s0_gate_error(run_directory, divisions))
+            self.assertIn('registered formal S0 configuration', formal_s0_gate_error(run_directory, divisions, 'b1b2c3d4' * 5))
 
             run['solver'] = SOLVER
             run_path.write_text(json.dumps(run), encoding='utf-8')
@@ -281,25 +282,28 @@ class JointPosteriorTests(unittest.TestCase):
             )
             summary['failures'] = 0
             summary_path.write_text(json.dumps(summary), encoding='utf-8')
-            self.assertIn('registered NUTS row requirements', formal_s0_gate_error(run_directory, divisions))
+            self.assertIn('registered sampler row requirements', formal_s0_gate_error(run_directory, divisions, 'b1b2c3d4' * 5))
 
             rows_path.write_text(''.join(json.dumps(row) + '\n' for row in rows), encoding='utf-8')
             summary['failures'] = 2
             summary_path.write_text(json.dumps(summary), encoding='utf-8')
-            self.assertIn('failure count', formal_s0_gate_error(run_directory, divisions))
+            self.assertIn('failure count', formal_s0_gate_error(run_directory, divisions, 'b1b2c3d4' * 5))
 
             summary['failures'] = 3
             summary_path.write_text(json.dumps(summary), encoding='utf-8')
             run = json.loads(run_path.read_text(encoding='utf-8'))
             run['source']['working_tree_clean'] = False
             run_path.write_text(json.dumps(run), encoding='utf-8')
-            self.assertIn('registered formal S0 configuration', formal_s0_gate_error(run_directory, divisions))
+            self.assertIn('registered formal S0 configuration', formal_s0_gate_error(run_directory, divisions, 'b1b2c3d4' * 5))
 
     def test_source_metadata_records_revision_and_clean_state(self):
         commit = 'a1b2c3d4' * 5
         with patch('model.simulate.subprocess.run', side_effect=(
-                SimpleNamespace(stdout=f'{commit}\n'), SimpleNamespace(stdout=''))) as git:
-            self.assertEqual(source_metadata(), {'commit': commit, 'working_tree_clean': True})
+                SimpleNamespace(stdout=f'{commit}\n'), SimpleNamespace(stdout=f'{commit[::-1]}\n'),
+                SimpleNamespace(stdout=''))) as git:
+            self.assertEqual(source_metadata(), {
+                'commit': commit, 'model_tree': commit[::-1], 'working_tree_clean': True,
+            })
         self.assertTrue(all(call.kwargs['cwd'] == Path(__file__).resolve().parents[1]
                             for call in git.call_args_list))
 
@@ -331,7 +335,7 @@ class JointPosteriorTests(unittest.TestCase):
                 with redirect_stderr(stderr), self.assertRaises(SystemExit) as error:
                     simulate_main()
             self.assertEqual(error.exception.code, 2)
-            self.assertIn('pinned NUTS environment', stderr.getvalue())
+            self.assertIn('pinned sampler environment', stderr.getvalue())
             self.assertFalse(output.exists())
             build_network.assert_not_called()
 
@@ -339,13 +343,13 @@ class JointPosteriorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / 'formal-s0-output'
             stderr = StringIO()
-            with patch.object(sys, 'argv', ['simulate', 'S0', str(output), '--workers', '2']), \
+            with patch.object(sys, 'argv', ['simulate', 'S0', str(output), '--workers', '3']), \
                     patch('model.simulate.source_metadata') as source, \
                     patch('model.simulate.build_network') as build_network:
                 with redirect_stderr(stderr), self.assertRaises(SystemExit) as error:
                     simulate_main()
             self.assertEqual(error.exception.code, 2)
-            self.assertIn('formal S0 requires --workers 1', stderr.getvalue())
+            self.assertIn(f'formal runs allow at most {FORMAL_WORKERS} workers', stderr.getvalue())
             self.assertFalse(output.exists())
             source.assert_not_called()
             build_network.assert_not_called()
@@ -377,23 +381,23 @@ class JointPosteriorTests(unittest.TestCase):
     def test_review_preserves_failed_world_sampler_diagnostics(self):
         report = review([{
             'world': 7,
-            'error': 'NUTS chain diagnostic gate failed',
+            'error': 'Chain diagnostic gate failed',
             'divergences': 0,
-            'max_tree_depth_hits_by_chain': [1, 0, 2, 0],
+            'step_sizes': [0.1, 0.2, 0.3, 0.4],
             'energy_bfmi': [0.8, 0.9, None, 0.7],
             'rank_subset_ess': [850.0, 920.0],
         }], ('Division',), 'S2')
         failed = report['failed_worlds'][0]
-        self.assertEqual(report['nuts_diagnostics'], {'scope': 'successful_worlds_only', 'worlds': 0})
+        self.assertEqual(report['sampler_diagnostics'], {'scope': 'successful_worlds_only', 'worlds': 0})
         self.assertEqual(failed['world'], 7)
-        self.assertEqual(failed['nuts_diagnostics']['max_tree_depth_hits_by_chain'], [1, 0, 2, 0])
-        self.assertEqual(failed['nuts_diagnostics']['energy_bfmi'], [0.8, 0.9, None, 0.7])
+        self.assertEqual(failed['sampler_diagnostics']['step_sizes'], [0.1, 0.2, 0.3, 0.4])
+        self.assertEqual(failed['sampler_diagnostics']['energy_bfmi'], [0.8, 0.9, None, 0.7])
 
     def test_post_sampling_failures_keep_sampler_diagnostics(self):
         sample = SimpleNamespace(
             chain_states=np.zeros((4, 1, 1)),
             chain_coordinates=np.zeros((4, 1, 5)),
-            diagnostics={'divergences': 0, 'completed_chains': 4, 'failed_chain': None},
+            diagnostics={'divergences': 0},
         )
         posterior = SimpleNamespace(sample=lambda *args, **kwargs: sample)
         network = SimpleNamespace(index=[None])
@@ -401,18 +405,16 @@ class JointPosteriorTests(unittest.TestCase):
                 patch('model.simulate.JOINT_POSTERIOR', posterior), \
                 patch('model.simulate.NETWORK', network), \
                 patch('model.simulate.league_figures', side_effect=RuntimeError('decode failed')):
-            result = simulate_world(('S2', 0, True, 2026122233))
+            result = simulate_world(('S2', 0, True, SEED))
         self.assertEqual(result['error'], 'decode failed')
         self.assertEqual(result['divergences'], 0)
-        self.assertEqual(result['completed_chains'], 4)
 
     def test_rank_failure_keeps_already_computed_mcmc_diagnostics(self):
         sample = SimpleNamespace(
             chain_states=np.zeros((4, 64, 1)),
             chain_coordinates=np.zeros((4, 64, 5)),
             diagnostics={
-                'divergences': 0, 'completed_chains': 4, 'failed_chain': None,
-                'max_tree_depth_hits': 0, 'max_tree_depth_hits_by_chain': [0] * 4,
+                'divergences': 0,
                 'energy_bfmi': [0.8] * 4, 'mean_accept_prob': 0.9,
                 'backend': 'gpu', 'devices': ['cuda:0'],
             },
@@ -436,7 +438,7 @@ class JointPosteriorTests(unittest.TestCase):
                 )), \
                 patch('numpyro.diagnostics.effective_sample_size', return_value=np.full(6, 700.0)), \
                 patch('model.simulate.calibration_ranks', side_effect=ValueError('rank calculation failed')):
-            result = simulate_world(('S0', 0, True, 2026122233))
+            result = simulate_world(('S0', 0, True, SEED))
         self.assertEqual(result['error'], 'rank calculation failed')
         self.assertEqual(result['divergences'], 0)
         self.assertEqual(result['max_rank_normalized_rhat'], 1.0)
@@ -449,8 +451,7 @@ class JointPosteriorTests(unittest.TestCase):
             chain_states=np.zeros((4, 64, 1)),
             chain_coordinates=np.zeros((4, 64, 5)),
             diagnostics={
-                'divergences': 0, 'completed_chains': 4, 'failed_chain': None,
-                'max_tree_depth_hits': 0, 'max_tree_depth_hits_by_chain': [0] * 4,
+                'divergences': 0,
                 'energy_bfmi': [0.8] * 4, 'mean_accept_prob': 0.9,
                 'backend': 'gpu', 'devices': ['cuda:0'],
             },
@@ -473,7 +474,7 @@ class JointPosteriorTests(unittest.TestCase):
                     np.ones(12), np.full(12, 500.0), np.full(12, 500.0),
                 )), \
                 patch('numpyro.diagnostics.effective_sample_size', side_effect=ValueError('rank ESS failed')):
-            result = simulate_world(('S0', 0, True, 2026122233))
+            result = simulate_world(('S0', 0, True, SEED))
         self.assertEqual(result['error'], 'rank ESS failed')
         self.assertEqual(result['divergences'], 0)
         self.assertEqual(result['max_rank_normalized_rhat'], 1.0)
@@ -481,89 +482,145 @@ class JointPosteriorTests(unittest.TestCase):
         self.assertEqual(result['min_tail_ess'], 500.0)
         self.assertNotIn('rank_subset_ess', result)
 
-    def test_failed_nuts_chain_records_completed_count_and_index(self):
-        posterior = object.__new__(JointPosterior)
-        posterior.jax = SimpleNamespace(
-            default_backend=lambda: 'cpu', devices=lambda: [],
-            random=SimpleNamespace(PRNGKey=lambda seed: seed),
-        )
-        posterior.jnp = SimpleNamespace(asarray=np.asarray, int32=np.int32)
-        posterior.state_count = 1
-        posterior.threshold_indices = np.array([], dtype=int)
+    def test_device_fault_stops_the_run_instead_of_recording_a_world(self):
+        from jax.errors import JaxRuntimeError
 
-        class FailingMCMC:
-            def __init__(self, *args, **kwargs):
-                pass
+        def lost_device(*args, **kwargs):
+            raise JaxRuntimeError('CUDA_ERROR_UNKNOWN')
 
-            def run(self, *args, **kwargs):
-                raise RuntimeError('chain failed')
+        with patch('model.simulate.simulate_truth', return_value=(None, None, None)), \
+                patch('model.simulate.JOINT_POSTERIOR', SimpleNamespace(sample=lost_device)), \
+                self.assertRaises(InfrastructureError):
+            simulate_world(('S0', 0, True, SEED))
 
-        with patch('numpyro.infer.MCMC', FailingMCMC), patch('numpyro.infer.NUTS', return_value=object()):
-            with self.assertRaises(NUTSFitError) as error:
-                posterior.sample(np.array([0]), np.random.SeedSequence(12).spawn(4), smoke=True)
-        self.assertEqual(error.exception.diagnostics['completed_chains'], 0)
-        self.assertEqual(error.exception.diagnostics['failed_chain'], 0)
+    def test_transport_potential_is_the_exact_target_plus_the_map_jacobian(self):
+        network = small_network()
+        posterior = JointPosterior(network)
+        outcomes = np.array([1, 0, 2, 1], dtype=np.int32)
+        transport = posterior.transport_map(outcomes)
+        rng = np.random.default_rng(85)
 
-    def test_sample_extraction_failure_keeps_completed_nuts_fields(self):
-        posterior = object.__new__(JointPosterior)
-        posterior.jax = SimpleNamespace(
-            default_backend=lambda: 'cpu', devices=lambda: [],
-            random=SimpleNamespace(PRNGKey=lambda seed: seed),
-        )
-        posterior.jnp = SimpleNamespace(asarray=np.asarray, int32=np.int32)
-        posterior.state_count = 1
-        posterior.threshold_indices = np.array([], dtype=int)
+        def mapped(position):
+            coordinates, innovations, _ = posterior.transport(position, transport)
+            return posterior.jnp.concatenate((coordinates, innovations))
 
-        class BrokenExtractionMCMC:
-            def __init__(self, *args, **kwargs):
-                pass
+        differences = []
+        for _ in range(4):
+            point = posterior.jnp.asarray(rng.normal(size=5 + len(network.index)))
+            _, log_determinant = np.linalg.slogdet(np.asarray(posterior.jax.jacfwd(mapped)(point)))
+            expected = posterior.log_joint(mapped(point), outcomes) + log_determinant
+            differences.append(expected + float(posterior.transport_potential(point, transport, outcomes)))
+        np.testing.assert_allclose(differences, differences[0], atol=1e-8)
 
-            def run(self, *args, **kwargs):
-                return None
+    def test_resume_keeps_the_saved_prefix_and_drops_a_cut_off_line(self):
+        with tempfile.TemporaryFile() as stream:
+            stream.write(b'{"world": 0}\n{"world": 1, "error": "kept"}\n{"wor')
+            self.assertEqual(read_completed_rows(stream, 3), [{'world': 0}, {'world': 1, 'error': 'kept'}])
+            stream.write(b'{"world": 2}\n')
+            self.assertEqual([row['world'] for row in read_completed_rows(stream, 3)], [0, 1, 2])
+            with self.assertRaises(ValueError):
+                read_completed_rows(stream, 2)
+        with tempfile.TemporaryFile() as stream:
+            stream.write(b'{"world": 1}\n')
+            with self.assertRaises(ValueError):
+                read_completed_rows(stream, 3)
 
-            def get_extra_fields(self):
-                return {
-                    'diverging': np.zeros(64, dtype=bool),
-                    'num_steps': np.full(64, 4095),
-                    'accept_prob': np.ones(64),
-                    'energy': np.arange(64, dtype=float),
-                }
+    def test_resume_requires_the_same_model_code_and_settings(self):
+        run = {'seed': SEED, 'divisions': ('A', 'B'), 'source': {
+            'commit': 'a' * 40, 'model_tree': 'b' * 40, 'working_tree_clean': True,
+        }}
+        saved = json.loads(json.dumps(run))
+        self.assertIsNone(resume_error(saved, run))
+        self.assertIsNone(resume_error(saved, {**run, 'source': {**run['source'], 'commit': 'c' * 40}}))
+        self.assertIn('source', resume_error(saved, {**run, 'source': {**run['source'], 'model_tree': 'c' * 40}}))
+        self.assertIn('seed', resume_error(saved, {**run, 'seed': SEED + 1}))
+        self.assertIsNone(resume_error(saved, {**run, 'workers': 1}))
+        dirty = {**run, 'source': {**run['source'], 'working_tree_clean': False}}
+        self.assertIn('clean source tree', resume_error(json.loads(json.dumps(dirty)), dirty))
 
-            def get_samples(self):
-                raise RuntimeError('sample extraction failed')
+    def test_resume_finishes_a_complete_run_whose_summary_was_never_published(self):
+        source = {'commit': 'a' * 40, 'model_tree': 'b' * 40, 'working_tree_clean': True}
+        network = SimpleNamespace(divisions=('A',), fixtures=())
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'run'
 
-        with patch('numpyro.infer.MCMC', BrokenExtractionMCMC), \
-                patch('numpyro.infer.NUTS', return_value=object()):
-            with self.assertRaises(NUTSFitError) as error:
-                posterior.sample(np.array([0]), np.random.SeedSequence(13).spawn(4), smoke=True)
-        diagnostics = error.exception.diagnostics
-        self.assertEqual(diagnostics['completed_chains'], 0)
-        self.assertEqual(diagnostics['failed_chain'], 0)
-        self.assertEqual(diagnostics['max_tree_depth_hits'], 64)
-        self.assertEqual(diagnostics['divergences'], 0)
+            def run(*flags):
+                with patch.object(sys, 'argv', ['simulate', 'S0', str(output), '--smoke', *flags]), \
+                        patch('model.simulate.source_metadata', return_value=source), \
+                        patch('model.simulate.build_network', return_value=network), \
+                        patch('model.simulate.create_worker_pool') as pool, redirect_stdout(StringIO()):
+                    pool.return_value.__enter__.return_value.map = map_worlds
+                    simulate_main()
+
+            def map_worlds(function, requests):
+                self.assertEqual(len(requests), expected)
+                if requests:
+                    raise InfrastructureError('World 0 in sample: RESOURCE_EXHAUSTED')
+                return []
+
+            expected = 1
+            with self.assertRaises(SystemExit) as stopped:
+                run()
+            self.assertIn('--resume', str(stopped.exception))
+            self.assertIn('RESOURCE_EXHAUSTED', (output / 'faults.jsonl').read_text())
+            self.assertEqual((output / 'worlds.jsonl').read_text(), '')
+            (output / 'worlds.jsonl').write_text('{"world": 0, "error": "fit failure"}\n')
+            (output / 'summary.json.partial').write_text('{"wor')
+            expected = 0
+            with self.assertRaises(SystemExit):
+                run('--resume', '--workers', '1')
+            self.assertEqual(json.loads((output / 'summary.json').read_text())['failures'], 1)
+            with redirect_stderr(StringIO()) as stderr, self.assertRaises(SystemExit):
+                run('--resume')
+            self.assertIn('nothing to resume', stderr.getvalue())
+
+    def test_device_fault_while_loading_the_map_is_not_a_fit_failure(self):
+        from jax.errors import JaxRuntimeError
+
+        posterior = JointPosterior(small_network())
+        real = posterior.jnp
+
+        class FullDevice:
+            def __getattr__(self, name):
+                return getattr(real, name)
+
+            def asarray(self, value, *args, **kwargs):
+                if np.shape(value) == (5, 5):
+                    raise JaxRuntimeError('RESOURCE_EXHAUSTED')
+                return real.asarray(value, *args, **kwargs)
+
+        posterior.jnp = FullDevice()
+        with self.assertRaises(JaxRuntimeError):
+            posterior.sample(np.array([0, 1, 2, 0]), np.random.SeedSequence(3), smoke=True)
+
+    def test_a_step_size_that_needs_too_many_steps_is_a_fit_failure(self):
+        posterior = JointPosterior(small_network())
+        with patch('model.sampler.MAX_LEAPFROG_STEPS', 3), self.assertRaises(SamplerFitError) as error:
+            posterior.sample(np.array([0, 1, 2, 0], dtype=np.int32), np.random.SeedSequence(3), smoke=True)
+        self.assertIn('leapfrog steps', str(error.exception))
+        self.assertLessEqual(error.exception.diagnostics['mean_leapfrog_steps'], 3)
 
     def test_smoke_metadata_matches_zero_based_draw_slices(self):
         metadata = smoke_solver_metadata()
-        self.assertEqual(metadata['kept_posterior_draws'], 44)
-        self.assertEqual(metadata['rank_draws'], 23)
+        self.assertEqual(metadata['kept_posterior_draws'], 64)
+        self.assertEqual(metadata['rank_draws'], 31)
 
     def test_reference_failure_bound_is_one_sided_exact_binomial(self):
         expected_zero_failure_bound = 1 - 0.05 ** (1 / 1000)
         self.assertAlmostEqual(binomial_upper_bound(0, 1000), expected_zero_failure_bound, places=12)
         self.assertEqual(binomial_upper_bound(1000, 1000), 1.0)
 
-    def test_nuts_smoke_runs_four_independent_chains(self):
+    def test_smoke_runs_four_distinct_chains(self):
         network = small_network()
         posterior = JointPosterior(network)
         result = posterior.sample(
-            np.array([0, 1, 2, 0], dtype=np.int32),
-            np.random.SeedSequence(2026122234).spawn(4),
-            smoke=True,
+            np.array([0, 1, 2, 0], dtype=np.int32), np.random.SeedSequence(2026122234), smoke=True,
         )
         self.assertEqual(result.chain_states.shape, (4, 64, len(network.index)))
         self.assertEqual(result.chain_coordinates.shape, (4, 64, 5))
         self.assertEqual(result.diagnostics['divergences'], 0)
         self.assertTrue(np.isfinite(result.chain_states).all())
+        self.assertEqual(len(np.unique(result.chain_coordinates[:, -1, 0])), 4)
 
 
 if __name__ == '__main__':

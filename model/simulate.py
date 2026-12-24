@@ -3,71 +3,96 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+import ctypes
+from concurrent.futures.process import BrokenProcessPool
+from datetime import datetime, timezone
+import fcntl
+import hashlib
 from importlib.metadata import PackageNotFoundError, version
 import json
-from multiprocessing import get_context
+from multiprocessing import get_context, parent_process
+import os
 from pathlib import Path
 import platform
 import re
+import signal
 import subprocess
 from time import monotonic
+from traceback import extract_tb
 
 import numpy as np
 from scipy.sparse.linalg import spsolve_triangular
 from scipy.stats import kstest, norm, rankdata
 
 from model.inputs import CONTINENTAL, HISTORY_MANIFEST, TARGET_MANIFEST, load_history
-from model.nuts import (
-    NUTS_BULK_ESS_MIN,
-    NUTS_CHAINS,
-    NUTS_DRAWS_PER_CHAIN,
-    NUTS_KEEP_EVERY,
-    NUTS_MAX_TREE_DEPTH,
-    NUTS_RANK_SUBSET_ESS_MIN,
-    NUTS_RHAT_MAX,
-    NUTS_TAIL_ESS_MIN,
-    NUTS_TARGET_ACCEPT,
-    NUTS_WARMUP,
+from model.sampler import (
+    BULK_ESS_MIN,
+    CHAINS,
+    DRAWS_PER_CHAIN,
+    INITIAL_STEP_SIZE,
+    KEEP_EVERY,
+    MAP_CURVATURE_FLOOR,
+    MAP_CURVATURE_STEP,
+    MAP_NODE_DISTANCE,
+    MAP_TAPER,
+    MAX_LEAPFROG_STEPS,
+    RANK_SUBSET_ESS_MIN,
+    RHAT_MAX,
     SMOKE_DRAWS_PER_CHAIN,
     SMOKE_WARMUP,
+    TAIL_ESS_MIN,
+    TARGET_ACCEPT,
+    TRAJECTORY_JITTER,
+    TRAJECTORY_LENGTH,
+    WARMUP,
     JointPosterior,
-    NUTSFitError,
+    SamplerFitError,
 )
 from model.strength import ELO_UNIT, PRIOR_LOCATION, Network, log_probability, sample_results
 from model.summary import whole_rosters
 
 
 SCENARIOS = {'S0': 0, 'S2': 2, 'S3': 3}
-SEED = 2026122233
+SEED = 2026122501
 DEVELOPMENT_SEED = 2026122234
 WORLDS = 300
 DEVELOPMENT_WORLDS = 8
 POSTERIOR_DRAWS = 2000
 CALIBRATION_DRAWS = 999
-ENGINE = 'numpyro-nuts-exact-joint-noncentered'
+ENGINE = 'numpyro-hmc-exact-joint-transport-map'
 POOL_START_METHOD = 'spawn'
+FORMAL_WORKERS = 2
+PR_SET_PDEATHSIG = 1
 SOLVER = {
-    'sampler': 'NumPyro NUTS',
+    'sampler': 'NumPyro HMC with randomized trajectory lengths',
     'target': 'exact joint posterior of five standardized hyperparameters and all latent states',
+    'coordinates': 'fixed transport map from conditional Laplace fits, computed before sampling',
+    'map_curvature_step': MAP_CURVATURE_STEP,
+    'map_curvature_floor': MAP_CURVATURE_FLOOR,
+    'map_node_distance': MAP_NODE_DISTANCE,
+    'map_taper': MAP_TAPER,
     'backend': 'JAX CUDA 12 GPU, float64',
-    'chains': NUTS_CHAINS,
-    'chain_execution': 'four independent sequential chains',
-    'initialization': 'per-chain N(0, 0.1^2) jitter; log thresholds centered at log(0.55)',
-    'warmup_per_chain': NUTS_WARMUP,
-    'draws_per_chain': NUTS_DRAWS_PER_CHAIN,
-    'warmup_adaptation': 'dual-averaged step size and diagonal mass matrix',
-    'target_accept_prob': NUTS_TARGET_ACCEPT,
-    'max_tree_depth': NUTS_MAX_TREE_DEPTH,
+    'chains': CHAINS,
+    'chain_execution': 'four vectorized chains sharing trajectory lengths',
+    'initialization': 'per-chain N(0, 1) in transport coordinates',
+    'warmup_per_chain': WARMUP,
+    'draws_per_chain': DRAWS_PER_CHAIN,
+    'warmup_adaptation': 'dual-averaged step size; identity mass matrix',
+    'initial_step_size': INITIAL_STEP_SIZE,
+    'target_accept_prob': TARGET_ACCEPT,
+    'trajectory_length': TRAJECTORY_LENGTH,
+    'trajectory_jitter': TRAJECTORY_JITTER,
+    'maximum_leapfrog_steps': MAX_LEAPFROG_STEPS,
     'kept_posterior_draws': POSTERIOR_DRAWS,
-    'posterior_thinning': NUTS_KEEP_EVERY,
+    'posterior_thinning': KEEP_EVERY,
     'rank_draws': CALIBRATION_DRAWS,
     'rank_subset': 'every second kept draw within each chain; drop final candidate from chain four',
-    'minimum_rank_subset_ess': NUTS_RANK_SUBSET_ESS_MIN,
-    'maximum_rank_normalized_split_rhat': NUTS_RHAT_MAX,
-    'minimum_bulk_ess': NUTS_BULK_ESS_MIN,
-    'minimum_tail_ess': NUTS_TAIL_ESS_MIN,
+    'minimum_rank_subset_ess': RANK_SUBSET_ESS_MIN,
+    'maximum_rank_normalized_split_rhat': RHAT_MAX,
+    'minimum_bulk_ess': BULK_ESS_MIN,
+    'minimum_tail_ess': TAIL_ESS_MIN,
     'diagnostic_quantities': 'five hyperparameters, joint match log likelihood, nine league figures, 36 figure contrasts, nine roster means, 36 roster-mean contrasts',
-    'fit_failure': 'incomplete/nonfinite chain, any divergence, or any registered Rhat/ESS bound missed',
+    'fit_failure': 'failed map fit, nonfinite chain, step cap reachable after warmup, any divergence, or any registered Rhat/ESS bound missed',
 }
 PINNED_SOFTWARE = {
     'numpy': '2.5.5',
@@ -80,6 +105,10 @@ PINNED_SOFTWARE = {
 }
 NETWORK = None
 JOINT_POSTERIOR = None
+
+
+class InfrastructureError(Exception):
+    """A device or runtime fault. It stops the run without recording a world."""
 
 
 def build_network():
@@ -191,13 +220,13 @@ def json_float(value):
 
 
 def smoke_solver_metadata():
-    kept_per_chain = len(range(0, SMOKE_DRAWS_PER_CHAIN, NUTS_KEEP_EVERY))
-    rank_candidates_per_chain = len(range(0, SMOKE_DRAWS_PER_CHAIN, NUTS_KEEP_EVERY * 2))
+    kept_per_chain = len(range(0, SMOKE_DRAWS_PER_CHAIN, KEEP_EVERY))
+    rank_candidates_per_chain = len(range(0, SMOKE_DRAWS_PER_CHAIN, KEEP_EVERY * 2))
     return {
         'warmup_per_chain': SMOKE_WARMUP,
         'draws_per_chain': SMOKE_DRAWS_PER_CHAIN,
-        'kept_posterior_draws': NUTS_CHAINS * kept_per_chain,
-        'rank_draws': NUTS_CHAINS * rank_candidates_per_chain - 1,
+        'kept_posterior_draws': CHAINS * kept_per_chain,
+        'rank_draws': CHAINS * rank_candidates_per_chain - 1,
     }
 
 
@@ -211,15 +240,16 @@ def simulate_world(request):
     started = monotonic()
     sample_diagnostics = {}
     diagnostic_summary = {}
+    from jax.errors import JaxRuntimeError
+
     try:
         coordinates, truth, outcomes = simulate_truth(NETWORK, scenario, world_rng)
-        chain_seeds = fit_sequence.spawn(NUTS_CHAINS)
-        sample = JOINT_POSTERIOR.sample(outcomes, chain_seeds, smoke=smoke)
+        sample = JOINT_POSTERIOR.sample(outcomes, fit_sequence, smoke=smoke)
         sample_diagnostics = sample.diagnostics
         chain_states = sample.chain_states
         chain_coordinates = sample.chain_coordinates
-        kept_states = chain_states[:, ::NUTS_KEEP_EVERY]
-        kept_coordinates = chain_coordinates[:, ::NUTS_KEEP_EVERY]
+        kept_states = chain_states[:, ::KEEP_EVERY]
+        kept_coordinates = chain_coordinates[:, ::KEEP_EVERY]
         states = kept_states.reshape((-1, len(NETWORK.index)))
         hyperparameters = kept_coordinates.reshape((-1, 5))
 
@@ -239,7 +269,7 @@ def simulate_world(request):
         chain_headline = []
         chain_means = []
         chain_log_likelihood = []
-        for chain in range(NUTS_CHAINS):
+        for chain in range(CHAINS):
             current_headline, current_means = league_figures(NETWORK, chain_states[chain])
             chain_headline.append(current_headline)
             chain_means.append(current_means)
@@ -258,28 +288,28 @@ def simulate_world(request):
             chain_linear_gaps,
         ), axis=2)
         if not np.isfinite(diagnostic_values).all():
-            raise NUTSFitError('NUTS produced nonfinite diagnostic quantities', sample.diagnostics)
+            raise SamplerFitError('The sampler produced nonfinite diagnostic quantities', sample.diagnostics)
         try:
             rhat, bulk_ess, tail_ess = rank_chain_diagnostics(diagnostic_values)
         except ValueError as error:
-            raise NUTSFitError(str(error), sample.diagnostics) from error
+            raise SamplerFitError(str(error), sample.diagnostics) from error
         diagnostic_summary = {
             'max_rank_normalized_rhat': json_float(np.max(rhat)),
             'min_bulk_ess': json_float(np.min(bulk_ess)),
             'min_tail_ess': json_float(np.min(tail_ess)),
         }
-        rank_candidates = diagnostic_values[:, ::NUTS_KEEP_EVERY * 2, :6]
+        rank_candidates = diagnostic_values[:, ::KEEP_EVERY * 2, :6]
         from numpyro.diagnostics import effective_sample_size
         rank_subset_ess = np.asarray(effective_sample_size(rank_candidates), dtype=float)
         diagnostic_summary['rank_subset_ess'] = [json_float(value) for value in rank_subset_ess]
         if not smoke:
             if (not np.isfinite(rhat).all() or not np.isfinite(bulk_ess).all() or not np.isfinite(tail_ess).all()
-                    or np.max(rhat) >= NUTS_RHAT_MAX or np.min(bulk_ess) < NUTS_BULK_ESS_MIN
-                    or np.min(tail_ess) < NUTS_TAIL_ESS_MIN
+                    or np.max(rhat) >= RHAT_MAX or np.min(bulk_ess) < BULK_ESS_MIN
+                    or np.min(tail_ess) < TAIL_ESS_MIN
                     or not np.isfinite(rank_subset_ess).all()
-                    or np.min(rank_subset_ess) < NUTS_RANK_SUBSET_ESS_MIN):
-                raise NUTSFitError(
-                    'NUTS chain diagnostic gate failed: '
+                    or np.min(rank_subset_ess) < RANK_SUBSET_ESS_MIN):
+                raise SamplerFitError(
+                    'Chain diagnostic gate failed: '
                     f'max_rhat={np.max(rhat):.6g}, min_bulk_ess={np.min(bulk_ess):.6g}, '
                     f'min_tail_ess={np.min(tail_ess):.6g}, min_rank_subset_ess={np.min(rank_subset_ess):.6g}',
                     {**sample.diagnostics, **diagnostic_summary},
@@ -296,12 +326,15 @@ def simulate_world(request):
             **diagnostic_summary,
         }
         if scenario == 'S0':
-            rank_states = chain_states[:, ::NUTS_KEEP_EVERY * 2].reshape((-1, len(NETWORK.index)))[:-1]
-            rank_coordinates = chain_coordinates[:, ::NUTS_KEEP_EVERY * 2].reshape((-1, 5))[:-1]
+            rank_states = chain_states[:, ::KEEP_EVERY * 2].reshape((-1, len(NETWORK.index)))[:-1]
+            rank_coordinates = chain_coordinates[:, ::KEEP_EVERY * 2].reshape((-1, 5))[:-1]
             result['ranks'] = calibration_ranks(
                 NETWORK, coordinates, truth, outcomes, rank_coordinates, rank_states, rank_rng,
             )
-    except NUTSFitError as error:
+    except JaxRuntimeError as error:
+        stage = [frame.name for frame in extract_tb(error.__traceback__) if Path(frame.filename).parent.name == 'model'][-1]
+        raise InfrastructureError(f'World {index} in {stage}: {error}') from None
+    except SamplerFitError as error:
         result = {**sample_diagnostics, **diagnostic_summary, **error.diagnostics, 'error': str(error)}
     except (RuntimeError, ValueError, np.linalg.LinAlgError, FloatingPointError) as error:
         result = {**sample_diagnostics, **diagnostic_summary, 'error': str(error)}
@@ -310,6 +343,11 @@ def simulate_world(request):
 
 def initialize():
     global NETWORK, JOINT_POSTERIOR
+    # Without this, killing the runner leaves workers holding the GPU and blocks a resume.
+    if ctypes.CDLL(None).prctl(PR_SET_PDEATHSIG, signal.SIGKILL):
+        raise OSError('Could not tie the worker to its parent process')
+    if parent_process() is not None and os.getppid() != parent_process().pid:
+        os._exit(1)
     NETWORK = build_network()
     JOINT_POSTERIOR = JointPosterior(NETWORK)
 
@@ -350,7 +388,7 @@ def review(results, divisions, scenario):
             if value is not None and np.isfinite(value)
         ]
         summary['median_elo_pair_half_width'] = float(np.median([result['elo_pair_median_half_width'] for result in complete]))
-        summary['nuts_diagnostics'] = {
+        summary['sampler_diagnostics'] = {
             'scope': 'successful_worlds_only',
             'worlds': len(complete),
             'max_rank_normalized_rhat': float(max(result['max_rank_normalized_rhat'] for result in complete)),
@@ -358,24 +396,23 @@ def review(results, divisions, scenario):
             'min_tail_ess': float(min(result['min_tail_ess'] for result in complete)),
             'min_rank_subset_ess': float(min(min(result['rank_subset_ess']) for result in complete)),
             'divergences': int(sum(result['divergences'] for result in complete)),
-            'max_tree_depth_hits': int(sum(result['max_tree_depth_hits'] for result in complete)),
+            'max_mean_leapfrog_steps': float(max(result['mean_leapfrog_steps'] for result in complete)),
             'minimum_energy_bfmi': float(min(bfmi_values)) if bfmi_values else None,
             'backends': sorted({result['backend'] for result in complete}),
             'devices': sorted({device for result in complete for device in result['devices']}),
         }
     else:
-        summary['nuts_diagnostics'] = {'scope': 'successful_worlds_only', 'worlds': 0}
+        summary['sampler_diagnostics'] = {'scope': 'successful_worlds_only', 'worlds': 0}
     failed = [
         {
             'world': result['world'],
             'error': result['error'],
-            'nuts_diagnostics': {
+            'sampler_diagnostics': {
                 key: result[key]
                 for key in (
                     'divergences',
-                    'completed_chains',
-                    'failed_chain',
-                    'max_tree_depth_hits_by_chain',
+                    'mean_leapfrog_steps',
+                    'step_sizes',
                     'energy_bfmi',
                     'mean_accept_prob',
                     'max_rank_normalized_rhat',
@@ -427,7 +464,7 @@ def same_json_value(actual, expected):
     return actual == expected
 
 
-def formal_s0_gate_error(run_directory, divisions):
+def formal_s0_gate_error(run_directory, divisions, model_tree):
     """Return why a proposed S2/S3 run lacks a completed passing formal S0."""
     run_directory = Path(run_directory)
     try:
@@ -454,7 +491,7 @@ def formal_s0_gate_error(run_directory, divisions):
         and run.get('development') is False
         and run.get('smoke') is False
         and type(run.get('world_count')) is int and run['world_count'] == WORLDS
-        and type(run.get('workers')) is int and run['workers'] == 1
+        and type(run.get('workers')) is int and 1 <= run['workers'] <= FORMAL_WORKERS
         and run.get('process_start_method') == POOL_START_METHOD
         and run.get('divisions') == list(divisions)
         and type(run.get('fixtures')) is int and run['fixtures'] == 19370
@@ -462,6 +499,7 @@ def formal_s0_gate_error(run_directory, divisions):
         and run.get('registered_target_manifest') == TARGET_MANIFEST
         and isinstance(source, dict)
         and valid_commit(source.get('commit'))
+        and valid_commit(source.get('model_tree')) and source['model_tree'] == model_tree
         and source.get('working_tree_clean') is True
         and formal_software_error(software) is None
     )
@@ -482,7 +520,7 @@ def formal_s0_gate_error(run_directory, divisions):
         try:
             rank_ess = row['rank_subset_ess']
             ranks = row['ranks']
-            tree_hits = row['max_tree_depth_hits_by_chain']
+            step_sizes = row['step_sizes']
             energy_bfmi = row['energy_bfmi']
             coverage = row['coverage']
             pair_coverage = row['pair_coverage']
@@ -492,23 +530,19 @@ def formal_s0_gate_error(run_directory, divisions):
             rhat = row['max_rank_normalized_rhat']
             bulk_ess = row['min_bulk_ess']
             tail_ess = row['min_tail_ess']
-            depth_hits = row['max_tree_depth_hits']
+            leapfrog_steps = row['mean_leapfrog_steps']
             half_width = row['elo_pair_median_half_width']
             mean_accept_prob = row['mean_accept_prob']
             valid = (
                 row.get('backend') == 'gpu'
-                and type(row.get('warmup_per_chain')) is int and row['warmup_per_chain'] == NUTS_WARMUP
-                and type(row.get('draws_per_chain')) is int and row['draws_per_chain'] == NUTS_DRAWS_PER_CHAIN
-                and type(row.get('keep_every')) is int and row['keep_every'] == NUTS_KEEP_EVERY
-                and type(row.get('completed_chains')) is int and row['completed_chains'] == NUTS_CHAINS
-                and row.get('failed_chain') is None
+                and type(row.get('warmup_per_chain')) is int and row['warmup_per_chain'] == WARMUP
+                and type(row.get('draws_per_chain')) is int and row['draws_per_chain'] == DRAWS_PER_CHAIN
+                and type(row.get('keep_every')) is int and row['keep_every'] == KEEP_EVERY
                 and type(row.get('divergences')) is int and row['divergences'] == 0
-                and type(depth_hits) is int and depth_hits >= 0
-                and isinstance(tree_hits, list) and len(tree_hits) == NUTS_CHAINS
-                and all(type(value) is int and 0 <= value <= NUTS_DRAWS_PER_CHAIN for value in tree_hits)
-                and depth_hits == sum(tree_hits)
-                and depth_hits <= NUTS_CHAINS * NUTS_DRAWS_PER_CHAIN
-                and isinstance(energy_bfmi, list) and len(energy_bfmi) == NUTS_CHAINS
+                and finite_number(leapfrog_steps) and leapfrog_steps >= 1
+                and isinstance(step_sizes, list) and len(step_sizes) == CHAINS
+                and all(finite_number(value) and value > 0 for value in step_sizes)
+                and isinstance(energy_bfmi, list) and len(energy_bfmi) == CHAINS
                 and all(value is None or (finite_number(value) and value >= 0) for value in energy_bfmi)
                 and finite_number(mean_accept_prob) and 0 <= mean_accept_prob <= 1
                 and isinstance(row.get('devices'), list) and bool(row['devices'])
@@ -522,19 +556,19 @@ def formal_s0_gate_error(run_directory, divisions):
                 and type(claims) is int and 0 <= claims <= 36
                 and type(false_claims) is int and 0 <= false_claims <= claims
                 and finite_number(half_width) and half_width >= 0
-                and finite_number(rhat) and rhat < NUTS_RHAT_MAX
-                and finite_number(bulk_ess) and bulk_ess >= NUTS_BULK_ESS_MIN
-                and finite_number(tail_ess) and tail_ess >= NUTS_TAIL_ESS_MIN
+                and finite_number(rhat) and rhat < RHAT_MAX
+                and finite_number(bulk_ess) and bulk_ess >= BULK_ESS_MIN
+                and finite_number(tail_ess) and tail_ess >= TAIL_ESS_MIN
                 and isinstance(rank_ess, list) and len(rank_ess) == 6
                 and all(finite_number(value) for value in rank_ess)
-                and min(rank_ess) >= NUTS_RANK_SUBSET_ESS_MIN
+                and min(rank_ess) >= RANK_SUBSET_ESS_MIN
                 and isinstance(ranks, list) and len(ranks) == 6
                 and all(finite_number(value) and 0 <= value <= 1 for value in ranks)
             )
         except (KeyError, TypeError, ValueError, OverflowError):
             valid = False
         if not valid:
-            return f'world {row["world"]} does not meet the registered NUTS row requirements'
+            return f'world {row["world"]} does not meet the registered sampler row requirements'
     try:
         recomputed = review(rows, divisions, 'S0')
     except (KeyError, TypeError, ValueError, IndexError, ArithmeticError) as error:
@@ -554,13 +588,16 @@ def source_metadata():
         commit = subprocess.run(
             ['git', 'rev-parse', 'HEAD'], cwd=checkout, check=True, capture_output=True, text=True,
         ).stdout.strip()
+        model_tree = subprocess.run(
+            ['git', 'rev-parse', 'HEAD:model'], cwd=checkout, check=True, capture_output=True, text=True,
+        ).stdout.strip()
         status = subprocess.run(
             ['git', 'status', '--porcelain', '--untracked-files=normal'],
             cwd=checkout, check=True, capture_output=True, text=True,
         ).stdout
     except (OSError, subprocess.CalledProcessError):
-        return {'commit': None, 'working_tree_clean': None}
-    return {'commit': commit, 'working_tree_clean': not status}
+        return {'commit': None, 'model_tree': None, 'working_tree_clean': None}
+    return {'commit': commit, 'model_tree': model_tree, 'working_tree_clean': not status}
 
 
 def formal_source_error(source):
@@ -583,7 +620,7 @@ def software_metadata():
 
 def formal_software_error(software):
     if not isinstance(software, dict) or not isinstance(software.get('python'), str):
-        return 'formal runs require Python 3.13 and the pinned NUTS environment'
+        return 'formal runs require Python 3.13 and the pinned sampler environment'
     if re.fullmatch(r'3\.13\.\d+(?:[a-zA-Z0-9.+-]*)?', software['python']) is None:
         return f'formal runs require Python 3.13, found {software["python"]}'
     mismatches = [
@@ -592,8 +629,51 @@ def formal_software_error(software):
         if software.get(package) != expected
     ]
     if mismatches:
-        return f'formal runs require the pinned NUTS environment: {", ".join(mismatches)}'
+        return f'formal runs require the pinned sampler environment: {", ".join(mismatches)}'
     return None
+
+
+def write_atomically(path, text):
+    temporary = path.with_name(path.name + '.partial')
+    with temporary.open('w', encoding='utf-8') as stream:
+        stream.write(text)
+        stream.flush()
+        os.fsync(stream.fileno())
+    temporary.replace(path)
+
+
+def append_record(path, **fields):
+    with path.open('a', encoding='utf-8') as stream:
+        stream.write(json.dumps({'time': datetime.now(timezone.utc).isoformat(), **fields}) + '\n')
+
+
+def read_completed_rows(stream, world_count):
+    """Return the saved prefix of worlds, dropping only a final line cut off mid-write."""
+    stream.seek(0)
+    content = stream.read()
+    complete = content[:content.rfind(b'\n') + 1]
+    rows = [json.loads(line) for line in complete.splitlines()]
+    if len(rows) > world_count or not same_json_value([row.get('world') for row in rows], list(range(len(rows)))):
+        raise ValueError('saved worlds are not an ordered prefix of the registered worlds')
+    stream.seek(len(complete))
+    stream.truncate()
+    return rows
+
+
+def resume_error(saved, current):
+    """Return why a saved run cannot continue under the current code and environment."""
+    def comparable(run):
+        source = run.get('source') or {}
+        # Fewer workers may finish a run after a memory fault; this does not change any world's calculation.
+        return {**run, 'workers': None, 'source': {key: source.get(key) for key in ('model_tree', 'working_tree_clean')}}
+
+    if not isinstance(saved, dict):
+        return 'the saved run metadata is not a JSON object'
+    if current['source']['working_tree_clean'] is not True:
+        return 'resuming requires a clean source tree'
+    before, now = comparable(saved), comparable(json.loads(json.dumps(current)))
+    changed = sorted(key for key in before.keys() | now.keys() if not same_json_value(before.get(key), now.get(key)))
+    return f'the run was started with different {", ".join(changed)}' if changed else None
 
 
 def formal_runtime_error():
@@ -614,10 +694,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('scenario', choices=SCENARIOS)
     parser.add_argument('output', type=Path, help='New directory for the run and its report')
-    parser.add_argument('--workers', type=int, default=1)
+    parser.add_argument('--workers', type=int, default=FORMAL_WORKERS)
     parser.add_argument('--smoke', action='store_true', help='One short run with a separate seed; cannot pass a gate')
-    parser.add_argument('--development', action='store_true', help='Run the registered eight-world synthetic NUTS screen')
+    parser.add_argument('--development', action='store_true', help='Run the registered eight-world synthetic screen')
     parser.add_argument('--s0-run', type=Path, help='Completed passing formal S0 run directory required for formal S2/S3')
+    parser.add_argument('--resume', action='store_true', help='Continue an interrupted run at its first missing world')
     args = parser.parse_args()
     if args.workers < 1:
         parser.error('--workers must be positive')
@@ -628,8 +709,8 @@ def main():
     if args.scenario in ('S2', 'S3') and not args.smoke and args.s0_run is None:
         parser.error('formal S2/S3 requires --s0-run pointing to a completed passing formal S0 run')
     formal = not args.smoke and not args.development
-    if formal and args.scenario == 'S0' and args.workers != 1:
-        parser.error('formal S0 requires --workers 1')
+    if formal and args.workers > FORMAL_WORKERS:
+        parser.error(f'formal runs allow at most {FORMAL_WORKERS} workers')
     source = source_metadata()
     software = software_metadata()
     if formal and (reason := formal_source_error(source)):
@@ -639,15 +720,11 @@ def main():
     if formal and (reason := formal_runtime_error()):
         parser.error(reason)
     network = build_network()
-    if args.scenario in ('S2', 'S3') and not args.smoke:
-        if reason := formal_s0_gate_error(args.s0_run, network.divisions):
-            parser.error(reason)
-    args.output.mkdir(parents=True)
     seed = DEVELOPMENT_SEED if args.development else SEED
     world_count = DEVELOPMENT_WORLDS if args.development else WORLDS
     if args.smoke:
         world_count = 1
-    (args.output / 'run.json').write_text(json.dumps({
+    run = {
         'scenario': args.scenario, 'engine': ENGINE,
         'solver': {
             **SOLVER,
@@ -659,23 +736,57 @@ def main():
         'source': source, 'workers': args.workers, 'process_start_method': POOL_START_METHOD,
         'divisions': network.divisions, 'fixtures': len(network.fixtures),
         'history_manifest': HISTORY_MANIFEST, 'registered_target_manifest': TARGET_MANIFEST,
-    }, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+    }
+    if args.scenario in ('S2', 'S3') and not args.smoke:
+        if reason := formal_s0_gate_error(args.s0_run, network.divisions, source['model_tree']):
+            parser.error(reason)
+        run['s0_run'] = {
+            name: hashlib.sha256((args.s0_run / name).read_bytes()).hexdigest()
+            for name in ('run.json', 'worlds.jsonl', 'summary.json')
+        }
+    if args.resume:
+        if (args.output / 'summary.json').exists():
+            parser.error('this run already has a summary; there is nothing to resume')
+        try:
+            saved = json.loads((args.output / 'run.json').read_text(encoding='utf-8'))
+        except (OSError, ValueError) as error:
+            parser.error(f'cannot read the run to resume: {error}')
+        if reason := resume_error(saved, run):
+            parser.error(reason)
+    else:
+        args.output.mkdir(parents=True)
+        write_atomically(args.output / 'run.json', json.dumps(run, indent=2, allow_nan=False) + '\n')
 
-    requests = [(args.scenario, index, args.smoke, seed) for index in range(world_count)]
-    results = []
-    with create_worker_pool(args.workers) as pool:
-        with (args.output / 'worlds.jsonl').open('x', encoding='utf-8') as stream:
-            for result in pool.map(simulate_world, requests):
-                results.append(result)
-                stream.write(json.dumps(result, allow_nan=False) + '\n')
-                stream.flush()
-    summary = review(results, network.divisions, args.scenario)
-    if args.development:
-        summary['passed'] = None
-        summary['development_screen_passed'] = all('error' not in result for result in results)
-        summary['development_worlds'] = len(results)
-    report = json.dumps(summary, indent=2, allow_nan=False) + '\n'
-    (args.output / 'summary.json').write_text(report, encoding='utf-8')
+    with (args.output / 'worlds.jsonl').open('a+b') as stream:
+        try:
+            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            parser.error('another process is already writing this run')
+        try:
+            results = read_completed_rows(stream, world_count)
+        except (ValueError, AttributeError) as error:
+            parser.error(f'cannot resume from worlds.jsonl: {error}')
+        if args.resume:
+            append_record(args.output / 'resumptions.jsonl', first_world=len(results), workers=args.workers,
+                          commit=source['commit'])
+        requests = [(args.scenario, index, args.smoke, seed) for index in range(len(results), world_count)]
+        try:
+            with create_worker_pool(args.workers) as pool:
+                for result in pool.map(simulate_world, requests):
+                    results.append(result)
+                    stream.write((json.dumps(result, allow_nan=False) + '\n').encode())
+                    stream.flush()
+                    os.fsync(stream.fileno())
+        except (InfrastructureError, BrokenProcessPool) as error:
+            append_record(args.output / 'faults.jsonl', saved_worlds=len(results), workers=args.workers, error=str(error))
+            raise SystemExit(f'Stopped after {len(results)} saved worlds; continue with --resume. {error}') from None
+        summary = review(results, network.divisions, args.scenario)
+        if args.development:
+            summary['passed'] = None
+            summary['development_screen_passed'] = all('error' not in result for result in results)
+            summary['development_worlds'] = len(results)
+        report = json.dumps(summary, indent=2, allow_nan=False) + '\n'
+        write_atomically(args.output / 'summary.json', report)
     print(report, end='')
     if (summary['passed'] is False and not args.development) or (
             any('error' in result for result in results) and (args.smoke or args.development)):
