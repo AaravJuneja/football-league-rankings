@@ -701,7 +701,7 @@ Keep every sixth post-warmup draw within each chain, giving 2,000 draws total fo
 **Sampler diagnostics and failure handling.** A world is a fit failure if any chain is incomplete or nonfinite, any post-warmup transition diverges, or the post-warmup draws miss any of these diagnostics:
 
 - Rank-normalized split `R-hat` must be below 1.01, and bulk and tail effective sample sizes must each be at least 400 for all five hyperparameters, joint match log likelihood, nine headline league figures, 36 headline pair contrasts, nine roster-mean strengths, and 36 roster-mean contrasts.
-- The raw-scale effective sample size of each of the six rank quantities on the balanced 1,000-candidate rank subset must be at least 900, before dropping the final candidate. This is an MCMC diagnostic threshold, not proof that the 999 rank draws are independent.
+- The raw-scale effective sample size of each of the six rank quantities on the balanced 1,000-candidate rank subset must be at least 630, before dropping the final candidate. This is an MCMC diagnostic threshold, not proof that the 999 rank draws are independent.
 
 Report tree-depth saturation and energy Bayesian fraction of missing information for every chain. They are diagnostics, not additional pass thresholds. Count every fit failure as uncovered under the existing 1% failure gate. Do not remove a failed chain, replace a world, selectively retry worlds, or tune the sampler after inspecting formal rank results. The six randomized-rank KS tests, coverage bounds, false-claim rule, and all other S0 gates remain unchanged.
 
@@ -724,7 +724,17 @@ JAX_PLATFORM_NAME=cpu JAX_ENABLE_X64=true OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS
   --output .pilot-local/europe-history/registered-nuts-20261224/rank-ess-reference.json
 ```
 
-Run the development screen with the pinned environment and registered GPU settings:
+**Reference result and calibrated ESS amendment.** The saved no-fit result reports 67,770 failures among 100,000 independent arrays at threshold 900, with a one-sided 95% upper bound of 0.680132. The preregistered rule selected threshold 630: 457 failures and an upper bound of 0.004937, below the 0.005 risk budget. Apply 630 to the rank-subset ESS fit-failure check. Keep the 999-rank protocol, the current 3,000 post-warmup transitions per chain, every-sixth-draw retention, target, warmup, seeds, and every other diagnostic or model gate unchanged. This calibrates only finite-sample variability of the raw ESS estimator under the registered independent-normal reference; it is not evidence that NUTS chains are independent. Rerun all eight fixed development worlds from scratch in `.pilot-local/europe-history/registered-nuts-20261224/development-calibrated-ess/`. Do not start formal S0 unless this screen passes and the same reviewer approves it.
+
+After the cutoff amendment is reviewed and pushed, run the new development screen with the pinned GPU environment:
+
+```sh
+JAX_PLATFORM_NAME=gpu JAX_ENABLE_X64=true OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  uv run --with-requirements requirements-nuts.txt --python 3.13 \
+  python -m model.simulate S0 .pilot-local/europe-history/registered-nuts-20261224/development-calibrated-ess --development
+```
+
+Historical command for the completed 3,000-transition, every-sixth-draw development screen:
 
 ```sh
 JAX_PLATFORM_NAME=gpu JAX_ENABLE_X64=true OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
