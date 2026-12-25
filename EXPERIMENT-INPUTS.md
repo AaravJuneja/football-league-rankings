@@ -147,18 +147,33 @@ Run `python3 -m model.inputs` from the checkout to check both pinned manifests a
 
 ## Input corrections, 25 December 2026
 
-A [source recheck](PILOT.md#later-domestic-source-audit-25-december-2026) found errors in the frozen files. The files and hashes above are unchanged. The corrected copies are local, and the code has loaded them since the [S0 input amendment](EXPERIMENTS.md#s0-input-amendment-25-december-2026).
+A [source recheck](PILOT.md#later-domestic-source-audit-25-december-2026) found errors in the frozen files. The files and hashes above are unchanged. The corrected copies are local and follow the [revised eligibility rule](EXPERIMENTS.md#s0-input-amendment-25-december-2026): a match counts once, on the day it finished, if regulation time was played to the end, even across two dates.
 
 | Frozen file set | Correction | Corrected copy |
 | --- | --- | --- |
-| Five-season history, `development-v1` | Exclude Alcorcón versus Zaragoza (2020/21), Bochum versus Mönchengladbach (2021/22), and Granada versus Athletic Club (2023/24). Move Zaragoza versus Andorra to 20 January 2024. | `development-v2`: 19,791 fixtures, 19,367 without qualifying, 26 exclusions |
-| 2025/26 targets, `development-targets-2025-v1` | Exclude Sporting Gijón versus Leganés. Move Cádiz versus Almería to [8 February 2026](https://www.laliga.com/partido/temporada-2025-2026-laliga-hypermotion-cadiz-cf-ud-almeria-25). Record [Moreirense versus AVS](https://resultados.fpf.pt/Match/GetMatchInformation?matchId=2346667) and [Casa Pia versus Rio Ave](https://resultados.fpf.pt/Match/GetMatchInformation?matchId=2346673) as draws. | `development-targets-2025-v3`: 3,573 fixtures, 3,372 of them domestic |
+| Five-season history, `development-v1` | Exclude Alcorcón versus Zaragoza (2020/21) and Bochum versus Mönchengladbach (2021/22). Restore the 13 split matches below. Move Zaragoza versus Andorra to 20 January 2024. | `development-v3`: 19,805 fixtures, 19,381 without qualifying, 12 exclusions |
+| 2025/26 targets, `development-targets-2025-v1` | Add the four split matches below. Move Sporting Gijón versus Leganés to [2 March 2026](https://www.cdleganes.com/lega-earns-a-point-at-el-molinon-0-0), when it finished, and Cádiz versus Almería to [8 February 2026](https://www.laliga.com/partido/temporada-2025-2026-laliga-hypermotion-cadiz-cf-ud-almeria-25). Record [Moreirense versus AVS](https://resultados.fpf.pt/Match/GetMatchInformation?matchId=2346667) and [Casa Pia versus Rio Ave](https://resultados.fpf.pt/Match/GetMatchInformation?matchId=2346673) as draws. | `development-targets-2025-v4`: 3,578 fixtures, 3,377 of them domestic |
 
-- **Rosters** are byte-identical in both corrected sets, and both pass the checks in `model.inputs` when given their own manifest hashes. Target v3 replaces an earlier local v2 that had only the two Portuguese corrections.
-- **Two-season comparison:** its frozen `primary-inputs.csv` contains the same four 2025/26 errors. A [replay with all four corrected](EXPERIMENTS.md#input-correction-check-25-december-2026) leaves the verdict unchanged.
-- **Simulation network:** the three excluded matches are part of the 19,370 fixtures used by S0. This is a change to the simulation inputs, so S0 is repeated on the corrected network before S2 and S3.
+**Split matches restored to the history, with the date each finished**
+
+| Season | Matches |
+| --- | --- |
+| 2020/21 | Paris Saint-Germain versus İstanbul Başakşehir (9 December 2020) |
+| 2021/22 | Vitesse versus Sparta Rotterdam (19 April 2022) |
+| 2022/23 | Slovácko versus Köln (28 October 2022); Groningen versus NEC (25 April 2023); Groningen versus Ajax (16 May 2023) |
+| 2023/24 | Ajax versus Feyenoord (27 September 2023); AZ versus NEC and RKC versus Ajax (both 6 December 2023); Udinese versus Roma (25 April 2024) |
+| 2024/25 | Nacional versus Benfica (19 December 2024); Nacional versus Porto (12 January 2025); Heracles versus Groningen (28 January 2025); Fiorentina versus Inter (6 February 2025) |
+
+Granada versus Athletic Club (11 December 2023) and [Santa Clara versus Benfica](https://www.slbenfica.pt/en-us/agora/noticias/2021/01/03/direto-futebol-jogo-santa-clara-benfica-12-jornada-liga-nos) (4 January 2021) were also split. Both were already in the freeze and stay in.
+
+**Split matches added to the 2025/26 targets:** Ceuta versus Almería (26 November 2025), Ajax versus Groningen (2 December 2025), Sparta Rotterdam versus NEC (17 February 2026), and NAC Breda versus Heerenveen (11 May 2026). Sources are in the [exclusions table](#fixtures-and-exclusions). NAC stays the home side because about 82 of the 90 minutes were played in Breda. Nantes versus Toulouse never finished and stays out.
+
+- **Rosters** are byte-identical in both corrected sets. Without the two qualifying legs, the 2025/26 season-start sample has 3,576 targets.
+- **Two-season comparison:** its frozen `primary-inputs.csv` contains the same 2025/26 date and outcome errors. It keeps the single-sitting rule, under which Sporting Gijón versus Leganés is excluded. A [replay with those corrections](EXPERIMENTS.md#input-correction-check-25-december-2026) leaves the verdict unchanged.
+- **Simulation network:** the history changes alter the fixtures used by S0, so S0 is repeated on the corrected network before S2 and S3.
+- **Superseded copies:** the local `development-v2` and `development-targets-2025-v2` and `v3` were never used in a formal run.
 
 | Corrected manifest | SHA-256 |
 | --- | --- |
-| `development-v2/manifest.json` | `9722cc05f1cb3bff1011a83c804d713c14402e7f5c48ae130e2cb63527e1b0be` |
-| `development-targets-2025-v3/manifest.json` | `44c4bac9f73cd5e6fe208669a2ed7fb8924019131100f589e1c3b1cc255c44f1` |
+| `development-v3/manifest.json` | `7635b52ab31759182a53459334e409d32a4d5fd458549e662be2fc1ec6b49217` |
+| `development-targets-2025-v4/manifest.json` | `dfcc1bfcb74995d9809e05ca1f7035123486ac1ccfd31ebfa51fa38ae57a6f20` |

@@ -12,7 +12,7 @@ Every number in this brief is either a count from the research documents or a re
 
 **Primary job.** Answer "how strong is this league, top to bottom, and how sure can anyone be?" in one view, and make the second half of that question as visible as the first.
 
-**What makes it different.** Opta already publishes a global league ordering (see [FINDINGS.md section G](FINDINGS.md#g-major-league-comparisons)). The open space is not another ordering. It is a comparison that:
+**What makes it different.** Opta already publishes a global league ordering (see [FINDINGS.md section G](FINDINGS.md#g-major-league-comparisons)). Two newer sites also publish uncertainty for whole leagues ([RANKING-SYSTEMS.md](RANKING-SYSTEMS.md#lessons-from-newer-systems)), so point 2 below is no longer unique by itself. The open space is not another ordering. It is a comparison that:
 
 1. draws every club in every league, so a strong top cannot stand in for a weak bottom ([RANKING-SYSTEMS.md, implications](RANKING-SYSTEMS.md#implications-for-the-project));
 2. places a league against others only as far as real matches between them allow, and says plainly where that stops ([METHODOLOGY.md, how leagues are connected](METHODOLOGY.md#how-leagues-are-connected));

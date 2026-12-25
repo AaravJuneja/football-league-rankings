@@ -72,7 +72,7 @@ Checked **22 December 2026**. Accuracy figures are the authors' own and were not
 
 - **Whole leagues.** The Glicko project's league rating is a weighted average of the top eight clubs. Opta publishes [all-club, top-ten, and top-five averages](https://theanalyst.com/articles/strongest-football-leagues-in-the-world-opta-power-rankings), which shows how much the choice matters.
 - **Visible limits.** In the Glicko project's [published league file](https://github.com/andreyshelopugin/SportsRatings), 84 of 250 leagues had no international match in the last three seasons, yet 244 are marked comparable. Its test also accepts links through promotion and relegation, which this project does not treat as enough on its own.
-- **Ranges.** None of the systems above was found to publish a rank range for each league.
+- **Ranges.** None of the systems above was found to publish a rank range for each league. A 25 December 2026 search found two sites that publish league uncertainty. The [Beaumont Index](https://beaumontindex.com/rankings/leagues/) gives 229 leagues an 80% band and a rank range, and withholds an exact rank where the evidence is weak; its rating also uses squad strength, player moves and an optional manual correction. [Betalzer](https://betalzer.com/power-ranking/) gives 24 linked leagues margins of about 95% and ranks nine unlinked leagues only internally. Any accuracy figures are the sites' own and were not checked here.
 
 **Reuse.** The Glicko repository is marked MIT, but its match data come from Flashscore and are shared for noncommercial research. Treat it as a reference, not an input. nfelo's code is MIT; its data sources carry their own terms.
 
