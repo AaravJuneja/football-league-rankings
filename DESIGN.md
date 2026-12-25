@@ -6,7 +6,7 @@ Every number in this brief is either a count from the research documents or a re
 
 ## 1. What the product is
 
-**Subject.** The playing strength of entire senior men's domestic leagues, measured across every club in the league, with about ten completed seasons of history where the results support it.
+**Subject.** The playing strength of entire senior men's domestic leagues, measured across every club in the league, with history going as far back as the checked results support.
 
 **Audience.** Football readers who already argue about league strength (fans, writers, analysts, scouts) and want something more defensible than a coefficient table or a top-five comparison. The secondary audience is the technically curious reader who opens the method and the data.
 
@@ -33,7 +33,7 @@ The first release is an **experimental comparison of the nine audited European d
 - **Works without JavaScript.** The chart, its table and every explanation are in the page itself.
 - **Invented data until release.** Design with fictional clubs and leagues, marked as an example on the page, so that a screenshot cannot pass for a finding.
 - **Plain title:** Whole Table. No wordmark.
-- **Left for later:** head-to-head views, reordering by thirds, and a ten-season history.
+- **Left for later:** head-to-head views, reordering by thirds, and season-by-season history.
 
 ## 2. Working identity
 
@@ -164,7 +164,7 @@ Ratings are continuous through a season, so a league's profile is published from
 2. **The whole table.** Every club drawn on one line, with the thirds bracketed.
 3. **Position** as a range, only if the state allows one.
 4. **Evidence ledger,** summarized in one plain sentence first, the table second.
-5. **History.** Ten seasons where supported, with breaks drawn as gaps.
+5. **History.** Every season the checked data supports, with the first season stated and breaks drawn as gaps.
 6. **Sources and how to dispute** a result, identity, or position.
 
 ### The index: three registers, one scale
@@ -446,7 +446,7 @@ Decision ownership for the project direction now sits with the design and direct
 | First release | Experimental European comparison with ranges; observed tables as supporting pages. See [first release scope](#first-release-scope). | The release checks fail, or the ranges are too wide to say anything useful. |
 | Connections | Placement rests on match links, direct or through other leagues. Promotion and relegation continuity may inform ratings but cannot place a division alone. Friendlies, national teams, player moves, valuations, and finances are not links. See [what counts as a connection](#what-counts-as-a-connection). | A new pre-registered test using different evidence or a different model. |
 | Seasons in progress | Profiles publish from the first round with an as-of date, season status, and wider intervals for clubs rated mainly from earlier seasons. Clubs without enough rated matches withhold the whole-table estimate and position; a labelled rated-clubs-only figure may be shown. See [seasons in progress](#seasons-in-progress). | Early-season estimates prove too unstable to publish. Delay the current-season view until a threshold of rounds is reached and keep the last completed season in history. |
-| History window | The ten most recent seasons completed before the data cutoff: 2016/17 to 2025/26 for August to May calendars, the matching ten calendar years elsewhere. Shorter where evidence is thinner, with gaps shown. | Source coverage. |
+| History window | As far back as each league's checked data supports, with no fixed first season. The ten most recent completed seasons come first. Histories can start in different years, with gaps shown. | Source coverage. |
 | Freshness | Updated after confirmed results; no in-play ratings in the first release; the word "live" is not used. The latency target waits for measurement. | In-play becomes a funded, evidenced workstream. |
 | Corrections | Link to the [public problem report](https://github.com/AaravJuneja/whole-table/issues/new?template=report-a-problem.yml) from the site and source notes. Submitting needs a GitHub account. Readers can report fixture, club, methodology and site problems. | The owner changes the reporting channel. |
 | Data for the pilot | Openly licensed and public-domain inputs only, worked offline. Provider outreach waits until the pilot shows which gaps matter. | Pilot shows open data cannot support the panel. |

@@ -1,6 +1,6 @@
 # Whole Table
 
-Research on men's domestic football league strength. Every eligible club counts equally, and estimates come with uncertainty ranges. The goal is to cover smaller markets, lower tiers, and about a decade of history where the match evidence supports it.
+Research on men's domestic football league strength. Every eligible club counts equally, and estimates come with uncertainty ranges. The goal is to cover smaller markets, lower tiers, and as much history as the match evidence supports.
 
 **Status (25 December 2026):** the research repository is public for [Hack Club SLOP](https://slop.hackclub.com/). No rankings have been released. An [early approximation](EXPERIMENTS.md#how-wide-are-the-ranges) could not separate about half the pairs among nine European divisions. The revised model has since passed its [simulations with invented results](EXPERIMENTS.md#known-answer-checks). It has not been tested on real matches yet.
 
