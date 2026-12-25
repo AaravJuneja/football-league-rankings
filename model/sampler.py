@@ -498,14 +498,15 @@ class JointPosterior:
         step_size, log_average, error_average = INITIAL_STEP_SIZE, 0.0, 0.0
         for transition, length in enumerate(lengths):
             # The cap bounds a badly adapted step size; sample() fails any fit whose draws could reach it.
-            steps = int(np.clip(length / step_size, 1, MAX_LEAPFROG_STEPS - 1))
+            length = min(length, (MAX_LEAPFROG_STEPS - 1) * step_size)
+            steps = min(int(np.ceil(length / step_size)), MAX_LEAPFROG_STEPS)
             for chain, rng in enumerate(momentum_rngs):
                 momentum[:, chain] = rng.standard_normal(count)
             energy = potential + 0.5 * np.einsum('ij,ij->j', momentum, momentum)
             next_position[:], next_gradient[:] = position, gradient
             with np.errstate(invalid='ignore', over='ignore'):
                 next_potential, next_coordinates, decoded = world.trajectory(
-                    next_position, momentum, next_gradient, step_size, steps)
+                    next_position, momentum, next_gradient, length / steps, steps)
                 next_energy = next_potential + 0.5 * np.einsum('ij,ij->j', momentum, momentum)
                 change = next_energy - energy
             change[~np.isfinite(change)] = np.inf

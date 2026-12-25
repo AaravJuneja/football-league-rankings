@@ -786,11 +786,14 @@ Keep every fourth draw, giving 2,000 for the figures. Every second kept draw giv
 
 - Sampling, conditional fits, match likelihoods and league shares run in C on the CPU. JAX remains the reference density in the tests and supplies the ESS and R-hat functions. The compiled potential agreed with it to 2e-10 and the gradient to 5e-13 on three development worlds.
 - The four chains share one step size, dual-averaged over their mean acceptance, instead of adapting one each. It is fixed after warmup. `step_sizes` therefore repeats one value.
+- Initial positions, momenta and acceptance draws come from NumPy generators seeded by the same chain streams, instead of JAX keys. The leapfrog rule is unchanged: take `ceil(length / step size)` steps of equal size, so that each trajectory has exactly the drawn length.
 - The map's triangular factor is rounded to float32 before use. The rounded map is still fixed and exact, because the density is computed for the map that is used.
-- Newton fits reuse a factorization while they converge quickly, and always compute the evidence from a fresh one. This only affects the choice of map.
+- Newton fits reuse a factorization while they converge quickly. Convergence and the evidence always use a fresh one. This only affects the choice of map.
 - League shares use the identity that the two points shares in a pair sum to one. They match `summary.whole_rosters` to 1e-15.
-- Each of the two workers is pinned to the three cores behind one L3 cache and uses three threads. More threads were slower. Float64 results can differ in the last digits between compilers and processors, so `run.json` records the compiler, flags, processor and kernel hash, and `--resume` requires them to match. S2 and S3 require the same kernel hash.
-- An out-of-memory error stops the run in the same way as a JAX runtime fault.
+- Each of the two workers is pinned to the three cores behind one L3 cache and uses three threads. More threads were slower. Float64 results can differ in the last digits between compilers and processors, so `run.json` records the compiler, flags, glibc, processor, and the hashes of the C source and compiled library, and `--resume` requires them to match. S2 and S3 require the same kernel hash.
+- An out-of-memory error, or fewer OpenMP threads than registered, stops the run instead of counting as a fit failure. A nonfinite true value or rank likelihood fails its world.
+
+**Compiled screen, 25 December 2026.** The eight-world screen was repeated from clean commit `b4d5516` in `.pilot-local/europe-history/registered-hmc-20261225/development-c/`, killed on purpose and resumed at the fifth world. All eight worlds passed with no divergences. Maximum R-hat was 1.0032, minimum bulk ESS 1,732, minimum tail ESS 2,534 and minimum rank-subset ESS 828. Rank positions were within 0.051 of the GPU rows, and median half-widths within 2.8 points. Apart from timing, every row was identical to an uninterrupted trial in `native-trial/`. Worlds averaged 21.9 seconds with two running at once, or about 55 minutes for 300. This screen clears no formal gate.
 
 ### Checks before publication
 

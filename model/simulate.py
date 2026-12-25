@@ -169,6 +169,8 @@ def calibration_ranks(log_likelihoods, truth_coordinates, truth, outcomes, coord
     selected_coordinates = coordinates[:CALIBRATION_DRAWS]
     actual = log_likelihoods(truth[None, :], outcomes)[0]
     comparison = log_likelihoods(selected, outcomes)
+    if not np.isfinite(actual) or not np.isfinite(comparison).all():
+        raise ValueError('Rank likelihoods are not finite')
     less = np.append((selected_coordinates < truth_coordinates).sum(axis=0), np.sum(comparison < actual))
     equal = np.append((selected_coordinates == truth_coordinates).sum(axis=0), np.sum(comparison == actual))
     jitter = np.array([rng.integers(count + 1) for count in equal]) + rng.random(len(less))
@@ -254,6 +256,8 @@ def simulate_world(request):
         chain_headline, chain_means = (np.asarray(values) for values in zip(*chain_figures, strict=True))
         headline, means = (values[:, ::KEEP_EVERY].reshape((-1, values.shape[2])) for values in (chain_headline, chain_means))
         true_headline, true_means = league_figures(NETWORK, truth[None, :])
+        if not np.isfinite(true_headline).all() or not np.isfinite(true_means).all():
+            raise ValueError('The true league figures are not finite')
         pairs = np.triu_indices(len(NETWORK.divisions), k=1)
         differences = headline[:, pairs[0]] - headline[:, pairs[1]]
         true_difference = (true_headline[:, pairs[0]] - true_headline[:, pairs[1]])[0]
@@ -339,6 +343,7 @@ def initialize():
         os._exit(1)
     identity = current_process()._identity
     native.pin_worker(identity[0] - 1 if identity else 0)
+    native.require_threads(THREADS)
     NETWORK = build_network()
     JOINT_POSTERIOR = JointPosterior(NETWORK)
 
@@ -534,6 +539,7 @@ def formal_s0_gate_error(run_directory, divisions, model_tree):
                 and finite_number(leapfrog_steps) and 1 <= leapfrog_steps <= MAX_LEAPFROG_STEPS
                 and isinstance(step_sizes, list) and len(step_sizes) == CHAINS
                 and all(finite_number(value) and not step_cap_reachable(value) for value in step_sizes)
+                and len(set(step_sizes)) == 1
                 and isinstance(energy_bfmi, list) and len(energy_bfmi) == CHAINS
                 and all(value is None or (finite_number(value) and value >= 0) for value in energy_bfmi)
                 and finite_number(mean_accept_prob) and 0 <= mean_accept_prob <= 1
@@ -673,6 +679,7 @@ def formal_runtime_error():
         import jax
         x64_enabled = bool(jax.config.read('jax_enable_x64'))
         cores = len(native.cache_groups()[0])
+        native.require_threads(THREADS)
     except Exception as error:
         return f'formal runs require JAX with float64 enabled: {error}'
     if not x64_enabled:

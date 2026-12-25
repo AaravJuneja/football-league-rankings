@@ -2,7 +2,9 @@ from datetime import date
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -19,7 +21,7 @@ from model.sampler import DRAWS_PER_CHAIN, KEEP_EVERY, MAP_TAPER, WARMUP, JointP
 from model.rank_ess_reference import binomial_upper_bound
 from model.simulate import (
     ENGINE, FORMAL_WORKERS, InfrastructureError, PINNED_SOFTWARE, POOL_START_METHOD, SEED, SOLVER, TARGET_MANIFEST, WORLDS,
-    formal_s0_gate_error, create_worker_pool, formal_software_error, initialize, main as simulate_main,
+    calibration_ranks, formal_s0_gate_error, create_worker_pool, formal_software_error, initialize, main as simulate_main,
     rank_chain_diagnostics, read_completed_rows, resume_error, review, simulate_world, smoke_solver_metadata, source_metadata,
 )
 from model.strength import Network, conditional_fit, log_probability
@@ -242,8 +244,9 @@ class JointPosteriorTests(unittest.TestCase):
                 ('rank_subset_ess', [float('inf')] * 6),
                 ('energy_bfmi', []),
                 ('step_sizes', [0.3] * 3),
-                ('step_sizes', [0.3, 0.3, 0.3, 0.0]),
-                ('step_sizes', [0.3, 0.3, 0.3, 0.01317]),
+                ('step_sizes', [0.0] * 4),
+                ('step_sizes', [0.01317] * 4),
+                ('step_sizes', [0.3, 0.3, 0.3, 0.29]),
                 ('mean_leapfrog_steps', None),
                 ('mean_leapfrog_steps', 1000.0),
             )
@@ -643,6 +646,39 @@ class JointPosteriorTests(unittest.TestCase):
             reference = jacobian @ np.linalg.inv(factor.T @ factor) @ jacobian.T
             np.testing.assert_allclose(np.tril(covariance), np.tril(reference), atol=1e-9)
             np.testing.assert_allclose(variance, np.diag(reference), atol=1e-9)
+
+    def test_a_smaller_thread_team_stops_the_process(self):
+        result = subprocess.run(
+            [sys.executable, '-c', 'from model import native; native.require_threads(3)'],
+            env={**os.environ, 'OMP_THREAD_LIMIT': '1'}, cwd=Path(__file__).resolve().parents[1],
+            capture_output=True, text=True,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('OpenMP supplied 1 of 3 threads', result.stderr)
+
+    def test_conditional_fit_recovers_from_a_misleading_cached_factor(self):
+        posterior = JointPosterior(small_network())
+        outcomes = np.array([1, 0, 2, 1])
+        expected = posterior.world(outcomes).conditional_fit(None, None, np.zeros(5))
+        world = posterior.world(outcomes)
+        world.factor = np.asfortranarray(np.eye(world.count) * 1e8)
+        actual = world.conditional_fit(None, None, np.zeros(5))
+        np.testing.assert_allclose(actual.mode, expected.mode, atol=1e-5)
+        self.assertAlmostEqual(actual.log_evidence, expected.log_evidence, places=7)
+
+    def test_nonfinite_truths_and_tiny_thresholds_are_not_ranked_silently(self):
+        network = small_network()
+        posterior = JointPosterior(network)
+        outcomes = np.array([1, 1, 1, 1])
+        state = np.zeros(len(network.index))
+        state[network.thresholds] = 1e-18
+        expected = log_probability(network.design @ state, state[network.threshold_index], outcomes).sum()
+        np.testing.assert_allclose(posterior.log_likelihoods(state[None, :], outcomes), [expected])
+        with self.assertRaises(ValueError):
+            calibration_ranks(lambda states, _: np.full(len(states), -np.inf), np.zeros(5), state, outcomes,
+                              np.zeros((3, 5)), np.tile(state, (3, 1)), np.random.default_rng(1))
+        with self.assertRaises(ValueError):
+            native.league_shares({'A': np.full((1, 3), 800.0), 'B': np.full((1, 3), -800.0)}, [0.3], [0.5])
 
     def test_compiled_league_shares_match_the_published_definition(self):
         rng = np.random.default_rng(88)

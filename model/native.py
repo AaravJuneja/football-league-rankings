@@ -4,6 +4,7 @@ import ctypes
 import hashlib
 import os
 from pathlib import Path
+import platform
 import subprocess
 
 import numpy as np
@@ -49,16 +50,16 @@ def processor():
     return 'unknown'
 
 
-def build_metadata():
+def build_inputs():
     return {
-        'compiler': compiler_version(), 'flags': ' '.join((*FLAGS, *LIBRARIES)), 'processor': processor(),
+        'compiler': compiler_version(), 'libc': ' '.join(platform.libc_ver()), 'flags': ' '.join((*FLAGS, *LIBRARIES)), 'processor': processor(),
         'kernel_sha256': hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
     }
 
 
 def load_library():
     """Compile once for this source, compiler and processor, then reuse the cached library."""
-    key = hashlib.sha256(repr(sorted(build_metadata().items())).encode()).hexdigest()[:16]
+    key = hashlib.sha256(repr(sorted(build_inputs().items())).encode()).hexdigest()[:16]
     directory = Path(os.environ.get('XDG_CACHE_HOME') or Path.home() / '.cache') / 'football-league-rankings'
     library = directory / f'kernel-{key}.so'
     if not library.exists():
@@ -67,18 +68,31 @@ def load_library():
         subprocess.run([COMPILER, *FLAGS, str(SOURCE), '-o', str(temporary), *LIBRARIES], check=True)
         temporary.replace(library)
     loaded = ctypes.CDLL(str(library))
+    loaded.sha256 = hashlib.sha256(library.read_bytes()).hexdigest()
     pointer, integer, real = ctypes.c_void_p, ctypes.c_int, ctypes.c_double
     loaded.trajectory.argtypes = [pointer] * 4 + [real, integer, pointer, pointer]
     loaded.log_likelihoods.argtypes = [pointer, pointer, integer, pointer]
     loaded.league_shares.argtypes = [pointer] * 3 + [integer, integer, pointer, integer, integer, pointer]
     loaded.conditional.argtypes = [pointer] * 6
     loaded.conditional.restype = real
+    loaded.team_size.argtypes, loaded.team_size.restype = [integer], integer
     for function in (loaded.trajectory, loaded.log_likelihoods, loaded.league_shares):
         function.restype = None
     return loaded
 
 
 LIBRARY = load_library()
+
+
+def build_metadata():
+    return {**build_inputs(), 'library_sha256': LIBRARY.sha256}
+
+
+def require_threads(threads):
+    """Fail the process, not a world, when OpenMP cannot supply the registered threads."""
+    supplied = LIBRARY.team_size(threads)
+    if supplied != threads:
+        raise OSError(f'OpenMP supplied {supplied} of {threads} threads; check OMP_THREAD_LIMIT and OMP_DYNAMIC')
 
 
 def cache_groups():
@@ -130,6 +144,8 @@ def league_shares(rosters, home, threshold, threads=None):
         ratings.ctypes.data, home.ctypes.data, threshold.ctypes.data, draws, clubs, ends.ctypes.data, len(ends),
         threads or default_threads(), shares.ctypes.data,
     )
+    if not np.isfinite(shares).all():
+        raise ValueError('League shares are not finite')
     return shares
 
 
@@ -140,6 +156,7 @@ class NativePosterior:
         means, fixed, kinds, gaps, parents, parent_kinds, parent_bases, parent_gaps = structure
         self.count = len(means)
         self.threads = threads or default_threads()
+        require_threads(self.threads)
         self.thresholds = np.asarray(network.thresholds)
         used = parents >= 0
         if max(gaps.max(), parent_gaps.max(initial=0)) >= MAX_GAP or len(self.thresholds) > MAX_THRESHOLDS:
@@ -188,8 +205,8 @@ class NativePosterior:
     def conditional_fit(self, _network, _outcomes, coordinates, start=None):
         """Mode, factor and Laplace evidence, as in strength.conditional_fit.
 
-        Newton steps reuse the last factorization while they still converge quickly. The evidence always uses a
-        fresh factorization at the mode. The factor is upper triangular: factor.T @ factor is the precision.
+        Newton steps reuse the last factorization while they still converge quickly. Convergence and the evidence
+        always use a fresh factorization at the mode. The factor is upper triangular: factor.T @ factor is the precision.
         """
         scale, coefficient = self.prior_terms(coordinates)
         state = self.arrays['mean0'].copy() if start is None else np.array(start, dtype=float)
@@ -224,11 +241,10 @@ class NativePosterior:
             decrease = gradient @ step
             if not np.isfinite(decrease):
                 raise RuntimeError('Conditional fit became nonfinite')
-            if decrease < NEWTON_TOLERANCE:
-                self.factor = factorize(state)
+            if fresh and decrease < NEWTON_TOLERANCE:
                 evidence = objective - np.log(scale).sum() - np.log(self.factor.diagonal()).sum()
                 return ConditionalFit(state, self.factor, float(evidence))
-            if not fresh and decrease > SLOW_NEWTON_DECREASE * previous:
+            if not fresh and (decrease < NEWTON_TOLERANCE or decrease > SLOW_NEWTON_DECREASE * previous):
                 self.factor, fresh, previous = factorize(state), True, np.inf
                 continue
             size = 1.0

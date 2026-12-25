@@ -28,6 +28,15 @@ typedef struct {
     v4 *w, *z, *s, *sb, *e, *zb, *acc;           /* work space; acc has n rows per thread */
 } model;
 
+/* Threads OpenMP actually supplies for a request. */
+int team_size(int threads) {
+    int size = 0;
+#pragma omp parallel num_threads(threads)
+#pragma omp single
+    size = omp_get_num_threads();
+    return size;
+}
+
 static int split_triangle(int n, int part, int parts) {
     return part == parts ? n : (int)(n * sqrt((double)part / parts));
 }
@@ -66,9 +75,10 @@ static void lower_tmul(const float *L, int from, int to, const v4 *restrict x, v
 /* Draw-threshold terms that every match in a group shares: log(1 - exp(-2t)) and its derivative. */
 static void draw_terms(const model *k, const v4 *s, v4 *value, v4 *slope) {
     for (int t = 0; t < k->nt; t++) {
-        v4 x = EXP(V(-2.) * s[k->thr[t]]);
-        value[t] = LOG(V(1) - x);
-        slope[t] = V(2.) * x / (V(1) - x);
+        LANES {
+            double x = s[k->thr[t]][c], keep = -expm1(-2 * x);
+            value[t][c] = log(keep); slope[t][c] = 2 * exp(-2 * x) / keep;
+        }
     }
 }
 
@@ -104,7 +114,8 @@ static void potential_gradient(const model *k, const v4 *restrict u, v4 *restric
     static const double LOCATION[5] = {-0.69314718055994530942, 1.38629436111989061883, -2.30258509299404568402,
                                        -0.35667494393873237891, -1.20397280432593599262};
     static const double SCALE[5] = {.3, .6, .6, .4, .5};
-    const int n = k->n, threads = k->threads;
+    const int n = k->n;
+    int team = 0;
     const double T = k->taper;
     const v4 one = V(1), zero = V(0);
     v4 h[5], q[5], tapered[5], tapered_slope[5], curved[5], curved_slope[5];
@@ -140,9 +151,11 @@ static void potential_gradient(const model *k, const v4 *restrict u, v4 *restric
     v4 log_prior = zero, log_scale = zero, hyper[5] = {0}, linear[5] = {0}, quadratic[5] = {0}, scaling[5] = {0};
     for (int b = 0; b < 5; b++) log_scale += V(k->lsum[b]) * tapered[b];
 
-#pragma omp parallel num_threads(threads)
+#pragma omp parallel num_threads(k->threads)
     {
-        int me = omp_get_thread_num();
+        const int me = omp_get_thread_num(), threads = omp_get_num_threads();
+#pragma omp single
+        team = threads;
         v4 *own = k->acc + (size_t)me * n;
         int from = split_triangle(n, me, threads), to = split_triangle(n, me + 1, threads);
         lower_mul(k->L, from, to, u + 5, w);
@@ -228,7 +241,7 @@ static void potential_gradient(const model *k, const v4 *restrict u, v4 *restric
     }
     if (value) {
         v4 total = log_prior + log_scale;
-        for (int t = 0; t < threads; t++) total += part[t];
+        for (int t = 0; t < team; t++) total += part[t];
         LANES value[c] = -total[c];
     }
 }
