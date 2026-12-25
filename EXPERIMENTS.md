@@ -782,6 +782,16 @@ Keep every fourth draw, giving 2,000 for the figures. Every second kept draw giv
 
 **Clean repeat, 25 December 2026.** The screen was repeated from clean commit `81dba2e` in `.pilot-local/europe-history/registered-hmc-20261225/development-02/`, again killed after two worlds and resumed. All eight worlds passed at the 500 cutoff, with no divergences and the same diagnostics to the precision quoted above. Worlds averaged 210 seconds with two running at once, or about 8.8 hours for 300. An earlier start, `development-02-stopped/`, was stopped before saving a world so that the step-cap check could be corrected. GPT-6.2 Sol high reviewed the amendment and code, and approved formal S0 conditional on this repeat passing.
 
+**Compiled CPU backend, 25 December 2026.** Before any formal world was run, the GPU calculation above was replaced by C code in `model/kernel.c`, called from Python through `model/native.py`. The laptop GPU runs float64 at 1/32 of its float32 rate, so it was the slower device. The model, priors, truth simulation, seeds, coordinates, trajectory lengths, draw counts, diagnostics and every gate are unchanged. This paragraph replaces the backend, step-size adaptation, worker layout and environment described above. The differences are:
+
+- Sampling, conditional fits, match likelihoods and league shares run in C on the CPU. JAX remains the reference density in the tests and supplies the ESS and R-hat functions. The compiled potential agreed with it to 2e-10 and the gradient to 5e-13 on three development worlds.
+- The four chains share one step size, dual-averaged over their mean acceptance, instead of adapting one each. It is fixed after warmup. `step_sizes` therefore repeats one value.
+- The map's triangular factor is rounded to float32 before use. The rounded map is still fixed and exact, because the density is computed for the map that is used.
+- Newton fits reuse a factorization while they converge quickly, and always compute the evidence from a fresh one. This only affects the choice of map.
+- League shares use the identity that the two points shares in a pair sum to one. They match `summary.whole_rosters` to 1e-15.
+- Each of the two workers is pinned to the three cores behind one L3 cache and uses three threads. More threads were slower. Float64 results can differ in the last digits between compilers and processors, so `run.json` records the compiler, flags, processor and kernel hash, and `--resume` requires them to match. S2 and S3 require the same kernel hash.
+- An out-of-memory error stops the run in the same way as a JAX runtime fault.
+
 ### Checks before publication
 
 - **Starting influence:** perturb each first-season division mean by `±200` Elo-equivalent points. Check that no more than 25 points of the corresponding offset relative to the other eight divisions remain at the final season. A finite range from continuity alone does not place an isolated division; require direct cross-division links for each placed division and separately test removing all domestic cups.
@@ -793,18 +803,17 @@ Keep every fourth draw, giving 2,000 for the figures. Every second kept draw giv
 The numerical simulation and placement checks come first. The forecast runner and exact definitions of its uncertainty and calibration resampling must be recorded before opening the held-out outcomes. The formal S0 command is:
 
 ```sh
-JAX_PLATFORM_NAME=gpu JAX_ENABLE_X64=true XLA_PYTHON_CLIENT_PREALLOCATE=false OPENBLAS_NUM_THREADS=3 OMP_NUM_THREADS=3 \
-  uv run --with-requirements requirements-nuts.txt --python 3.13 \
+uv run --with-requirements requirements-nuts.txt --python 3.13 \
   python -m model.simulate S0 .pilot-local/europe-history/registered-hmc-20261225/S0
 ```
 
 If it stops, run the same command with `--resume` added.
 
-Before creating output, a formal run checks for a clean source tree, the pinned Python and CUDA 12 JAX packages, and a live JAX GPU backend with float64. Formal runs use at most two worker processes with the `spawn` start method. Formal S2 and S3 require `--s0-run <directory>`. The runner then checks the S0 solver, software, seed, inputs and divisions, requires the same `model/` tree, records hashes of the S0 files, requires all 300 ordered world rows, checks each successful row against the registered diagnostics, permits at most three failures, and recomputes every S0 gate from the rows. Run them only if the complete S0 run passes:
+Before creating output, a formal run checks for a clean source tree, the pinned Python and JAX packages, JAX float64, and three physical cores per worker. It needs `gcc` with OpenMP and glibc's `libmvec`, and compiles the kernel on first use. Formal runs use at most two worker processes with the `spawn` start method. Formal S2 and S3 require `--s0-run <directory>`. The runner then checks the S0 solver, software, seed, inputs and divisions, requires the same `model/` tree, records hashes of the S0 files, requires all 300 ordered world rows, checks each successful row against the registered diagnostics, permits at most three failures, and recomputes every S0 gate from the rows. Run them only if the complete S0 run passes:
 
 ```sh
 python -m model.simulate S2 .pilot-local/europe-history/registered-hmc-20261225/S2 --s0-run .pilot-local/europe-history/registered-hmc-20261225/S0
 python -m model.simulate S3 .pilot-local/europe-history/registered-hmc-20261225/S3 --s0-run .pilot-local/europe-history/registered-hmc-20261225/S0
 ```
 
-Use the same environment variables and `uv run` prefix as for S0. The output contains synthetic diagnostics only.
+Use the same `uv run` prefix as for S0. The output contains synthetic diagnostics only.

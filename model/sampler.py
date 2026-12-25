@@ -2,16 +2,17 @@
 
 import os
 
-os.environ.setdefault('JAX_PLATFORM_NAME', 'gpu')
+os.environ.setdefault('JAX_PLATFORMS', 'cpu')
 os.environ.setdefault('JAX_ENABLE_X64', 'true')
 
 from dataclasses import dataclass
 from typing import NamedTuple
 
 import numpy as np
-from scipy.linalg import cho_solve, cholesky
+from scipy.linalg import cholesky
 
-from model.strength import conditional_fit, fit_hyperparameters
+from model import native
+from model.strength import fit_hyperparameters
 
 
 CHAINS = 4
@@ -31,6 +32,8 @@ RANK_SUBSET_ESS_MIN = 500
 RHAT_MAX = 1.01
 BULK_ESS_MIN = 400
 TAIL_ESS_MIN = 400
+THREADS = 3
+DIVERGENCE_ENERGY = 1000.0
 SMOKE_WARMUP = 50
 SMOKE_DRAWS_PER_CHAIN = 64
 
@@ -66,7 +69,7 @@ class TransportMap(NamedTuple):
 
 
 class JointPosterior:
-    """Build the registered prior as a differentiable non-centered target."""
+    """The registered non-centered target. JAX defines the reference density; compiled code draws from it."""
 
     def __init__(self, network):
         try:
@@ -77,8 +80,6 @@ class JointPosterior:
             raise RuntimeError('The sampler requires the pinned JAX and NumPyro environment') from error
 
         jax.config.update('jax_enable_x64', True)
-        if jax.default_backend() != 'gpu':
-            raise RuntimeError('The registered sampler requires the CUDA-enabled JAX GPU backend')
         self.jax = jax
         self.jnp = jnp
         self.network = network
@@ -97,7 +98,7 @@ class JointPosterior:
             parent_kinds,
             parent_bases,
             parent_gaps,
-        ) = self._prior_structure(network)
+        ) = self._structure = self._prior_structure(network)
         dependency_levels = np.zeros(self.state_count, dtype=np.int32)
         for row in range(self.state_count):
             parents = parent_indices[row]
@@ -213,15 +214,7 @@ class JointPosterior:
         self._decode_one = decode_one
         self._decode_many = jax.jit(jax.vmap(decode_one, in_axes=(0, 0)))
         self._log_likelihood_one = log_likelihood_one
-        self._log_likelihood_many = jax.jit(jax.vmap(log_likelihood_one, in_axes=(0, None)))
         self._potential = jax.jit(lambda position, outcomes: -log_joint(position, outcomes))
-        self._runners = {}
-
-        def untransport_one(position, transport):
-            coordinates, innovations, _ = self.transport(position, transport)
-            return coordinates, decode_one(coordinates, innovations)
-
-        self._untransport_many = jax.jit(jax.vmap(untransport_one, in_axes=(0, None)))
 
     def _numpyro_model(self, outcomes):
         import numpyro
@@ -274,15 +267,12 @@ class JointPosterior:
             },
         )[0]
 
+    def world(self, outcomes):
+        """Load one world's outcomes into the compiled target."""
+        return native.NativePosterior(self.network, self._structure, outcomes, THREADS)
+
     def log_likelihoods(self, states, outcomes):
-        result = []
-        outcome_array = self.jnp.asarray(outcomes, dtype=self.jnp.int32)
-        for start in range(0, len(states), 128):
-            result.append(np.asarray(self._log_likelihood_many(
-                self.jnp.asarray(states[start:start + 128], dtype=self.jnp.float64),
-                outcome_array,
-            )))
-        return np.concatenate(result)
+        return self.world(outcomes).log_likelihoods(states)
 
     @staticmethod
     def _finite_float(value):
@@ -304,8 +294,8 @@ class JointPosterior:
             'step_sizes': [self._finite_float(value) for value in step_sizes],
             'mean_accept_prob': self._finite_float(np.mean(accept)) if accept.size else None,
             'energy_bfmi': energy_bfmi,
-            'backend': self.jax.default_backend(),
-            'devices': [str(device) for device in self.jax.devices()],
+            'backend': 'cpu',
+            'devices': [native.processor()],
             'warmup_per_chain': warmup,
             'draws_per_chain': draws_per_chain,
             'keep_every': KEEP_EVERY,
@@ -443,22 +433,10 @@ class JointPosterior:
             parent_gap_matrix,
         )
 
-    def _innovation_approximation(self, outcomes, coordinates, start):
-        """Conditional Laplace mean and covariance of the sampled innovations."""
-        fit = conditional_fit(self.network, outcomes, coordinates, start)
-        matrix, mean, scale = self.network.prior(coordinates)
-        innovations = (matrix @ fit.mode - mean) / scale
-        jacobian = matrix.toarray() / scale[:, None]
-        thresholds = self.threshold_indices
-        innovations[thresholds] = np.log(fit.mode[thresholds])
-        jacobian[thresholds] = 0
-        jacobian[thresholds, thresholds] = 1 / fit.mode[thresholds]
-        covariance = jacobian @ cho_solve((fit.factor, True), jacobian.T, check_finite=False)
-        return fit.mode, innovations, covariance
-
-    def transport_map(self, outcomes):
+    def transport_map(self, world):
         """Fit the fixed change of variables before sampling; it does not alter the target."""
-        optimum, objective, _, current_warm_start = fit_hyperparameters(self.network, outcomes)
+        optimum, objective, _, current_warm_start = fit_hyperparameters(
+            self.network, None, world.conditional_fit)
         center = optimum.x
         dimensions = len(center)
         offsets = np.eye(dimensions) * MAP_CURVATURE_STEP
@@ -474,22 +452,18 @@ class JointPosterior:
         eigenvalues, vectors = np.linalg.eigh(curvature)
         axes = vectors / np.sqrt(np.maximum(eigenvalues, MAP_CURVATURE_FLOOR))
 
-        mode, mean, covariance = self._innovation_approximation(outcomes, center, current_warm_start())
+        mode, mean, covariance = world.innovation_approximation(center, current_warm_start(), covariance=True)
         mean_linear, mean_quadratic, log_scale_linear = (np.zeros((self.state_count, dimensions)) for _ in range(3))
         distance = MAP_NODE_DISTANCE
         for index in range(dimensions):
-            _, mean_plus, covariance_plus = self._innovation_approximation(
-                outcomes, center + distance * axes[:, index], mode)
-            _, mean_minus, covariance_minus = self._innovation_approximation(
-                outcomes, center - distance * axes[:, index], mode)
+            _, mean_plus, variance_plus = world.innovation_approximation(center + distance * axes[:, index], mode)
+            _, mean_minus, variance_minus = world.innovation_approximation(center - distance * axes[:, index], mode)
             mean_linear[:, index] = (mean_plus - mean_minus) / (2 * distance)
             mean_quadratic[:, index] = (mean_plus + mean_minus - 2 * mean) / (2 * distance**2)
-            log_scale_linear[:, index] = (
-                np.log(np.diag(covariance_plus)) - np.log(np.diag(covariance_minus))
-            ) / (4 * distance)
-        return TransportMap(
-            center, axes, mean, mean_linear, mean_quadratic, log_scale_linear, cholesky(covariance, lower=True),
-        )
+            log_scale_linear[:, index] = np.log(variance_plus / variance_minus) / (4 * distance)
+        # Single precision halves the memory traffic. The rounded factor defines an equally exact fixed map.
+        factor = cholesky(covariance, lower=True, overwrite_a=True).astype(np.float32).astype(float)
+        return TransportMap(center, axes, mean, mean_linear, mean_quadratic, log_scale_linear, factor)
 
     def transport(self, position, transport):
         """Return coordinates, innovations and the log-determinant, up to a constant, of the map."""
@@ -508,89 +482,89 @@ class JointPosterior:
         coordinates, innovations, log_determinant = self.transport(position, transport)
         return self._potential(self.jnp.concatenate((coordinates, innovations)), outcomes) - log_determinant
 
-    def _chain_runner(self, warmup, draws_per_chain):
-        if (warmup, draws_per_chain) in self._runners:
-            return self._runners[warmup, draws_per_chain]
-        from numpyro.infer.hmc import hmc
+    @staticmethod
+    def _run_chains(world, position, momentum_rngs, lengths, warmup):
+        """HMC with one step size shared by the four chains, adapted by dual averaging during warmup."""
+        count = len(position)
+        draws = len(lengths) - warmup
+        states = np.empty((CHAINS, draws, count - 5))
+        coordinates = np.empty((CHAINS, draws, 5))
+        fields = {name: np.empty((CHAINS, draws)) for name in ('diverging', 'num_steps', 'accept_prob', 'energy')}
+        gradient, momentum = native.aligned(count, CHAINS), native.aligned(count, CHAINS)
+        next_position, next_gradient = native.aligned(count, CHAINS), native.aligned(count, CHAINS)
+        potential, current_coordinates, decoded = world.trajectory(position, momentum, gradient, 0.0, 0)
+        current_states = decoded.copy()
 
-        def run_chain(key, initial, lengths, transport, outcomes):
-            initialize, kernel = hmc(
-                potential_fn_gen=lambda transport, outcomes: (
-                    lambda position: self.transport_potential(position, transport, outcomes)
-                ),
-                algo='HMC',
-            )
-            arguments = (transport, outcomes)
-            state = initialize(
-                initial, warmup, step_size=INITIAL_STEP_SIZE, trajectory_length=TRAJECTORY_LENGTH,
-                adapt_mass_matrix=False, target_accept_prob=TARGET_ACCEPT, model_args=arguments, rng_key=key,
-            )
+        step_size, log_average, error_average = INITIAL_STEP_SIZE, 0.0, 0.0
+        for transition, length in enumerate(lengths):
+            # The cap bounds a badly adapted step size; sample() fails any fit whose draws could reach it.
+            steps = int(np.clip(length / step_size, 1, MAX_LEAPFROG_STEPS - 1))
+            for chain, rng in enumerate(momentum_rngs):
+                momentum[:, chain] = rng.standard_normal(count)
+            energy = potential + 0.5 * np.einsum('ij,ij->j', momentum, momentum)
+            next_position[:], next_gradient[:] = position, gradient
+            with np.errstate(invalid='ignore', over='ignore'):
+                next_potential, next_coordinates, decoded = world.trajectory(
+                    next_position, momentum, next_gradient, step_size, steps)
+                next_energy = next_potential + 0.5 * np.einsum('ij,ij->j', momentum, momentum)
+                change = next_energy - energy
+            change[~np.isfinite(change)] = np.inf
+            accept = np.exp(-np.maximum(change, 0))
+            accepted = np.array([rng.random() for rng in momentum_rngs]) < accept
+            for target, proposal in (
+                    (position, next_position), (gradient, next_gradient),
+                    (current_coordinates, next_coordinates), (current_states, decoded)):
+                target[:, accepted] = proposal[:, accepted]
+            potential = np.where(accepted, next_potential, potential)
 
-            def advance(state, length):
-                # The cap bounds a badly adapted chain; sample() fails any fit whose draws could reach it.
-                length = self.jnp.minimum(length, (MAX_LEAPFROG_STEPS - 1) * state.adapt_state.step_size)
-                return kernel(state._replace(trajectory_length=length), model_args=arguments)
-
-            def warm(state, length):
-                return advance(state, length), None
-
-            def draw(state, length):
-                state = advance(state, length)
-                return state, (state.z, {
-                    'diverging': state.diverging, 'num_steps': state.num_steps,
-                    'accept_prob': state.accept_prob, 'energy': state.energy,
-                })
-
-            state, _ = self.jax.lax.scan(warm, state, lengths[:warmup])
-            state, (positions, fields) = self.jax.lax.scan(draw, state, lengths[warmup:])
-            return positions, fields, state.adapt_state.step_size
-
-        runner = self.jax.jit(self.jax.vmap(run_chain, in_axes=(0, 0, None, None, None)))
-        self._runners[warmup, draws_per_chain] = runner
-        return runner
+            if transition < warmup:
+                time = transition + 1
+                error_average += (TARGET_ACCEPT - accept.mean() - error_average) / (time + 10)
+                log_step = np.log(10 * INITIAL_STEP_SIZE) - np.sqrt(time) / 0.05 * error_average
+                log_average += time**-0.75 * (log_step - log_average)
+                step_size = float(np.exp(log_step if time < warmup else log_average))
+                continue
+            draw = transition - warmup
+            states[:, draw], coordinates[:, draw] = current_states.T, current_coordinates.T
+            fields['diverging'][:, draw] = change > DIVERGENCE_ENERGY
+            fields['num_steps'][:, draw] = steps
+            fields['accept_prob'][:, draw] = accept
+            fields['energy'][:, draw] = np.where(accepted, next_energy, energy)
+        return states, coordinates, fields, [step_size] * CHAINS
 
     def sample(self, outcomes, fit_sequence, *, smoke=False):
         """Draw four chains from the exact joint posterior in transported coordinates."""
         warmup = SMOKE_WARMUP if smoke else WARMUP
         draws_per_chain = SMOKE_DRAWS_PER_CHAIN if smoke else DRAWS_PER_CHAIN
         *chain_sequences, length_sequence = fit_sequence.spawn(CHAINS + 1)
-        position_count = 5 + self.state_count
-        initial, keys = [], []
-        for chain_sequence in chain_sequences:
-            init_sequence, key_sequence = chain_sequence.spawn(2)
-            initial.append(np.random.default_rng(init_sequence).standard_normal(position_count))
-            keys.append(self.jax.random.PRNGKey(int(key_sequence.generate_state(1, dtype=np.uint32)[0])))
+        position = native.aligned(5 + self.state_count, CHAINS)
+        momentum_rngs = []
+        for chain, chain_sequence in enumerate(chain_sequences):
+            init_sequence, momentum_sequence = chain_sequence.spawn(2)
+            position[:, chain] = np.random.default_rng(init_sequence).standard_normal(len(position))
+            momentum_rngs.append(np.random.default_rng(momentum_sequence))
         # Lengths are drawn without looking at any chain, so sharing them keeps every kernel valid.
         lengths = TRAJECTORY_LENGTH * np.random.default_rng(length_sequence).uniform(
             1 - TRAJECTORY_JITTER, 1 + TRAJECTORY_JITTER, warmup + draws_per_chain,
         )
+        world = self.world(outcomes)
         try:
-            transport = self.transport_map(np.asarray(outcomes))
+            transport = self.transport_map(world)
         except (RuntimeError, ValueError, np.linalg.LinAlgError) as error:
             raise SamplerFitError(f'Transport map failed: {error}') from error
         if not all(np.isfinite(values).all() for values in transport):
             raise SamplerFitError('Transport map failed: nonfinite values')
-        transport = TransportMap(*map(self.jnp.asarray, transport))
-        positions, fields, step_sizes = self.jax.device_get(self._chain_runner(warmup, draws_per_chain)(
-            self.jnp.stack(keys), self.jnp.asarray(np.stack(initial)), self.jnp.asarray(lengths),
-            transport, self.jnp.asarray(outcomes, dtype=self.jnp.int32),
-        ))
+        world.set_map(transport, MAP_TAPER)
+        chain_states, chain_coordinates, fields, step_sizes = self._run_chains(
+            world, position, momentum_rngs, lengths, warmup)
 
         diagnostics = self._sampling_diagnostics(fields, step_sizes, warmup, draws_per_chain)
-        if positions.shape != (CHAINS, draws_per_chain, position_count) or not np.isfinite(positions).all():
-            raise SamplerFitError('The sampler returned an incomplete or nonfinite chain', diagnostics)
+        if not np.isfinite(chain_states).all() or not np.isfinite(chain_coordinates).all():
+            raise SamplerFitError('The sampler returned a nonfinite chain', diagnostics)
         if any(step_cap_reachable(step_size) for step_size in step_sizes):
             raise SamplerFitError(f'An adapted step size needs more than {MAX_LEAPFROG_STEPS} leapfrog steps', diagnostics)
         if diagnostics['divergences']:
             raise SamplerFitError(
                 f'The sampler had {diagnostics["divergences"]} post-warmup divergent transitions', diagnostics,
             )
-        chain_coordinates, chain_states = [], []
-        for chain in positions:
-            coordinates, states = self._untransport_many(self.jnp.asarray(chain), transport)
-            chain_coordinates.append(np.asarray(coordinates))
-            chain_states.append(np.asarray(states))
-        chain_coordinates, chain_states = np.stack(chain_coordinates), np.stack(chain_states)
-        if not np.isfinite(chain_states).all():
-            raise SamplerFitError('The sampler returned nonfinite decoded states', diagnostics)
         return SampleResult(chain_states, chain_coordinates, diagnostics)

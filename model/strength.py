@@ -236,7 +236,7 @@ def conditional_fit(network, outcomes, coordinates, start=None, shifts=None):
     raise RuntimeError('Conditional fit did not converge')
 
 
-def fit_hyperparameters(network, outcomes):
+def fit_hyperparameters(network, outcomes, conditional_fit=conditional_fit):
     dimensions = len(PRIOR_LOCATION)
     cached = {}
     warm_start = None

@@ -1,5 +1,9 @@
 """Run the registered synthetic calibration checks without reading match outcomes."""
 
+import os
+
+os.environ['OPENBLAS_NUM_THREADS'] = '3'  # one thread per core in a worker's cache group; read when NumPy loads
+
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
@@ -10,8 +14,7 @@ import fcntl
 import hashlib
 from importlib.metadata import PackageNotFoundError, version
 import json
-from multiprocessing import get_context, parent_process
-import os
+from multiprocessing import current_process, get_context, parent_process
 from pathlib import Path
 import platform
 import re
@@ -24,6 +27,7 @@ import numpy as np
 from scipy.sparse.linalg import spsolve_triangular
 from scipy.stats import kstest, norm, rankdata
 
+from model import native
 from model.inputs import CONTINENTAL, HISTORY_MANIFEST, TARGET_MANIFEST, load_history
 from model.sampler import (
     BULK_ESS_MIN,
@@ -42,6 +46,7 @@ from model.sampler import (
     SMOKE_WARMUP,
     TAIL_ESS_MIN,
     TARGET_ACCEPT,
+    THREADS,
     TRAJECTORY_JITTER,
     TRAJECTORY_LENGTH,
     WARMUP,
@@ -49,8 +54,7 @@ from model.sampler import (
     SamplerFitError,
     step_cap_reachable,
 )
-from model.strength import ELO_UNIT, PRIOR_LOCATION, Network, log_probability, sample_results
-from model.summary import whole_rosters
+from model.strength import ELO_UNIT, PRIOR_LOCATION, Network, sample_results
 
 
 SCENARIOS = {'S0': 0, 'S2': 2, 'S3': 3}
@@ -60,25 +64,26 @@ WORLDS = 300
 DEVELOPMENT_WORLDS = 8
 POSTERIOR_DRAWS = 2000
 CALIBRATION_DRAWS = 999
-ENGINE = 'numpyro-hmc-exact-joint-transport-map'
+ENGINE = 'compiled-hmc-exact-joint-transport-map'
 POOL_START_METHOD = 'spawn'
 FORMAL_WORKERS = 2
 PR_SET_PDEATHSIG = 1
 SOLVER = {
-    'sampler': 'NumPyro HMC with randomized trajectory lengths',
+    'sampler': 'HMC with randomized trajectory lengths',
     'target': 'exact joint posterior of five standardized hyperparameters and all latent states',
     'coordinates': 'fixed transport map from conditional Laplace fits, computed before sampling',
     'map_curvature_step': MAP_CURVATURE_STEP,
     'map_curvature_floor': MAP_CURVATURE_FLOOR,
     'map_node_distance': MAP_NODE_DISTANCE,
     'map_taper': MAP_TAPER,
-    'backend': 'JAX CUDA 12 GPU, float64',
+    'backend': 'compiled C on CPU, float64 with a float32 map factor',
     'chains': CHAINS,
-    'chain_execution': 'four vectorized chains sharing trajectory lengths',
+    'chain_execution': 'four vectorized chains sharing trajectory lengths and step size',
+    'threads_per_worker': THREADS,
     'initialization': 'per-chain N(0, 1) in transport coordinates',
     'warmup_per_chain': WARMUP,
     'draws_per_chain': DRAWS_PER_CHAIN,
-    'warmup_adaptation': 'dual-averaged step size; identity mass matrix',
+    'warmup_adaptation': 'one step size dual-averaged over the four chains; identity mass matrix',
     'initial_step_size': INITIAL_STEP_SIZE,
     'target_accept_prob': TARGET_ACCEPT,
     'trajectory_length': TRAJECTORY_LENGTH,
@@ -154,20 +159,16 @@ def league_figures(network, states):
     home = states[:, network.index['home', 'UEFA']]
     threshold = states[:, network.index['threshold', 'UEFA']]
     rosters = network.roster_draws(states)
-    figures = whole_rosters(rosters, home, threshold)
-    return np.column_stack([summary.whole for summary in figures.values()]), np.column_stack(
+    return native.league_shares(rosters, home, threshold, THREADS), np.column_stack(
         [ratings.mean(axis=1) * ELO_UNIT for ratings in rosters.values()],
     )
 
 
-def calibration_ranks(network, truth_coordinates, truth, outcomes, coordinates, states, rng):
+def calibration_ranks(log_likelihoods, truth_coordinates, truth, outcomes, coordinates, states, rng):
     selected = states[:CALIBRATION_DRAWS]
     selected_coordinates = coordinates[:CALIBRATION_DRAWS]
-    actual = log_probability(network.design @ truth, truth[network.threshold_index], outcomes).sum()
-    comparison = []
-    for start in range(0, len(selected), 32):
-        batch = selected[start:start + 32].T
-        comparison.extend(log_probability(network.design @ batch, batch[network.threshold_index], outcomes[:, None]).sum(axis=0))
+    actual = log_likelihoods(truth[None, :], outcomes)[0]
+    comparison = log_likelihoods(selected, outcomes)
     less = np.append((selected_coordinates < truth_coordinates).sum(axis=0), np.sum(comparison < actual))
     equal = np.append((selected_coordinates == truth_coordinates).sum(axis=0), np.sum(comparison == actual))
     jitter = np.array([rng.integers(count + 1) for count in equal]) + rng.random(len(less))
@@ -249,12 +250,9 @@ def simulate_world(request):
         sample_diagnostics = sample.diagnostics
         chain_states = sample.chain_states
         chain_coordinates = sample.chain_coordinates
-        kept_states = chain_states[:, ::KEEP_EVERY]
-        kept_coordinates = chain_coordinates[:, ::KEEP_EVERY]
-        states = kept_states.reshape((-1, len(NETWORK.index)))
-        hyperparameters = kept_coordinates.reshape((-1, 5))
-
-        headline, means = league_figures(NETWORK, states)
+        chain_figures = [league_figures(NETWORK, states) for states in chain_states]
+        chain_headline, chain_means = (np.asarray(values) for values in zip(*chain_figures, strict=True))
+        headline, means = (values[:, ::KEEP_EVERY].reshape((-1, values.shape[2])) for values in (chain_headline, chain_means))
         true_headline, true_means = league_figures(NETWORK, truth[None, :])
         pairs = np.triu_indices(len(NETWORK.divisions), k=1)
         differences = headline[:, pairs[0]] - headline[:, pairs[1]]
@@ -267,17 +265,7 @@ def simulate_world(request):
         positive = (differences > 0).mean(axis=0) >= 0.955
         negative = (differences < 0).mean(axis=0) >= 0.955
 
-        chain_headline = []
-        chain_means = []
-        chain_log_likelihood = []
-        for chain in range(CHAINS):
-            current_headline, current_means = league_figures(NETWORK, chain_states[chain])
-            chain_headline.append(current_headline)
-            chain_means.append(current_means)
-            chain_log_likelihood.append(JOINT_POSTERIOR.log_likelihoods(chain_states[chain], outcomes))
-        chain_headline = np.asarray(chain_headline)
-        chain_means = np.asarray(chain_means)
-        chain_log_likelihood = np.asarray(chain_log_likelihood)
+        chain_log_likelihood = np.asarray([JOINT_POSTERIOR.log_likelihoods(states, outcomes) for states in chain_states])
         chain_differences = chain_headline[:, :, pairs[0]] - chain_headline[:, :, pairs[1]]
         chain_linear_gaps = chain_means[:, :, pairs[0]] - chain_means[:, :, pairs[1]]
         diagnostic_values = np.concatenate((
@@ -330,11 +318,11 @@ def simulate_world(request):
             rank_states = chain_states[:, ::KEEP_EVERY * 2].reshape((-1, len(NETWORK.index)))[:-1]
             rank_coordinates = chain_coordinates[:, ::KEEP_EVERY * 2].reshape((-1, 5))[:-1]
             result['ranks'] = calibration_ranks(
-                NETWORK, coordinates, truth, outcomes, rank_coordinates, rank_states, rank_rng,
+                JOINT_POSTERIOR.log_likelihoods, coordinates, truth, outcomes, rank_coordinates, rank_states, rank_rng,
             )
-    except JaxRuntimeError as error:
+    except (JaxRuntimeError, MemoryError) as error:
         stage = [frame.name for frame in extract_tb(error.__traceback__) if Path(frame.filename).parent.name == 'model'][-1]
-        raise InfrastructureError(f'World {index} in {stage}: {error}') from None
+        raise InfrastructureError(f'World {index} in {stage}: {type(error).__name__} {error}') from None
     except SamplerFitError as error:
         result = {**sample_diagnostics, **diagnostic_summary, **error.diagnostics, 'error': str(error)}
     except (RuntimeError, ValueError, np.linalg.LinAlgError, FloatingPointError) as error:
@@ -344,11 +332,13 @@ def simulate_world(request):
 
 def initialize():
     global NETWORK, JOINT_POSTERIOR
-    # Without this, killing the runner leaves workers holding the GPU and blocks a resume.
+    # Without this, killing the runner leaves its workers running beside a resumed run.
     if ctypes.CDLL(None).prctl(PR_SET_PDEATHSIG, signal.SIGKILL):
         raise OSError('Could not tie the worker to its parent process')
     if parent_process() is not None and os.getppid() != parent_process().pid:
         os._exit(1)
+    identity = current_process()._identity
+    native.pin_worker(identity[0] - 1 if identity else 0)
     NETWORK = build_network()
     JOINT_POSTERIOR = JointPosterior(NETWORK)
 
@@ -503,6 +493,7 @@ def formal_s0_gate_error(run_directory, divisions, model_tree):
         and valid_commit(source.get('model_tree')) and source['model_tree'] == model_tree
         and source.get('working_tree_clean') is True
         and formal_software_error(software) is None
+        and isinstance(run.get('native'), dict) and run['native'].get('kernel_sha256') == native.build_metadata()['kernel_sha256']
     )
     if not registered:
         return 'run metadata does not match the registered formal S0 configuration'
@@ -535,7 +526,7 @@ def formal_s0_gate_error(run_directory, divisions, model_tree):
             half_width = row['elo_pair_median_half_width']
             mean_accept_prob = row['mean_accept_prob']
             valid = (
-                row.get('backend') == 'gpu'
+                row.get('backend') == 'cpu'
                 and type(row.get('warmup_per_chain')) is int and row['warmup_per_chain'] == WARMUP
                 and type(row.get('draws_per_chain')) is int and row['draws_per_chain'] == DRAWS_PER_CHAIN
                 and type(row.get('keep_every')) is int and row['keep_every'] == KEEP_EVERY
@@ -680,14 +671,14 @@ def resume_error(saved, current):
 def formal_runtime_error():
     try:
         import jax
-        backend = jax.default_backend()
         x64_enabled = bool(jax.config.read('jax_enable_x64'))
+        cores = len(native.cache_groups()[0])
     except Exception as error:
-        return f'formal runs require an initialized CUDA 12 JAX GPU with float64 enabled: {error}'
-    if backend != 'gpu':
-        return f'formal runs require the CUDA 12 JAX GPU backend, found {backend}'
+        return f'formal runs require JAX with float64 enabled: {error}'
     if not x64_enabled:
         return 'formal runs require JAX float64 to be enabled'
+    if cores < THREADS:
+        return f'formal runs require {THREADS} physical cores per worker, found {cores}'
     return None
 
 
@@ -733,7 +724,7 @@ def main():
         },
         'seed': seed,
         'development': args.development, 'smoke': args.smoke, 'world_count': world_count,
-        'software': software,
+        'software': software, 'native': native.build_metadata(),
         'source': source, 'workers': args.workers, 'process_start_method': POOL_START_METHOD,
         'divisions': network.divisions, 'fixtures': len(network.fixtures),
         'history_manifest': HISTORY_MANIFEST, 'registered_target_manifest': TARGET_MANIFEST,

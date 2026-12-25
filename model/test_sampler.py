@@ -14,14 +14,16 @@ from scipy.optimize import approx_fprime
 from scipy.sparse.linalg import spsolve_triangular
 
 from model.inputs import HISTORY_MANIFEST, Fixture
-from model.sampler import DRAWS_PER_CHAIN, KEEP_EVERY, WARMUP, JointPosterior, SamplerFitError
+from model import native
+from model.sampler import DRAWS_PER_CHAIN, KEEP_EVERY, MAP_TAPER, WARMUP, JointPosterior, SamplerFitError
 from model.rank_ess_reference import binomial_upper_bound
 from model.simulate import (
     ENGINE, FORMAL_WORKERS, InfrastructureError, PINNED_SOFTWARE, POOL_START_METHOD, SEED, SOLVER, TARGET_MANIFEST, WORLDS,
     formal_s0_gate_error, create_worker_pool, formal_software_error, initialize, main as simulate_main,
     rank_chain_diagnostics, read_completed_rows, resume_error, review, simulate_world, smoke_solver_metadata, source_metadata,
 )
-from model.strength import Network, log_probability
+from model.strength import Network, conditional_fit, log_probability
+from model.summary import whole_rosters
 
 
 def small_network():
@@ -190,6 +192,7 @@ class JointPosteriorTests(unittest.TestCase):
                 'registered_target_manifest': TARGET_MANIFEST,
                 'source': {'commit': 'a1b2c3d4' * 5, 'model_tree': 'b1b2c3d4' * 5, 'working_tree_clean': True},
                 'software': {'python': '3.13.11', **PINNED_SOFTWARE},
+                'native': native.build_metadata(),
                 'workers': FORMAL_WORKERS, 'process_start_method': POOL_START_METHOD,
                 'divisions': list(divisions), 'fixtures': 19370,
             }
@@ -209,7 +212,7 @@ class JointPosteriorTests(unittest.TestCase):
                     'divergences': 0, 'mean_leapfrog_steps': 12.0, 'step_sizes': [0.3] * 4,
                     'max_rank_normalized_rhat': 1.0, 'min_bulk_ess': 700.0,
                     'min_tail_ess': 700.0, 'rank_subset_ess': [800.0] * 6,
-                    'energy_bfmi': [0.8] * 4, 'backend': 'gpu', 'devices': ['cuda:0'],
+                    'energy_bfmi': [0.8] * 4, 'backend': 'cpu', 'devices': ['CPU'],
                     'warmup_per_chain': WARMUP, 'draws_per_chain': DRAWS_PER_CHAIN, 'keep_every': KEEP_EVERY,
                     'mean_accept_prob': 0.9,
                     'ranks': [rank] * 6,
@@ -369,7 +372,7 @@ class JointPosteriorTests(unittest.TestCase):
     def test_spawn_worker_runs_after_parent_jax_backend_initialization(self):
         import jax
 
-        self.assertEqual(jax.default_backend(), 'gpu')
+        self.assertEqual(jax.default_backend(), 'cpu')
         with create_worker_pool(1, initializer=int) as pool:
             self.assertEqual(list(pool.map(abs, (-3, 4))), [3, 4])
 
@@ -418,7 +421,7 @@ class JointPosteriorTests(unittest.TestCase):
             diagnostics={
                 'divergences': 0,
                 'energy_bfmi': [0.8] * 4, 'mean_accept_prob': 0.9,
-                'backend': 'gpu', 'devices': ['cuda:0'],
+                'backend': 'cpu', 'devices': ['CPU'],
             },
         )
         posterior = SimpleNamespace(
@@ -455,7 +458,7 @@ class JointPosteriorTests(unittest.TestCase):
             diagnostics={
                 'divergences': 0,
                 'energy_bfmi': [0.8] * 4, 'mean_accept_prob': 0.9,
-                'backend': 'gpu', 'devices': ['cuda:0'],
+                'backend': 'cpu', 'devices': ['CPU'],
             },
         )
         posterior = SimpleNamespace(
@@ -499,7 +502,7 @@ class JointPosteriorTests(unittest.TestCase):
         network = small_network()
         posterior = JointPosterior(network)
         outcomes = np.array([1, 0, 2, 1], dtype=np.int32)
-        transport = posterior.transport_map(outcomes)
+        transport = posterior.transport_map(posterior.world(outcomes))
         rng = np.random.default_rng(85)
 
         def mapped(position):
@@ -576,24 +579,78 @@ class JointPosteriorTests(unittest.TestCase):
                 run('--resume')
             self.assertIn('nothing to resume', stderr.getvalue())
 
-    def test_device_fault_while_loading_the_map_is_not_a_fit_failure(self):
-        from jax.errors import JaxRuntimeError
-
+    def test_running_out_of_memory_is_not_a_fit_failure(self):
         posterior = JointPosterior(small_network())
-        real = posterior.jnp
-
-        class FullDevice:
-            def __getattr__(self, name):
-                return getattr(real, name)
-
-            def asarray(self, value, *args, **kwargs):
-                if np.shape(value) == (5, 5):
-                    raise JaxRuntimeError('RESOURCE_EXHAUSTED')
-                return real.asarray(value, *args, **kwargs)
-
-        posterior.jnp = FullDevice()
-        with self.assertRaises(JaxRuntimeError):
+        with patch.object(posterior, 'transport_map', side_effect=MemoryError), self.assertRaises(MemoryError):
             posterior.sample(np.array([0, 1, 2, 0]), np.random.SeedSequence(3), smoke=True)
+        with patch('model.simulate.simulate_truth', side_effect=MemoryError), self.assertRaises(InfrastructureError):
+            simulate_world(('S0', 0, True, SEED))
+
+    def test_compiled_target_matches_the_reference_density_and_gradient(self):
+        posterior = JointPosterior(small_network())
+        outcomes = np.array([1, 0, 2, 1], dtype=np.int32)
+        for threads in (1, 3):
+            world = native.NativePosterior(posterior.network, posterior._structure, outcomes, threads)
+            transport = posterior.transport_map(world)
+            world.set_map(transport, MAP_TAPER)
+            position = native.aligned(5 + world.count, 4)
+            position[:] = np.random.default_rng(86).normal(0, 1.5, size=position.shape)
+            gradient = native.aligned(*position.shape)
+            values, coordinates, states = world.trajectory(position, native.aligned(*position.shape), gradient, 0.0, 0)
+            reference = posterior.jax.value_and_grad(posterior.transport_potential)
+            for chain in range(4):
+                value, expected = reference(posterior.jnp.asarray(position[:, chain]), transport, outcomes)
+                self.assertAlmostEqual(values[chain], float(value), places=9)
+                np.testing.assert_allclose(gradient[:, chain], expected, rtol=1e-9, atol=1e-9)
+                h, innovations, _ = posterior.transport(position[:, chain], transport)
+                np.testing.assert_allclose(coordinates[:, chain], h, atol=1e-11)
+                np.testing.assert_allclose(states[:, chain], posterior.decode(h, innovations), atol=1e-11)
+
+    def test_compiled_trajectory_is_reversible(self):
+        posterior = JointPosterior(small_network())
+        world = posterior.world(np.array([1, 0, 2, 1]))
+        world.set_map(posterior.transport_map(world), MAP_TAPER)
+        position, momentum, gradient = (native.aligned(5 + world.count, 4) for _ in range(3))
+        rng = np.random.default_rng(87)
+        position[:], momentum[:] = rng.normal(size=position.shape), rng.normal(size=position.shape)
+        start, start_momentum = position.copy(), momentum.copy()
+        world.trajectory(position, momentum, gradient, 0.0, 0)
+        world.trajectory(position, momentum, gradient, 0.1, 12)
+        self.assertGreater(np.abs(position - start).max(), 0.1)
+        momentum *= -1
+        world.trajectory(position, momentum, gradient, 0.1, 12)
+        np.testing.assert_allclose(position, start, atol=1e-10)
+        np.testing.assert_allclose(-momentum, start_momentum, atol=1e-10)
+
+    def test_compiled_conditional_fit_matches_the_reference(self):
+        network = small_network()
+        posterior = JointPosterior(network)
+        outcomes = np.array([1, 0, 2, 1])
+        world = posterior.world(outcomes)
+        for coordinates in (np.zeros(5), np.array([0.5, -0.4, 0.3, 0.8, -0.6])):
+            expected = conditional_fit(network, outcomes, coordinates)
+            actual = world.conditional_fit(None, None, coordinates)
+            np.testing.assert_allclose(actual.mode, expected.mode, atol=1e-4)
+            np.testing.assert_allclose(np.triu(actual.factor), expected.factor.T, atol=1e-3)
+            self.assertAlmostEqual(actual.log_evidence, expected.log_evidence, places=4)
+            matrix, mean, scale = network.prior(coordinates)
+            _, innovations, covariance = world.innovation_approximation(coordinates, actual.mode, covariance=True)
+            _, _, variance = world.innovation_approximation(coordinates, actual.mode)
+            jacobian = matrix.toarray() / scale[:, None]
+            jacobian[network.thresholds] = 0
+            jacobian[network.thresholds, network.thresholds] = 1 / actual.mode[network.thresholds]
+            factor = np.triu(actual.factor)
+            reference = jacobian @ np.linalg.inv(factor.T @ factor) @ jacobian.T
+            np.testing.assert_allclose(np.tril(covariance), np.tril(reference), atol=1e-9)
+            np.testing.assert_allclose(variance, np.diag(reference), atol=1e-9)
+
+    def test_compiled_league_shares_match_the_published_definition(self):
+        rng = np.random.default_rng(88)
+        for draws in (1, 6, 9):
+            rosters = {name: rng.normal(size=(draws, size)) for name, size in (('A', 3), ('B', 5), ('C', 4))}
+            home, threshold = rng.normal(0.3, 0.1, draws), rng.uniform(0.3, 0.8, draws)
+            expected = np.column_stack([league.whole for league in whole_rosters(rosters, home, threshold).values()])
+            np.testing.assert_allclose(native.league_shares(rosters, home, threshold), expected, atol=1e-13)
 
     def test_a_step_size_that_needs_too_many_steps_is_a_fit_failure(self):
         posterior = JointPosterior(small_network())
