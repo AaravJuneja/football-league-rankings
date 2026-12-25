@@ -172,7 +172,7 @@ Granada versus Athletic Club (11 December 2023) and [Santa Clara versus Benfica]
 
 - **Rosters** are byte-identical in both corrected sets. Without the two qualifying legs, the 2025/26 season-start sample has 3,576 targets.
 - **Two-season comparison:** its frozen `primary-inputs.csv` contains the same 2025/26 date and outcome errors. It keeps the single-sitting rule, under which Sporting Gijón versus Leganés is excluded. A [replay with those corrections](EXPERIMENTS.md#input-correction-check-25-december-2026) leaves the verdict unchanged.
-- **Simulation network:** the history changes alter the fixtures used by S0, so S0 was repeated on the corrected network. It [passed](EXPERIMENTS.md#s0-input-amendment-25-december-2026), and so did S2. S3 has not been run.
+- **Simulation network:** the history changes alter the fixtures used by S0, so S0 was repeated on the corrected network. It [passed](EXPERIMENTS.md#s0-input-amendment-25-december-2026), and so did S2 and S3.
 - **Superseded copies:** the local `development-v2` and `development-targets-2025-v2` and `v3` were never used in a formal run.
 
 | Corrected manifest | SHA-256 |

@@ -991,7 +991,52 @@ This run replaces the first S0 as the gate for S2 and S3.
 }
 ```
 
-S3 has not been started.
+**Formal S3 result, 25 December 2026.** The run completed all 300 worlds from clean commit `e88bbd4`, whose `model/` tree is the one S0 and S2 used, with seed `2026122502`, two workers, no resume and no fit failures, in 64 minutes. Every S3 gate passed, and a separate recomputation from the 300 saved rows gave the same values. The lowest division coverage was 89.3% (Bundesliga and Primeira Liga) against a minimum of 85%, and 63 of 5,533 claims were false (1.14%). S3 has no upper coverage limit and no rank check. Its gate summary is recorded verbatim:
+
+```json
+{
+  "worlds": 300,
+  "failures": 0,
+  "coverage": {
+    "Bundesliga": 0.8933333333333333,
+    "Championship": 0.91,
+    "Eredivisie": 0.9166666666666666,
+    "La Liga": 0.9,
+    "Ligue 1": 0.9,
+    "Premier League": 0.9033333333333333,
+    "Primeira Liga": 0.8933333333333333,
+    "Segunda": 0.9166666666666666,
+    "Serie A": 0.9
+  },
+  "mean_coverage": 0.9037037037037037,
+  "world_clustered_se": 0.006432857194716032,
+  "claims": 5533,
+  "false_claim_rate": 0.01138622808602928,
+  "pair_coverage": 0.9043518518518519,
+  "elo_pair_coverage": 0.9079629629629631,
+  "median_elo_pair_half_width": 86.19482317318287,
+  "sampler_diagnostics": {
+    "scope": "successful_worlds_only",
+    "worlds": 300,
+    "max_rank_normalized_rhat": 1.0059890416323498,
+    "min_bulk_ess": 1453.0168952669715,
+    "min_tail_ess": 1384.9146367208207,
+    "min_rank_subset_ess": 525.5363042464007,
+    "divergences": 0,
+    "max_mean_leapfrog_steps": 11.1115,
+    "minimum_energy_bfmi": 0.8188483940564747,
+    "backends": [
+      "cpu"
+    ],
+    "devices": [
+      "AMD Ryzen 5 4600H with Radeon Graphics"
+    ]
+  },
+  "passed": true
+}
+```
+
+This completes the registered known-answer simulations. They use invented results, so they do not show how well the model forecasts real matches or place any league. Those checks follow.
 
 ### Checks before publication
 
