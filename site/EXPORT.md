@@ -87,7 +87,7 @@ A release build stops if a release-wide check is missing, repeated, or not `"pas
 | `seasons` | `["2022/23", "2023/24", "2024/25"]` |
 | `scores` | `[{ "group", "matches", "model", "elo", "baseRates" }]`: mean log loss. Groups are all cross-division matches, UEFA matches, domestic cup matches, league matches, and the cup matches of each second tier. An optional `note` marks a group that is reported but decides nothing. |
 | `differences` | `[{ "against", "value", "byMatch", "byPairSeason" }]`: model minus benchmark across all cross-division matches, with two 90% intervals as `{ "low", "high" }`. Negative favours the model. |
-| `calibration` | `[{ "group", "kind", "results", "observed", "expected", "standardized" }]`: `kind` is `"uefa"`, `"third"`, or `"cup"`. Points shares, and the residual in standard deviations. A group that cannot be tested has no `standardized` value and has a `reason`. |
+| `calibration` | `[{ "group", "kind", "results", "observed", "expected", "standardized" }]`: `kind` is `"uefa"`, `"third"`, or `"cup"`. Points shares, and the residual in standard deviations. A group that cannot be tested has no `standardized` value and has a `reason`. A group with no matches has `results` 0, a `reason`, and none of the three figures. |
 
 ## Source
 
