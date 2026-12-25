@@ -891,6 +891,61 @@ The eight-world screen was repeated from clean commit `1763c99` in `.pilot-local
 
 **Rules.** Run all 300 worlds once, from a clean commit, in `.pilot-local/europe-history/registered-hmc-20261225-network-v3/S0/`. Resume only after an infrastructure stop. The new run alone decides whether S2 and S3 may start. If it fails a gate, the earlier pass cannot stand in for it, and a revised registration is needed. Keep the first run in `registered-hmc-20261225/S0/` and report both results. No row from it may be reused. The same reviewer must approve this amendment and the code before the run.
 
+**Formal S0 result on the corrected network, 25 December 2026.** GPT-6.2 Sol high approved commit `87ae5c8` with no blocking findings. The run then completed all 300 worlds from that clean commit with seed `2026122502`, two workers, no resume and no fit failures, in 68 minutes. Every S0 gate passed, and a separate recomputation from the 300 saved rows gave the same values. The smallest rank-subset ESS was 500.5, just above the registered minimum of 500. Its gate summary is recorded verbatim:
+
+```json
+{
+  "worlds": 300,
+  "failures": 0,
+  "coverage": {
+    "Bundesliga": 0.9066666666666666,
+    "Championship": 0.9166666666666666,
+    "Eredivisie": 0.92,
+    "La Liga": 0.89,
+    "Ligue 1": 0.9033333333333333,
+    "Premier League": 0.9133333333333333,
+    "Primeira Liga": 0.91,
+    "Segunda": 0.9233333333333333,
+    "Serie A": 0.8866666666666667
+  },
+  "mean_coverage": 0.9077777777777778,
+  "world_clustered_se": 0.006343047480932367,
+  "claims": 8337,
+  "false_claim_rate": 0.0041981528127623844,
+  "pair_coverage": 0.9046296296296297,
+  "elo_pair_coverage": 0.9033333333333333,
+  "median_elo_pair_half_width": 96.65733920543985,
+  "sampler_diagnostics": {
+    "scope": "successful_worlds_only",
+    "worlds": 300,
+    "max_rank_normalized_rhat": 1.0058337949242357,
+    "min_bulk_ess": 1217.8439576271064,
+    "min_tail_ess": 1218.5393906646862,
+    "min_rank_subset_ess": 500.51930121870504,
+    "divergences": 0,
+    "max_mean_leapfrog_steps": 11.405,
+    "minimum_energy_bfmi": 0.7900648348440504,
+    "backends": [
+      "cpu"
+    ],
+    "devices": [
+      "AMD Ryzen 5 4600H with Radeon Graphics"
+    ]
+  },
+  "rank_p_values": {
+    "club_spread": 0.48634042707431213,
+    "retention": 0.9277454440227316,
+    "division_drift": 0.9641804867840553,
+    "outside_spread": 0.5035142949838336,
+    "europe_spread": 0.5333569640997833,
+    "log_likelihood": 0.22249975054530013
+  },
+  "passed": true
+}
+```
+
+This run replaces the first S0 as the gate for S2 and S3. Neither has been started.
+
 ### Checks before publication
 
 - **Starting influence:** perturb each first-season division mean by `±200` Elo-equivalent points. Check that no more than 25 points of the corresponding offset relative to the other eight divisions remain at the final season. A finite range from continuity alone does not place an isolated division; require direct cross-division links for each placed division and separately test removing all domestic cups.
