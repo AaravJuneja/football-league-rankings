@@ -216,6 +216,16 @@ These sources verify the stated fields. An observed table stays off the site unt
 
 **Development inputs.** The [expanded input freeze](EXPERIMENT-INPUTS.md#expanded-european-development-freeze-22-december-2026) records the five seasons, including the sensitivity without qualifiers. Match summaries, organizer downloads and adapted row-level ledgers are verification material kept locally. The separate 2025/26 Europa League and Conference League reuse question is still open.
 
+### Later domestic source audit, 25 December 2026
+
+An existing local batch of nine domestic CSVs per season was checked against the five-season freeze and the separate 2025/26 retrospective targets. No further requests were made to football-data.co.uk. Its access and reuse status remains unresolved, so the figures below are aggregate checks only; the batch and row-level comparisons stay local.
+
+- **2020/21 to 2024/25:** all 17,112 rows joined to the frozen schedules: 17,097 eligible domestic fixtures and 15 recorded exclusions. There were no missing or extra pair keys, duplicate keys, or roster collisions. One eligible score and one date differed. Neither changed the fixture network used by the synthetic sampler.
+- **2025/26:** the 3,378 source rows contained all 3,373 domestic target keys. The five source-only rows include three fixtures completed across two dates, one match ended early, and one row whose competition classification could not be established from the local evidence. Two other Segunda dates differ by one day. Two target-v1 outcome labels are reported as draws in FPF records and in OpenFootball Europe revision `ad0889ecbffdeee33bb2681cb9c7c4e72f1b76ab`. A separate local-only target v2 changes only those two outcome labels. Target v1 and the registered S2/S3 metadata remain unchanged.
+- **2026/27:** the nine CSVs contain 1,502 scored rows. Local OpenFootball has current schedules for eight divisions, covering 1,293 of those rows; every corresponding ordered pair appears in the schedule. Of 480 available OpenFootball scores, all agree. The recorded date differs on 146 pairs. No current Segunda schedule is present in the checked-out source set, so its 209 rows have no comparable local OpenFootball schedule.
+
+The current-season schedules are provisional, and these comparisons do not establish complete coverage, a superior live source, or permission to publish the local batch or derived rows. The football-data.co.uk policy does not define its "light automated access" threshold, so the earlier batch's access status is still unclassified.
+
 ## Batch 3: Americas and Club World Cup, 14 December 2026
 
 **Inventory closed; reconciliation and input selection open.** The 2025 Leagues Cup yields 58 direct MLS versus Liga MX fixtures; the 2025 Club World Cup yields 52 cross-confederation fixtures. These counts describe who played. They do not establish a common scale for entire leagues. Both [baseline candidates](EXPERIMENTS.md#league-effects-comparison-results-14-december-2026) remain in research. No Batch 3 fit or placement has been produced.
