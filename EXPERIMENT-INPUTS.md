@@ -147,7 +147,7 @@ Run `python3 -m model.inputs` from the checkout to check both pinned manifests a
 
 ## Input corrections, 25 December 2026
 
-A [source recheck](PILOT.md#later-domestic-source-audit-25-december-2026) found errors in the frozen files. The files and hashes above are unchanged, and the code still loads them. Corrected copies are local and are **not registered inputs**.
+A [source recheck](PILOT.md#later-domestic-source-audit-25-december-2026) found errors in the frozen files. The files and hashes above are unchanged. The corrected copies are local, and the code has loaded them since the [S0 input amendment](EXPERIMENTS.md#s0-input-amendment-25-december-2026).
 
 | Frozen file set | Correction | Corrected copy |
 | --- | --- | --- |
@@ -156,7 +156,7 @@ A [source recheck](PILOT.md#later-domestic-source-audit-25-december-2026) found 
 
 - **Rosters** are byte-identical in both corrected sets, and both pass the checks in `model.inputs` when given their own manifest hashes. Target v3 replaces an earlier local v2 that had only the two Portuguese corrections.
 - **Two-season comparison:** its frozen `primary-inputs.csv` contains the same four 2025/26 errors. A [replay with all four corrected](EXPERIMENTS.md#input-correction-check-25-december-2026) leaves the verdict unchanged.
-- **Simulation network:** the three excluded matches are part of the 19,370 fixtures used by S0. This is a change to the simulation inputs, so [S2 and S3 are on hold](EXPERIMENTS.md#hold-on-s2-and-s3-25-december-2026).
+- **Simulation network:** the three excluded matches are part of the 19,370 fixtures used by S0. This is a change to the simulation inputs, so S0 is repeated on the corrected network before S2 and S3.
 
 | Corrected manifest | SHA-256 |
 | --- | --- |

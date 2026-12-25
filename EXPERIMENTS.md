@@ -671,7 +671,7 @@ An exploratory prototype completed 240 simulations using synthetic outcomes. Acr
 
 ### Model and comparison
 
-Use the [five-season freeze](EXPERIMENT-INPUTS.md#expanded-european-development-freeze-22-december-2026), including matches between outside clubs and excluding qualifying in the primary fit (19,370 fixtures). Score every response at 90 minutes as a home win, draw, or away win, with equal weight per match. The likelihood is an ordered logit: home and away win probabilities are `logistic(η − t)` and `logistic(−η − t)`, with draw probability the remainder. Here `η` is the difference in club strengths plus home advantage. Use a country home term for domestic league and cup matches and a common home term for UEFA matches. The 2020/21 shift applies only where there is a home effect; both terms are zero at designated and relocated neutral venues. At UEFA matches only, add the difference of the two clubs' persistent European deviations.
+Use the [five-season freeze](EXPERIMENT-INPUTS.md#expanded-european-development-freeze-22-december-2026), including matches between outside clubs and excluding qualifying in the primary fit (19,367 fixtures after the [input amendment](#s0-input-amendment-25-december-2026); 19,370 before it). Score every response at 90 minutes as a home win, draw, or away win, with equal weight per match. The likelihood is an ordered logit: home and away win probabilities are `logistic(η − t)` and `logistic(−η − t)`, with draw probability the remainder. Here `η` is the difference in club strengths plus home advantage. Use a country home term for domestic league and cup matches and a common home term for UEFA matches. The 2020/21 shift applies only where there is a home effect; both terms are zero at designated and relocated neutral venues. At UEFA matches only, add the difference of the two clubs' persistent European deviations.
 
 | Part | Registered model, in logit units |
 | --- | --- |
@@ -686,7 +686,7 @@ The release figure averages each 2024/25 roster over a common league-balanced po
 
 ### Known-answer checks
 
-[Simulation code](model/simulate.py) runs 300 worlds per scenario. The [registered HMC engine](#s0-hmc-amendment-25-december-2026) draws from the exact joint posterior and retains 2,000 posterior draws per world; S0 randomized ranks use 999 draws. Seed root `2026122501` is independent of the earlier runs. The `--smoke` mode uses a different stream and cannot clear a gate. Run S0 first. The earlier exploratory code, outcomes and rankings are not fit inputs.
+[Simulation code](model/simulate.py) runs 300 worlds per scenario. The [registered HMC engine](#s0-hmc-amendment-25-december-2026) draws from the exact joint posterior and retains 2,000 posterior draws per world; S0 randomized ranks use 999 draws. Seed root `2026122502` is independent of the earlier runs. The `--smoke` mode uses a different stream and cannot clear a gate. Run S0 first. The earlier exploratory code, outcomes and rankings are not fit inputs.
 
 | Scenario | Truth | Central 90% league-figure gate |
 | --- | --- | --- |
@@ -877,18 +877,15 @@ The eight-world screen was repeated from clean commit `1763c99` in `.pilot-local
 }
 ```
 
-### Hold on S2 and S3, 25 December 2026
+### S0 input amendment, 25 December 2026
 
-**Do not start S2 or S3 on the current registration.** After S0 passed, a source recheck found that three of its 19,370 fixtures break the project's own rule against awards and matches not completed in one sitting. The [correction record](EXPERIMENT-INPUTS.md#input-corrections-25-december-2026) names them. The corrected network has 19,367 fixtures.
+**Reason.** After S0 passed, a source recheck found that three of its 19,370 fixtures break the project's own rule against awards and matches not completed in one sitting. The [correction record](EXPERIMENT-INPUTS.md#input-corrections-25-december-2026) names them. S0 is repeated on the corrected network so that the simulations and the later real-data fit share one set of matches. This amendment was written after seeing the first S0 result, which passed; that result did not prompt the change.
 
-S0 did what it was registered to do: its saved rows still reproduce every gate, and simulated worlds never read real scores. It calibrated the method on a network with three matches that should not be there, 0.015% of the total. That is unlikely to alter the conclusion, but it has not been tested on the corrected network.
+**What changes.** The loader reads `development-v2` and, for target metadata, `development-targets-2025-v3`. The network has 19,367 fixtures; one fixture also moves by a day, which the model does not use because it works by season. Rosters, divisions and the 1,404 latent states are the same. Formal S0, S2 and S3 use the new seed root `2026122502`, so no simulated world repeats one already seen.
 
-Two routes are open, and one must be registered before any further formal run:
+**What does not change.** The model, priors, likelihood, sampler, compiled kernel, diagnostics, world count, 999 randomized ranks, and every S0, S2 and S3 gate. Because no numerical code changes, the eight-world development screen is not repeated.
 
-1. **Refreeze and repeat S0.** Point the loader and fixture count at `development-v2` and target v3, register a new seed root, and rerun all 300 worlds before S2 and S3. The simulations and the later real-data fit then share one network.
-2. **Keep the registered network for S0, S2 and S3.** Record the three fixtures as a known deviation, then switch to the corrected files before fitting real outcomes.
-
-Either way, no real-outcome fit may use `development-v1`, because it would treat the award to Zaragoza as an away win.
+**Rules.** Run all 300 worlds once, from a clean commit, in `.pilot-local/europe-history/registered-hmc-20261225-network-v2/S0/`. Resume only after an infrastructure stop. The new run alone decides whether S2 and S3 may start. If it fails a gate, the earlier pass cannot stand in for it, and a revised registration is needed. Keep the first run in `registered-hmc-20261225/S0/` and report both results. No row from it may be reused. The same reviewer must approve this amendment and the code before the run.
 
 ### Checks before publication
 
@@ -902,7 +899,7 @@ The numerical simulation and placement checks come first. The forecast runner an
 
 ```sh
 uv run --with-requirements requirements-nuts.txt --python 3.13 \
-  python -m model.simulate S0 .pilot-local/europe-history/registered-hmc-20261225/S0
+  python -m model.simulate S0 .pilot-local/europe-history/registered-hmc-20261225-network-v2/S0
 ```
 
 If it stops, run the same command with `--resume` added.
@@ -910,9 +907,8 @@ If it stops, run the same command with `--resume` added.
 Before creating output, a formal run checks for a clean source tree, the pinned Python and JAX packages, JAX float64, and three physical cores per worker. It needs `gcc` with OpenMP and glibc's `libmvec`, and compiles the kernel on first use. Formal runs use at most two worker processes with the `spawn` start method. Formal S2 and S3 require `--s0-run <directory>`. The runner then checks the S0 solver, software, seed, inputs and divisions, requires the same `model/` tree, records hashes of the S0 files, requires all 300 ordered world rows, checks each successful row against the registered diagnostics, permits at most three failures, and recomputes every S0 gate from the rows. Run them only if the complete S0 run passes:
 
 ```sh
-# On hold: see "Hold on S2 and S3" above.
-python -m model.simulate S2 .pilot-local/europe-history/registered-hmc-20261225/S2 --s0-run .pilot-local/europe-history/registered-hmc-20261225/S0
-python -m model.simulate S3 .pilot-local/europe-history/registered-hmc-20261225/S3 --s0-run .pilot-local/europe-history/registered-hmc-20261225/S0
+python -m model.simulate S2 .pilot-local/europe-history/registered-hmc-20261225-network-v2/S2 --s0-run .pilot-local/europe-history/registered-hmc-20261225-network-v2/S0
+python -m model.simulate S3 .pilot-local/europe-history/registered-hmc-20261225-network-v2/S3 --s0-run .pilot-local/europe-history/registered-hmc-20261225-network-v2/S0
 ```
 
 Use the same `uv run` prefix as for S0. The output contains synthetic diagnostics only.

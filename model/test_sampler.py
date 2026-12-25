@@ -196,7 +196,7 @@ class JointPosteriorTests(unittest.TestCase):
                 'software': {'python': '3.13.11', **PINNED_SOFTWARE},
                 'native': native.build_metadata(),
                 'workers': FORMAL_WORKERS, 'process_start_method': POOL_START_METHOD,
-                'divisions': list(divisions), 'fixtures': 19370,
+                'divisions': list(divisions), 'fixtures': 19367,
             }
             rows = []
             completed_world = 0

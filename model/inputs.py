@@ -10,10 +10,10 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1] / '.pilot-local' / 'europe-history'
-HISTORY_PATH = ROOT / 'development-v1'
-TARGET_PATH = ROOT / 'development-targets-2025-v1'
-HISTORY_MANIFEST = '3bee7aad743a1a2e13d2ff34126696e750deb07e28cc4cee74278df2375b05a3'
-TARGET_MANIFEST = '15ae426890f2fa5706f1b6c09962ef398347280890d1dbc1e370b91b415fb1fc'
+HISTORY_PATH = ROOT / 'development-v2'
+TARGET_PATH = ROOT / 'development-targets-2025-v3'
+HISTORY_MANIFEST = '9722cc05f1cb3bff1011a83c804d713c14402e7f5c48ae130e2cb63527e1b0be'
+TARGET_MANIFEST = '44c4bac9f73cd5e6fe208669a2ed7fb8924019131100f589e1c3b1cc255c44f1'
 
 SEASON_ORIGINS = (2022, 2023, 2024, 2025)
 CONTINENTAL = frozenset(('Champions League', 'Europa League', 'Conference League'))

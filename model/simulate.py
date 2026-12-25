@@ -58,7 +58,7 @@ from model.strength import ELO_UNIT, PRIOR_LOCATION, Network, sample_results
 
 
 SCENARIOS = {'S0': 0, 'S2': 2, 'S3': 3}
-SEED = 2026122501
+SEED = 2026122502
 DEVELOPMENT_SEED = 2026122234
 WORLDS = 300
 DEVELOPMENT_WORLDS = 8
@@ -120,8 +120,8 @@ class InfrastructureError(Exception):
 def build_network():
     history, membership = load_history()
     fixtures = tuple(fixture for fixture in history if fixture.phase == 'main')
-    if len(fixtures) != 19370:
-        raise ValueError('The primary simulation requires 19,370 fixtures')
+    if len(fixtures) != 19367:
+        raise ValueError('The primary simulation requires 19,367 fixtures')
     return Network(fixtures, membership, 2024)
 
 
@@ -490,7 +490,7 @@ def formal_s0_gate_error(run_directory, divisions, model_tree):
         and type(run.get('workers')) is int and 1 <= run['workers'] <= FORMAL_WORKERS
         and run.get('process_start_method') == POOL_START_METHOD
         and run.get('divisions') == list(divisions)
-        and type(run.get('fixtures')) is int and run['fixtures'] == 19370
+        and type(run.get('fixtures')) is int and run['fixtures'] == 19367
         and run.get('history_manifest') == HISTORY_MANIFEST
         and run.get('registered_target_manifest') == TARGET_MANIFEST
         and isinstance(source, dict)
