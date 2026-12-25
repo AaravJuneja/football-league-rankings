@@ -797,6 +797,59 @@ Keep every fourth draw, giving 2,000 for the figures. Every second kept draw giv
 
 The eight-world screen was repeated from clean commit `1763c99` in `.pilot-local/europe-history/registered-hmc-20261225/development-d/`, killed on purpose and resumed at the fifth world. All eight worlds passed with no divergences. Maximum R-hat was 1.0050, minimum bulk ESS 1,825, minimum tail ESS 2,695 and minimum rank-subset ESS 798. Rank positions were within 0.056 of the GPU rows, and median half-widths within 3.2 points. Worlds averaged 23.9 seconds with two running at once, or about 60 minutes for 300. This screen clears no formal gate. Sol then approved formal S0 from the `1763c99` model tree.
 
+**Formal S0 result, 25 December 2026.** The registered run completed all 300 worlds from clean commit `8f2b283` with seed `2026122501`, two workers and no fit failures. Its gate summary is recorded verbatim:
+
+```json
+{
+  "worlds": 300,
+  "failures": 0,
+  "coverage": {
+    "Bundesliga": 0.91,
+    "Championship": 0.91,
+    "Eredivisie": 0.9066666666666666,
+    "La Liga": 0.92,
+    "Ligue 1": 0.8933333333333333,
+    "Premier League": 0.92,
+    "Primeira Liga": 0.9033333333333333,
+    "Segunda": 0.92,
+    "Serie A": 0.91
+  },
+  "mean_coverage": 0.9103703703703704,
+  "world_clustered_se": 0.005611469728973715,
+  "claims": 8531,
+  "false_claim_rate": 0.004337123432188489,
+  "pair_coverage": 0.9030555555555556,
+  "elo_pair_coverage": 0.9003703703703703,
+  "median_elo_pair_half_width": 97.78743445217084,
+  "sampler_diagnostics": {
+    "scope": "successful_worlds_only",
+    "worlds": 300,
+    "max_rank_normalized_rhat": 1.0063933728404117,
+    "min_bulk_ess": 1163.1553215692334,
+    "min_tail_ess": 985.2564515648455,
+    "min_rank_subset_ess": 622.0483681141191,
+    "divergences": 0,
+    "max_mean_leapfrog_steps": 11.375,
+    "minimum_energy_bfmi": 0.8197511294480326,
+    "backends": [
+      "cpu"
+    ],
+    "devices": [
+      "AMD Ryzen 5 4600H with Radeon Graphics"
+    ]
+  },
+  "rank_p_values": {
+    "club_spread": 0.40528591103697476,
+    "retention": 0.787730251342382,
+    "division_drift": 0.21470957085958375,
+    "outside_spread": 0.36957332107542096,
+    "europe_spread": 0.8307610619986634,
+    "log_likelihood": 0.9841193918163886
+  },
+  "passed": true
+}
+```
+
 ### Checks before publication
 
 - **Starting influence:** perturb each first-season division mean by `±200` Elo-equivalent points. Check that no more than 25 points of the corresponding offset relative to the other eight divisions remain at the final season. A finite range from continuity alone does not place an isolated division; require direct cross-division links for each placed division and separately test removing all domestic cups.
