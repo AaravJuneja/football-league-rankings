@@ -59,24 +59,35 @@ The model writes one JSON file and the site reads it. The site formats figures a
 
 ## Pair
 
-`{ "a", "b", "status", "gap", "aAhead" }`, with `a` before `b` alphabetically by ID.
+`{ "a", "b", "status", "gap", "aAhead", "bAhead" }`, with `a` before `b` alphabetically by ID.
 
 - `status` is `"a_stronger"`, `"b_stronger"`, `"not_separated"`, or `"withheld"`.
-- `gap` is the estimate of A's whole-roster figure minus B's. `aAhead` is the fraction of draws with A ahead. Both are absent when withheld.
+- `gap` is the estimate of A's whole-roster figure minus B's. `aAhead` and `bAhead` are the fractions of the same joint draws with each one ahead; a tied draw counts for neither. All three are absent when withheld.
+- If either division is not placed, the pair is `"withheld"`.
 - One league is stronger only when it is ahead in at least 95.5% of draws. The site reads `status` and never derives it from ranges.
 
 ## Check
 
-`{ "id", "name", "status", "summary", "values" }`, where `status` is `"pass"`, `"fail"`, or `"review"`, and `values` is `[{ "label", "value", "limit" }]` with display-ready strings and an optional `limit`. A release build stops if a release-wide check is not `"pass"`, or if a placed division has a check that is not `"pass"`.
+`{ "id", "name", "status", "summary", "values" }`, where `status` is `"pass"`, `"fail"`, or `"review"`, and `values` is `[{ "label", "value", "limit" }]` with display-ready strings and an optional `limit`.
+
+Each required check appears exactly once:
+
+| Scope | Required `id` |
+| --- | --- |
+| Release | `known-answers`, `log-loss-elo`, `log-loss-base-rates`, `calibration-uefa`, `calibration-thirds` |
+| Every division | `starting-strength`, `direct-links`, `link-removal` |
+| Second tiers only | `calibration-cup` as well |
+
+A release build stops if a release-wide check is missing, repeated, or not `"pass"`, or if the same is true of a required check for a placed division. The `values` of `link-removal` list each cut with the number of matches it dropped, which differs from the direct-link counts in `evidence`.
 
 ## Accuracy
 
 | Field | Content |
 | --- | --- |
 | `seasons` | `["2022/23", "2023/24", "2024/25"]` |
-| `scores` | `[{ "group", "matches", "model", "elo", "baseRates" }]`: mean log loss. Groups are all cross-division matches, UEFA matches, domestic cup matches and league matches. |
+| `scores` | `[{ "group", "matches", "model", "elo", "baseRates" }]`: mean log loss. Groups are all cross-division matches, UEFA matches, domestic cup matches, league matches, and the cup matches of each second tier. An optional `note` marks a group that is reported but decides nothing. |
 | `differences` | `[{ "against", "value", "byMatch", "byPairSeason" }]`: model minus benchmark across all cross-division matches, with two 90% intervals as `{ "low", "high" }`. Negative favours the model. |
-| `calibration` | `[{ "group", "kind", "results", "observed", "expected", "standardized" }]`: `kind` is `"uefa"`, `"third"`, or `"cup"`. Points shares, and the residual in standard deviations. |
+| `calibration` | `[{ "group", "kind", "results", "observed", "expected", "standardized" }]`: `kind` is `"uefa"`, `"third"`, or `"cup"`. Points shares, and the residual in standard deviations. A group that cannot be tested has no `standardized` value and has a `reason`. |
 
 ## Source
 
