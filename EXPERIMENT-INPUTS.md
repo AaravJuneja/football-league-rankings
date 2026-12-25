@@ -189,7 +189,7 @@ A check of the 1 July rosters found two clubs with two identifiers each. The fre
 | Strasbourg | `FRA:rcstrasbourg`, 2020/21 to 2022/23 | `FRA:rcstrasbourgalsace` | 3 roster rows, 114 matches |
 | Estoril | `POR:gdestoril`, 2021/22 and 2022/23 | `POR:estorilpraia` | 2 roster rows, 68 matches |
 
-- **Checked for others:** all 30 promotions and relegations between the tracked English and Spanish divisions keep one identifier. Every UEFA club ID maps to one club. A search for similar names within each country, and for clubs that leave a division as a namesake arrives, found no further split.
+- **Checked for others:** clubs keep one identifier through all 30 promotions and 30 relegations between the tracked English and Spanish divisions. Every UEFA club ID maps to one club. A search for similar names within each country, and for clubs that leave a division as a namesake arrives, found no further split.
 - **Unchanged:** match count, dates, scores, divisions, row order and labels. `development-targets-2025-v5` has the same three data files as `v4`. Only its manifest changes, to point at the new history.
 - **Finished work:** the two-season comparison uses a separate map with one identifier per club, so it is not affected.
 

@@ -1040,7 +1040,7 @@ These three runs passed on the network with two split clubs and are being repeat
 
 ### Identity amendment, 26 December 2026
 
-**Reason.** An independent check of the 1 July rosters found that two clubs carry two identifiers each. OpenFootball renamed RC Strasbourg to RC Strasbourg Alsace and GD Estoril to GD Estoril Praia between 2022/23 and 2023/24, and the freeze kept both forms. The model would have dropped each club's earlier seasons and treated it as a new entrant in 2023/24. This breaks the [identity rule](EXPERIMENT-INPUTS.md#division-rosters-and-identities). It was found before any fit to real outcomes, and the simulation results did not prompt the change.
+**Reason.** An independent check of the 1 July rosters found that two clubs carry two identifiers each. OpenFootball renamed RC Strasbourg to RC Strasbourg Alsace and GD Estoril to GD Estoril Praia between 2022/23 and 2023/24, and the freeze kept both forms. The earlier matches were still counted, but the model would have cut the link to them and treated each club as a new entrant in 2023/24. This breaks the [identity rule](EXPERIMENT-INPUTS.md#division-rosters-and-identities). It was found before any fit to real outcomes, and the simulation results did not prompt the change.
 
 **What changes.** The loader reads `development-v4` and `development-targets-2025-v5`. The [correction record](EXPERIMENT-INPUTS.md#identity-correction-26-december-2026) lists the changed rows. The matches, dates, scores, divisions and target rows are the same, and so is the number of club-seasons. Both clubs now have one continuing state from their first season in the panel. Formal S0, S2 and S3 use the new seed root `2026122601`.
 
