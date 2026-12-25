@@ -76,7 +76,7 @@ The current branch-tracking checkouts were checked on 25 December. Sean Elvidge,
 
 ### Existing football-data.co.uk batch, 25 December 2026
 
-The local directory contains 63 CSVs and 63 manifest entries. Every file is present, and its byte count and SHA-256 hash match the manifest. HTTP 200 and successful validation are recorded manifest fields, not independently reverified response properties. The audit made no new requests. Fixture-level comparisons and corrected files stay under `.pilot-local/`; tracked documentation reports aggregate checks, plus individual corrections that rest on cited public reports. See the [pilot source audit](PILOT.md#later-domestic-source-audit-25-december-2026). The batch remains local while the access and reuse questions are unresolved.
+The local directory contains 63 CSVs and 63 manifest entries. Every file is present, and its byte count and SHA-256 hash match the manifest. HTTP 200 and successful validation are recorded manifest fields, not independently reverified response properties. The audit made no new requests. The batch and the corrected files stay under `.pilot-local/`; tracked documentation reports totals, plus individual corrections that rest on cited public reports. See the [pilot source audit](PILOT.md#later-domestic-source-audit-25-december-2026). The batch remains local while the access and reuse questions are unresolved.
 
 ### Lineup and match-context feasibility
 

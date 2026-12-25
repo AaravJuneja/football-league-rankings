@@ -158,11 +158,13 @@ A [source recheck](PILOT.md#later-domestic-source-audit-25-december-2026) found 
 
 | Season | Matches |
 | --- | --- |
-| 2020/21 | Paris Saint-Germain versus İstanbul Başakşehir (9 December 2020) |
+| 2020/21 | Paris Saint-Germain versus İstanbul Başakşehir ([9 December 2020](https://www.uefa.com/news-media/news/0264-110c3247d6b4-6187b8a7e84f-1000--uefa-statement-paris-saint-germain-vs-istanbul-basaksehir/)) |
 | 2021/22 | Vitesse versus Sparta Rotterdam (19 April 2022) |
-| 2022/23 | Slovácko versus Köln (28 October 2022); Groningen versus NEC (25 April 2023); Groningen versus Ajax (16 May 2023) |
+| 2022/23 | Slovácko versus Köln ([28 October 2022](https://www.fcslovacko.cz/cs/novinky-a-tym/927-utkani-s-1-fc-koeln-kvuli-mlze-odlozeno-na-patek-s-vykopem-ve-13-00-hod)); Groningen versus NEC (25 April 2023); Groningen versus Ajax (16 May 2023) |
 | 2023/24 | Ajax versus Feyenoord (27 September 2023); AZ versus NEC and RKC versus Ajax (both 6 December 2023); Udinese versus Roma (25 April 2024) |
 | 2024/25 | Nacional versus Benfica (19 December 2024); Nacional versus Porto (12 January 2025); Heracles versus Groningen (28 January 2025); Fiorentina versus Inter (6 February 2025) |
+
+Sources for the domestic matches are in the [season references](PILOT.md#regular-season-fixtures) and the [exclusions table](#fixtures-and-exclusions).
 
 Granada versus Athletic Club (11 December 2023) and [Santa Clara versus Benfica](https://www.slbenfica.pt/en-us/agora/noticias/2021/01/03/direto-futebol-jogo-santa-clara-benfica-12-jornada-liga-nos) (4 January 2021) were also split. Both were already in the freeze and stay in.
 
