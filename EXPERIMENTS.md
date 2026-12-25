@@ -118,6 +118,19 @@ The England improvement from ten earlier EFL Cup ties was small and its paired i
 
 **Verification.** Fitting used SciPy 1.18.1 and NumPy 2.5.5 after the pre-registration commit (`3e27b3e`). The replay checked that the held-out targets were identical across arms and that removing the targets from the input entirely left every domestic prediction unchanged. Spain's cup predictions matched exactly. Every daily batch conserved the Elo points of the clubs that played. The diagnostic used 27 of 27 frozen cup targets and met the domestic-loss check in both countries.
 
+**Date correction, 25 December 2026.** The pinned JSON export dates 143 English fixtures from July 2020 as July 2019: 66 in the Premier League and 77 in the Championship. The replay above therefore processed them before the 2019/20 season began. The pinned England country text has the right dates. A rebuild from the written protocol reproduces the published England point estimates with the pinned dates, then gives these values with the years corrected:
+
+| England | As published | Dates corrected |
+| --- | ---: | ---: |
+| K, home advantage | 20, 50 | 25, 50 |
+| Ordered logit β, t | 2.273, 0.551 | 2.160, 0.553 |
+| Tier gap, equal starts / +200 tier 1 start | 227.4 / 256.2 | 249.9 / 275.6 |
+| Residual difference | 28.8 | **25.7** |
+| Held-out log loss, Arm A / Arm B | 0.8058 / 0.8007 | 0.7960 / 0.7908 |
+| Arm A / Arm B bias | +0.080 / +0.076 | +0.072 / +0.067 |
+
+**The verdict stands.** England still exceeds the 25-point limit, now narrowly, and Spain fails independently on both its residual difference and its bias. The Spanish inputs have no misdated fixtures. The tables above keep the original values; use the corrected column for England.
+
 **Decision after Stage 1.** Close Stage 2 as a route to changing the continuity policy. Keep the 2025/26 cross-tier cup matches as an untouched modeling holdout for the next method comparison. A future continuity test requires a new pre-registration and different evidence or a different model. Compare plain Elo with a model that estimates explicit league or tier effects from direct matches. Test each candidate under shifted starting ratings and verify that the first published season has enough prehistory to limit starting-value effects. The Stage 1 residuals show why that check matters; they do not establish a fixed warm-up length.
 
 ## League effects versus Elo: pre-registration, 14 December 2026
@@ -364,6 +377,20 @@ Adding outside opponents moved relative strengths by the following amounts in El
 | Eredivisie | -1.8 / -5.8 | -16.5 / -28.2 |
 
 **Verification.** Fitting used SciPy 1.18.1 and NumPy 2.5.5 after the input-freeze commit (`8b50d49`). All fits converged, the analytic gradient matched a finite-difference check, and all daily Elo updates conserved points. Replacing all 201 target outcomes and replaying both models left every target forecast identical. The match-level inputs and implementation used for this offline diagnostic stay local.
+
+#### Input correction check, 25 December 2026
+
+The frozen `primary-inputs.csv` has [four errors in its 2025/26 domestic rows](EXPERIMENT-INPUTS.md#input-corrections-25-december-2026): two wrong Portuguese outcomes, one Segunda match that should have been excluded, and one wrong Segunda date. Rerunning the frozen code on the original file reproduced every stored value exactly. Rerunning it with all four corrected, leaving 6,949 inputs, changed the following:
+
+| Quantity | Frozen inputs | Corrected inputs |
+| --- | ---: | ---: |
+| U log-loss difference, match interval | -0.02809 (-0.07001 to +0.01541) | -0.02809 (-0.07000 to +0.01542) |
+| U league-pair interval, upper end | +0.02187 | +0.02188 |
+| C log-loss difference, match interval | -0.06353 (-0.17575 to +0.05981) | -0.06353 (-0.17575 to +0.05981) |
+| Domestic matches | 3,373 | 3,372 |
+| Domestic log loss, Elo / league effects | 1.02788 / 1.01571 | 1.02773 / 1.01552 |
+
+**Verdict 4 is unchanged.** The bridge-removal results did not move, because they are fitted before the first 2025/26 match. The largest change anywhere in the diagnostics was 0.11 Elo points. The tables above keep the frozen values.
 
 ## Match context and rotation, 2017/18 feasibility: pre-registration, 14 December 2026
 
@@ -850,6 +877,19 @@ The eight-world screen was repeated from clean commit `1763c99` in `.pilot-local
 }
 ```
 
+### Hold on S2 and S3, 25 December 2026
+
+**Do not start S2 or S3 on the current registration.** After S0 passed, a source recheck found that three of its 19,370 fixtures break the project's own rule against awards and matches not completed in one sitting. The [correction record](EXPERIMENT-INPUTS.md#input-corrections-25-december-2026) names them. The corrected network has 19,367 fixtures.
+
+S0 did what it was registered to do: its saved rows still reproduce every gate, and simulated worlds never read real scores. It calibrated the method on a network with three matches that should not be there, 0.015% of the total. That is unlikely to alter the conclusion, but it has not been tested on the corrected network.
+
+Two routes are open, and one must be registered before any further formal run:
+
+1. **Refreeze and repeat S0.** Point the loader and fixture count at `development-v2` and target v3, register a new seed root, and rerun all 300 worlds before S2 and S3. The simulations and the later real-data fit then share one network.
+2. **Keep the registered network for S0, S2 and S3.** Record the three fixtures as a known deviation, then switch to the corrected files before fitting real outcomes.
+
+Either way, no real-outcome fit may use `development-v1`, because it would treat the award to Zaragoza as an away win.
+
 ### Checks before publication
 
 - **Starting influence:** perturb each first-season division mean by `±200` Elo-equivalent points. Check that no more than 25 points of the corresponding offset relative to the other eight divisions remain at the final season. A finite range from continuity alone does not place an isolated division; require direct cross-division links for each placed division and separately test removing all domestic cups.
@@ -870,6 +910,7 @@ If it stops, run the same command with `--resume` added.
 Before creating output, a formal run checks for a clean source tree, the pinned Python and JAX packages, JAX float64, and three physical cores per worker. It needs `gcc` with OpenMP and glibc's `libmvec`, and compiles the kernel on first use. Formal runs use at most two worker processes with the `spawn` start method. Formal S2 and S3 require `--s0-run <directory>`. The runner then checks the S0 solver, software, seed, inputs and divisions, requires the same `model/` tree, records hashes of the S0 files, requires all 300 ordered world rows, checks each successful row against the registered diagnostics, permits at most three failures, and recomputes every S0 gate from the rows. Run them only if the complete S0 run passes:
 
 ```sh
+# On hold: see "Hold on S2 and S3" above.
 python -m model.simulate S2 .pilot-local/europe-history/registered-hmc-20261225/S2 --s0-run .pilot-local/europe-history/registered-hmc-20261225/S0
 python -m model.simulate S3 .pilot-local/europe-history/registered-hmc-20261225/S3 --s0-run .pilot-local/europe-history/registered-hmc-20261225/S0
 ```

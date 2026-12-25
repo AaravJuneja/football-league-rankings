@@ -136,8 +136,6 @@ The 2025/26 export contains 3,373 regular-season matches, the 161 direct UEFA ma
 
 The schedule and the outcomes are separate files. This allows the simulation and forecast code to read the realized fixture network without using target results. The retrospective schedule contains who qualified and advanced, and uses the final played dates and classifications. It cannot establish prospective performance. Data remain local under `.pilot-local/europe-history/development-targets-2025-v1/`.
 
-**Separate post-freeze correction, 25 December 2026.** A source audit created a local `development-targets-2025-v2` with two FPF-confirmed Primeira Liga outcome corrections. Its schedule and roster files are byte-identical to v1; its outcomes file changes only those two labels to draws. V1 remains untouched and remains the registered target-manifest hash for S2 and S3. The synthetic runs use the five-season historical fixture network, not either target outcome file. V2 is a retrospective data correction, not a change to the simulation inputs or run registration, and remains local under `.pilot-local/europe-history/`.
-
 Run `python3 -m model.inputs` from the checkout to check both pinned manifests and list the four season-start splits. The loader verifies the roster and fixture files it uses. It selects the historical fixture structure from `fixtures.csv` and never opens the separate 2025/26 `outcomes.csv`. The command omits qualifiers from training; the split function can include them for the designated sensitivity check.
 
 | Local file | SHA-256 |
@@ -146,3 +144,21 @@ Run `python3 -m model.inputs` from the checkout to check both pinned manifests a
 | `outcomes.csv` | `2d0cffc926884a8f4606f85abb04a6c9e303959c552ea64c643204d21868eb13` |
 | `rosters.csv` | `faf9f7bd5f754c1e0232b13def1e6680107bfb0a78ec40976d8d0359717c87c3` |
 | `manifest.json` | `15ae426890f2fa5706f1b6c09962ef398347280890d1dbc1e370b91b415fb1fc` |
+
+## Input corrections, 25 December 2026
+
+A [source recheck](PILOT.md#later-domestic-source-audit-25-december-2026) found errors in the frozen files. The files and hashes above are unchanged, and the code still loads them. Corrected copies are local and are **not registered inputs**.
+
+| Frozen file set | Correction | Corrected copy |
+| --- | --- | --- |
+| Five-season history, `development-v1` | Exclude Alcorcón versus Zaragoza (2020/21), Bochum versus Mönchengladbach (2021/22), and Granada versus Athletic Club (2023/24). Move Zaragoza versus Andorra to 20 January 2024. | `development-v2`: 19,791 fixtures, 19,367 without qualifying, 26 exclusions |
+| 2025/26 targets, `development-targets-2025-v1` | Exclude Sporting Gijón versus Leganés. Move Cádiz versus Almería to [8 February 2026](https://www.laliga.com/partido/temporada-2025-2026-laliga-hypermotion-cadiz-cf-ud-almeria-25). Record [Moreirense versus AVS](https://resultados.fpf.pt/Match/GetMatchInformation?matchId=2346667) and [Casa Pia versus Rio Ave](https://resultados.fpf.pt/Match/GetMatchInformation?matchId=2346673) as draws. | `development-targets-2025-v3`: 3,573 fixtures, 3,372 of them domestic |
+
+- **Rosters** are byte-identical in both corrected sets, and both pass the checks in `model.inputs` when given their own manifest hashes. Target v3 replaces an earlier local v2 that had only the two Portuguese corrections.
+- **Two-season comparison:** its frozen `primary-inputs.csv` contains the same four 2025/26 errors. A [replay with all four corrected](EXPERIMENTS.md#input-correction-check-25-december-2026) leaves the verdict unchanged.
+- **Simulation network:** the three excluded matches are part of the 19,370 fixtures used by S0. This is a change to the simulation inputs, so [S2 and S3 are on hold](EXPERIMENTS.md#hold-on-s2-and-s3-25-december-2026).
+
+| Corrected manifest | SHA-256 |
+| --- | --- |
+| `development-v2/manifest.json` | `9722cc05f1cb3bff1011a83c804d713c14402e7f5c48ae130e2cb63527e1b0be` |
+| `development-targets-2025-v3/manifest.json` | `44c4bac9f73cd5e6fe208669a2ed7fb8924019131100f589e1c3b1cc255c44f1` |

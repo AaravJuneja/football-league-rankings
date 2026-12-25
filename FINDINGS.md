@@ -81,7 +81,7 @@ Confirmed post-match updates can cover more leagues than in-play updates. Keep m
 
 ## K. Data quality and reliability
 
-Italy's 2024/25 OpenFootball file has 380 fixtures and 370 final scores. The [official Bundesliga table](https://www.bundesliga.com/en/bundesliga/table/2024-2025) also records a different form of discrepancy: Union Berlin and Bochum played to 1-1, and the result was entered in the table as an awarded 0-2. [OpenFootball](https://raw.githubusercontent.com/openfootball/football.json/master/2024-25/de.1.json) preserves the awarded flag. Compare completeness, score semantics, identity, revisions, source independence, and rights separately. See the [audit criteria](DATA.md#quality-and-rights-audit).
+Italy's 2024/25 file in the OpenFootball JSON export has 380 fixtures and 370 final scores; the pinned country text has all 380. The [official Bundesliga table](https://www.bundesliga.com/en/bundesliga/table/2024-2025) also records a different form of discrepancy: Union Berlin and Bochum played to 1-1, and the result was entered in the table as an awarded 0-2. [OpenFootball](https://raw.githubusercontent.com/openfootball/football.json/master/2024-25/de.1.json) preserves the awarded flag. Compare completeness, score semantics, identity, revisions, source independence, and rights separately. See the [audit criteria](DATA.md#quality-and-rights-audit).
 
 ## L. Recommended data strategy
 
