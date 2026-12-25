@@ -4,15 +4,15 @@ Public documentation checked **14 December 2026**, with the Cloudflare and GitHu
 
 ## Direction for the first release
 
-Use **Cloudflare Workers with static files only**, on the Free plan and a `workers.dev` address.
+Use **Cloudflare Workers with static files only**, on the Free plan. Decided 26 December 2026: the only address is `league.squeakyfiddlepro.me`, on a domain already in the account. The `workers.dev` address and preview URLs stay off.
 
 - **Why it fits:** models are fitted offline and each release is a set of finished files. [Requests for static files are free and unlimited](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/), so there is no database, scheduled job, or per-visit computation to exhaust.
 - **Leave out:** R2, paid features, analytics, cookies, and third-party scripts or fonts.
 - **Build:** [Astro](https://docs.astro.build/en/guides/on-demand-rendering/) in static mode, with Bun for packages, no JavaScript sent to readers, and a real not-found page. The build must refuse invented data and unchecked exports.
-- **Deploy by hand at first,** with a pinned version of Wrangler. Keep the previous build for rollback, and turn off public preview addresses. Cloudflare's [roles guide](https://developers.cloudflare.com/workers/authorization/workers/) says a token with Editor access to one existing Worker can deploy it, and an [independent test](https://cfhelp.guide/learn/workers-assets-release/) from November 2026 uploaded new static files that way. The first deployment, which creates the Worker, needs wider access. Try the limited token before automating deployment.
+- **Deploy by hand at first,** with Cloudflare's [`cf` command line tool](https://developers.cloudflare.com/cf/projects/) and `cf deploy ./dist`, which uploads the finished files without rebuilding them. Keep the previous build for rollback, and turn off public preview addresses. Cloudflare's [roles guide](https://developers.cloudflare.com/workers/authorization/workers/) says a token with Editor access to one existing Worker can deploy it, and an [independent test](https://cfhelp.guide/learn/workers-assets-release/) from November 2026 uploaded new static files that way. The first deployment, which creates the Worker, needs wider access. Try the limited token before automating deployment.
 - **While experimental:** ask search engines not to index the site with an `X-Robots-Tag: noindex` header in the [`_headers` file](https://developers.cloudflare.com/workers/static-assets/headers/), leave the pages crawlable so that they can see it, and set a strict content security policy.
 - **Updates:** [GitHub Actions](#scheduled-match-results) refreshes source snapshots independently. Publish rankings after a refit and its checks. Keep the previous release online with its date if a refit fails.
-- **Before the first deployment:** recheck the current limits, confirm that no payment method is attached, and link to the [public problem report](https://github.com/AaravJuneja/whole-table/issues/new?template=report-a-problem.yml).
+- **Before the first deployment:** recheck the current limits, confirm that the account still has no paid plan, and link to the [public problem report](https://github.com/AaravJuneja/whole-table/issues/new?template=report-a-problem.yml).
 
 GitHub Pages is the fallback. On the Free plan it needs a public repository, and it does not document a way to set these response headers.
 
