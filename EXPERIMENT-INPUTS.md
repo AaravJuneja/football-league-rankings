@@ -179,3 +179,21 @@ Granada versus Athletic Club (11 December 2023) and [Santa Clara versus Benfica]
 | --- | --- |
 | `development-v3/manifest.json` | `7635b52ab31759182a53459334e409d32a4d5fd458549e662be2fc1ec6b49217` |
 | `development-targets-2025-v4/manifest.json` | `dfcc1bfcb74995d9809e05ca1f7035123486ac1ccfd31ebfa51fa38ae57a6f20` |
+
+## Identity correction, 26 December 2026
+
+A check of the 1 July rosters found two clubs with two identifiers each. The freeze kept OpenFootball's renamed labels as separate clubs. The files above are unchanged. The corrected copies are local and keep the later identifier, which the 2025/26 targets already use.
+
+| Club | Earlier identifier, now joined | Identifier kept | Rows changed |
+| --- | --- | --- | --- |
+| Strasbourg | `FRA:rcstrasbourg`, 2020/21 to 2022/23 | `FRA:rcstrasbourgalsace` | 3 roster rows, 114 matches |
+| Estoril | `POR:gdestoril`, 2021/22 and 2022/23 | `POR:estorilpraia` | 2 roster rows, 68 matches |
+
+- **Checked for others:** all 30 promotions and relegations between the tracked English and Spanish divisions keep one identifier. Every UEFA club ID maps to one club. A search for similar names within each country, and for clubs that leave a division as a namesake arrives, found no further split.
+- **Unchanged:** match count, dates, scores, divisions, row order and labels. `development-targets-2025-v5` has the same three data files as `v4`. Only its manifest changes, to point at the new history.
+- **Finished work:** the two-season comparison uses a separate map with one identifier per club, so it is not affected.
+
+| Corrected manifest | SHA-256 |
+| --- | --- |
+| `development-v4/manifest.json` | `48cef0ce99a97557b22f523657024de787243f2597f621ac624e6f0fe67de387` |
+| `development-targets-2025-v5/manifest.json` | `44cb77447e243eb83a2c2b8394d6820a7094ebcee10c2f16f7a7c69d647fbffc` |

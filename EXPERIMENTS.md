@@ -667,7 +667,7 @@ An exploratory prototype completed 240 simulations using synthetic outcomes. Acr
 
 ## European model preregistration
 
-**Status (25 December 2026):** the registered simulations S0, S2 and S3 have [passed](#known-answer-checks). No revised model has been fitted to real outcomes. An exploratory 30-world run on the older fixture network informed this specification. With a destination-relative transition and a UEFA term for clubs inside and outside the panel, mean coverage of league figures was 90.4% (standard error 1.7 percentage points), versus 83.8% in the earlier pilot with UEFA effects for panel clubs alone. The newer pilot also widened the UEFA prior and used different simulated worlds, so it does not isolate a single change. Segunda covered 24 of 30 times. Neither pilot counts toward the gates below.
+**Status (26 December 2026):** the registered simulations S0, S2 and S3 [passed](#known-answer-checks) on 25 December. Two clubs were then found split across seasons, so all three are [being repeated](#identity-amendment-26-december-2026) on the corrected network. No revised model has been fitted to real outcomes. An exploratory 30-world run on the older fixture network informed this specification. With a destination-relative transition and a UEFA term for clubs inside and outside the panel, mean coverage of league figures was 90.4% (standard error 1.7 percentage points), versus 83.8% in the earlier pilot with UEFA effects for panel clubs alone. The newer pilot also widened the UEFA prior and used different simulated worlds, so it does not isolate a single change. Segunda covered 24 of 30 times. Neither pilot counts toward the gates below.
 
 ### Model and comparison
 
@@ -686,7 +686,7 @@ The release figure averages each 2024/25 roster over a common league-balanced po
 
 ### Known-answer checks
 
-[Simulation code](model/simulate.py) runs 300 worlds per scenario. The [registered HMC engine](#s0-hmc-amendment-25-december-2026) draws from the exact joint posterior and retains 2,000 posterior draws per world; S0 randomized ranks use 999 draws. Seed root `2026122502` is independent of the earlier runs. The `--smoke` mode uses a different stream and cannot clear a gate. Run S0 first. The earlier exploratory code, outcomes and rankings are not fit inputs.
+[Simulation code](model/simulate.py) runs 300 worlds per scenario. The [registered HMC engine](#s0-hmc-amendment-25-december-2026) draws from the exact joint posterior and retains 2,000 posterior draws per world; S0 randomized ranks use 999 draws. Seed root `2026122601` is independent of the earlier runs. The `--smoke` mode uses a different stream and cannot clear a gate. Run S0 first. The earlier exploratory code, outcomes and rankings are not fit inputs.
 
 | Scenario | Truth | Central 90% league-figure gate |
 | --- | --- | --- |
@@ -1036,7 +1036,17 @@ This run replaces the first S0 as the gate for S2 and S3.
 }
 ```
 
-This completes the registered known-answer simulations. They use invented results, so they do not show how well the model forecasts real matches or place any league. Those checks follow.
+These three runs passed on the network with two split clubs and are being repeated under the amendment below. They use invented results, so they do not show how well the model forecasts real matches or place any league. Those checks follow.
+
+### Identity amendment, 26 December 2026
+
+**Reason.** An independent check of the 1 July rosters found that two clubs carry two identifiers each. OpenFootball renamed RC Strasbourg to RC Strasbourg Alsace and GD Estoril to GD Estoril Praia between 2022/23 and 2023/24, and the freeze kept both forms. The model would have dropped each club's earlier seasons and treated it as a new entrant in 2023/24. This breaks the [identity rule](EXPERIMENT-INPUTS.md#division-rosters-and-identities). It was found before any fit to real outcomes, and the simulation results did not prompt the change.
+
+**What changes.** The loader reads `development-v4` and `development-targets-2025-v5`. The [correction record](EXPERIMENT-INPUTS.md#identity-correction-26-december-2026) lists the changed rows. The matches, dates, scores, divisions and target rows are the same, and so is the number of club-seasons. Both clubs now have one continuing state from their first season in the panel. Formal S0, S2 and S3 use the new seed root `2026122601`.
+
+**What does not change.** The model, priors, likelihood, sampler, compiled kernel, diagnostics, world count, 999 randomized ranks, and every S0, S2 and S3 gate. No numerical code changes, so the eight-world development screen is not repeated.
+
+**Rules.** Run all 300 worlds of each scenario once, from one clean commit's `model/` tree, in `.pilot-local/europe-history/registered-hmc-20261226-network-v4/`. Resume only after an infrastructure stop. S2 and S3 start only if the new S0 passes. These runs replace the 25 December runs as the known-answer check. If one fails a gate, the earlier pass cannot stand in for it, and a revised registration is needed. Keep and report both sets, and reuse no earlier row. The same reviewer must approve this amendment and the code before the run.
 
 ### Checks before publication
 
@@ -1063,7 +1073,7 @@ The numerical simulation and placement checks come first. The forecast runner an
 
 ```sh
 uv run --with-requirements requirements-nuts.txt --python 3.13 \
-  python -m model.simulate S0 .pilot-local/europe-history/registered-hmc-20261225-network-v3/S0
+  python -m model.simulate S0 .pilot-local/europe-history/registered-hmc-20261226-network-v4/S0
 ```
 
 If it stops, run the same command with `--resume` added.
@@ -1071,8 +1081,8 @@ If it stops, run the same command with `--resume` added.
 Before creating output, a formal run checks for a clean source tree, the pinned Python and JAX packages, JAX float64, and three physical cores per worker. It needs `gcc` with OpenMP and glibc's `libmvec`, and compiles the kernel on first use. Formal runs use at most two worker processes with the `spawn` start method. Formal S2 and S3 require `--s0-run <directory>`. The runner then checks the S0 solver, software, seed, inputs and divisions, requires the same `model/` tree, records hashes of the S0 files, requires all 300 ordered world rows, checks each successful row against the registered diagnostics, permits at most three failures, and recomputes every S0 gate from the rows. Run them only if the complete S0 run passes:
 
 ```sh
-python -m model.simulate S2 .pilot-local/europe-history/registered-hmc-20261225-network-v3/S2 --s0-run .pilot-local/europe-history/registered-hmc-20261225-network-v3/S0
-python -m model.simulate S3 .pilot-local/europe-history/registered-hmc-20261225-network-v3/S3 --s0-run .pilot-local/europe-history/registered-hmc-20261225-network-v3/S0
+python -m model.simulate S2 .pilot-local/europe-history/registered-hmc-20261226-network-v4/S2 --s0-run .pilot-local/europe-history/registered-hmc-20261226-network-v4/S0
+python -m model.simulate S3 .pilot-local/europe-history/registered-hmc-20261226-network-v4/S3 --s0-run .pilot-local/europe-history/registered-hmc-20261226-network-v4/S0
 ```
 
 Use the same `uv run` prefix as for S0. The output contains synthetic diagnostics only.
