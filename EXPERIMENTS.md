@@ -944,7 +944,54 @@ The eight-world screen was repeated from clean commit `1763c99` in `.pilot-local
 }
 ```
 
-This run replaces the first S0 as the gate for S2 and S3. Neither has been started.
+This run replaces the first S0 as the gate for S2 and S3.
+
+**Formal S2 result, 25 December 2026.** The run completed all 300 worlds from clean commit `42c6f69`, whose `model/` tree is the one S0 used, with seed `2026122502`, two workers, no resume and no fit failures, in 61 minutes. Every S2 gate passed, and a separate recomputation from the 300 saved rows gave the same values. The lowest division coverage was 88.3% (Eredivisie) against a minimum of 85%, and 41 of 5,795 claims were false (0.71%). S2 has no upper coverage limit and no rank check. Its gate summary is recorded verbatim:
+
+```json
+{
+  "worlds": 300,
+  "failures": 0,
+  "coverage": {
+    "Bundesliga": 0.9366666666666666,
+    "Championship": 0.8933333333333333,
+    "Eredivisie": 0.8833333333333333,
+    "La Liga": 0.91,
+    "Ligue 1": 0.9333333333333333,
+    "Premier League": 0.9366666666666666,
+    "Primeira Liga": 0.94,
+    "Segunda": 0.92,
+    "Serie A": 0.95
+  },
+  "mean_coverage": 0.9225925925925926,
+  "world_clustered_se": 0.005618945509772434,
+  "claims": 5795,
+  "false_claim_rate": 0.007075064710957722,
+  "pair_coverage": 0.9232407407407408,
+  "elo_pair_coverage": 0.9234259259259259,
+  "median_elo_pair_half_width": 78.30616882902048,
+  "sampler_diagnostics": {
+    "scope": "successful_worlds_only",
+    "worlds": 300,
+    "max_rank_normalized_rhat": 1.0075028782042585,
+    "min_bulk_ess": 1451.4684765676639,
+    "min_tail_ess": 1854.39950361862,
+    "min_rank_subset_ess": 651.7699706097668,
+    "divergences": 0,
+    "max_mean_leapfrog_steps": 11.2125,
+    "minimum_energy_bfmi": 0.8358755113360328,
+    "backends": [
+      "cpu"
+    ],
+    "devices": [
+      "AMD Ryzen 5 4600H with Radeon Graphics"
+    ]
+  },
+  "passed": true
+}
+```
+
+S3 has not been started.
 
 ### Checks before publication
 
