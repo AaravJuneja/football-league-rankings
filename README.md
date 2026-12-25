@@ -2,11 +2,11 @@
 
 Research on men's domestic football league strength. Every eligible club counts equally, and estimates come with uncertainty ranges. The goal is to cover smaller markets, lower tiers, and about a decade of history where the match evidence supports it.
 
-**Status (22 December 2026):** the research repository is public for [Hack Club SLOP](https://slop.hackclub.com/). No rankings site has been released. In a first check of nine European divisions, the estimates were too uncertain to separate about half the pairs.
+**Status (25 December 2026):** the research repository is public for [Hack Club SLOP](https://slop.hackclub.com/). No rankings have been released. An [early approximation](EXPERIMENTS.md#how-wide-are-the-ranges) could not separate about half the pairs among nine European divisions. The revised model has since passed its [simulations with invented results](EXPERIMENTS.md#known-answer-checks). It has not been tested on real matches yet.
 
-[Match results updated daily](https://github.com/AaravJuneja/whole-table/tree/live-results) · [Report a problem](https://github.com/AaravJuneja/whole-table/issues/new?template=report-a-problem.yml)
+[OpenLigaDB match snapshots, checked daily](https://github.com/AaravJuneja/whole-table/tree/live-results) · [Report a problem (needs a GitHub account)](https://github.com/AaravJuneja/whole-table/issues/new?template=report-a-problem.yml)
 
-**Next:** finish [validating the model](EXPERIMENTS.md#european-model-preregistration) for the experimental comparison of nine European divisions. The [release plan](PLAN.md#first-release) explains when a division gets a shared comparison or a domestic profile.
+**Next:** [test the model](EXPERIMENTS.md#checks-before-publication) on past seasons. If the release-wide checks pass, publish an experimental 2024/25 comparison covering nine European divisions, with shared rankings only for divisions that pass their own checks. The [release plan](PLAN.md#first-release) explains when a division gets a shared comparison or a domestic profile, and the [to-do list](PLAN.md#to-do-from-26-december-2026) shows what comes next.
 
 | Document | What it covers |
 | --- | --- |

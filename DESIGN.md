@@ -1,6 +1,6 @@
 # Design and brand brief
 
-**Status:** working brief as of 14 December 2026, with the [first release scope](#first-release-scope) and [public title](#public-title-whole-table) updated on 22 December. It sets the identity, product structure, and visual direction for the project. The site designs are still proposals. The research record stays in [FINDINGS.md](FINDINGS.md), [METHODOLOGY.md](METHODOLOGY.md), [RANKING-SYSTEMS.md](RANKING-SYSTEMS.md), [DATA.md](DATA.md), and [HOSTING.md](HOSTING.md); [PLAN.md](PLAN.md) carries the decisions into the research sequence.
+**Status:** working brief as of 14 December 2026, with the [first release scope](#first-release-scope) and [public title](#public-title-whole-table) updated on 22 and 25 December. It sets the identity, product structure, and visual direction for the project. The site designs are still proposals. The research record stays in [FINDINGS.md](FINDINGS.md), [METHODOLOGY.md](METHODOLOGY.md), [RANKING-SYSTEMS.md](RANKING-SYSTEMS.md), [DATA.md](DATA.md), and [HOSTING.md](HOSTING.md); [PLAN.md](PLAN.md) carries the decisions into the research sequence.
 
 Every number in this brief is either a count from the research documents or a reference rating produced by ClubElo and labelled as such. None of it is a project ranking. No project ranking exists yet.
 
@@ -12,11 +12,11 @@ Every number in this brief is either a count from the research documents or a re
 
 **Primary job.** Answer "how strong is this league, top to bottom, and how sure can anyone be?" in one view, and make the second half of that question as visible as the first.
 
-**What makes it different.** Opta already publishes a global league ordering (see [FINDINGS.md section G](FINDINGS.md#g-major-league-comparisons)). Two newer sites also publish uncertainty for whole leagues ([RANKING-SYSTEMS.md](RANKING-SYSTEMS.md#lessons-from-newer-systems)), so point 2 below is no longer unique by itself. The open space is not another ordering. It is a comparison that:
+**What makes it different.** [Opta](RANKING-SYSTEMS.md#opta-power-rankings) already ranks leagues worldwide from whole rosters. [Beaumont and Betalzer](RANKING-SYSTEMS.md#lessons-from-newer-systems) already show uncertainty, and Betalzer ranks some leagues only within themselves when links are weak. None of those ideas is unique here. Whole Table brings together:
 
-1. draws every club in every league, so a strong top cannot stand in for a weak bottom ([RANKING-SYSTEMS.md, implications](RANKING-SYSTEMS.md#implications-for-the-project));
-2. places a league against others only as far as real matches between them allow, and says plainly where that stops ([METHODOLOGY.md, how leagues are connected](METHODOLOGY.md#how-leagues-are-connected));
-3. keeps small and lower-tier leagues in view through a domestic profile even when they cannot be placed.
+1. every club in every league, checked against the official roster and counted equally, so a strong top cannot stand in for a weak bottom;
+2. a public account of the matches behind each position, and what happens when the biggest link is removed ([METHODOLOGY.md, how leagues are connected](METHODOLOGY.md#how-leagues-are-connected));
+3. a domestic profile for small and lower-tier leagues that cannot be placed.
 
 The design exists to make points 2 and 3 feel like features rather than apologies.
 
@@ -24,11 +24,14 @@ The design exists to make points 2 and 3 feel like features rather than apologie
 
 The first release is an **experimental comparison of the nine audited European divisions** ([PLAN.md](PLAN.md#first-release)). It uses this brief with a smaller surface:
 
-- **One comparison, one region.** Show a single European register with ranges. Leave out empty worldwide and domestic registers until leagues qualify for them.
+- **One comparison, one region.** Show a single European register with ranges, and give all nine divisions equal prominence. Add a domestic section only if a division is withheld from the comparison, with the reason. Leave out the worldwide register.
 - **"Experimental" sits beside the title,** with one sentence: "These estimates are still being tested, and the ranges show how uncertain they are."
-- **Overlap is explained in words.** When two leagues' ranges overlap too much to separate, write "The results do not separate these leagues." Do not number the rows.
+- **Uncertainty is explained in words.** When neither league comes out ahead in at least 95.5% of model draws, write "The results do not separate these leagues." That does not mean they are equal. Overlapping ranges do not decide it, so never derive this from the chart. Do not number the rows.
+- **Rank ranges name their scope,** such as "3rd to 6th of the 9 divisions compared". The count drops if a division is withheld.
 - **Each league page** has the whole table, thirds, the matches the comparison rests on, and its observed final table where that table has been verified.
-- **Observed and estimated figures look different,** following the [italic rule](#type).
+- **Observed and estimated figures are labelled in words,** such as "Estimate" and "Final table". The [italic rule](#type) supports the label and never replaces it.
+- **Works without JavaScript.** The chart, its table and every explanation are in the page itself.
+- **Invented data until release.** Design with fictional clubs and leagues, marked as an example on the page, so that a screenshot cannot pass for a finding.
 - **Plain title:** Whole Table. No wordmark.
 - **Left for later:** head-to-head views, reordering by thirds, and a ten-season history.
 
@@ -66,9 +69,9 @@ The chart design keeps these ideas. Whole Table is the public title because it i
 - **Strapline:** Whole-league strength, measured as far as the results reach.
 - **One sentence:** Whole Table compares men's domestic football leagues with equal weight for every club and shows where the results support a comparison.
 - **Homepage introduction:** A league is as strong as its whole table. We rate every club from confirmed results, then place leagues against each other only as far as match results connect them, directly or through other leagues. Where the connection is too thin, we say so instead of guessing.
-- **Why positions rarely move:** League positions change when clubs from different leagues meet. The spread inside a league changes every matchday.
+- **Why positions move slowly:** Matches between clubs from different leagues say most about how leagues compare. Domestic results mainly change the picture inside a league.
 
-The last line answers a real expectation gap. In zero-sum rating systems with fixed membership, domestic games move clubs within a league without moving the league as a whole ([METHODOLOGY.md, candidate methods](METHODOLOGY.md#candidate-methods)). A reader who expects a "live" league table will see near-static league positions between continental matchdays unless the product explains why.
+The last line answers a real expectation gap. Domestic results can shift a league's estimate a little when the model is refitted, but most of the evidence about its level comes from matches against other leagues. A reader who expects a "live" league table may see little movement between continental matchdays unless the product explains why.
 
 ### Interface vocabulary
 
@@ -82,7 +85,7 @@ The chart uses the visual conventions of a survey. Interface copy stays plain.
 | Too little usable domestic evidence | **Not rated for 2025/26** | "0", a dash, or an empty rank cell |
 | Season still being played | **2026/27 so far** with the as-of date | A finished-looking profile with no date |
 | Position uncertainty | **5th to 9th** | A single ordinal when the range spans more than one place |
-| Leagues whose estimates overlap | **The results do not separate these leagues** | "Joint 5th", or an order implied by row numbers |
+| Neither league ahead in 95.5% of draws | **The results do not separate these leagues** | "Joint 5th", or an order implied by row numbers |
 | Method still being tested | **Experimental** | "Beta", or no label |
 | Roster not yet fully rated | **Position withheld until every club has enough rated matches. {n} clubs need more match evidence.** | "Whole table" for a partial roster |
 | Refresh | **Updated after confirmed results** | "Live" (reserved unless in-play ratings ever ship) |
@@ -114,7 +117,7 @@ This is the **evidence ledger**. It is the contract between method and design: a
 | Identity | Competition, tier, group or conference if split, season label, calendar type, roster basis (completed-season membership, or current membership on the as-of date), observation cutoff or as-of date. |
 | Season status | Completed, in progress, or truncated; played versus scheduled fixtures; share of each club's rated matches that come from earlier seasons or another division; clubs new to the data. |
 | State | Placed worldwide, placed in a region, domestic profile, or not rated. Region name where relevant; for not rated, the single reason. |
-| Position | Rank range within the scope of the state, never a bare ordinal; the estimated gap to named neighbours. |
+| Position | Rank range among the divisions shown on that scale, with their number, never a bare ordinal; the estimated gap to named neighbours. |
 | Whole table | Whole-roster estimate with interval; top, middle, and bottom thirds; median; spread; every club's estimate with interval. |
 | Domestic evidence | Scored versus expected fixtures (versus played fixtures for a season in progress); awarded, abandoned, and corrected results; playoff and regular-season denominators kept apart. |
 | Connections | Direct matches against other leagues in the rating window; leagues reached only through intermediate leagues and the number of steps; cross-tier cup matches; promotion and relegation continuity, recorded separately; number of distinct opponent leagues and of own clubs involved; share of the match links from the single largest contributing club; date of the latest match link; how far the rank range moves when the largest bridge club or tournament is removed or the starting ratings shift. |
@@ -143,7 +146,7 @@ The [comparison network](METHODOLOGY.md#how-leagues-are-connected) has several k
 - **Promotion and relegation continuity:** a club carrying its rating from one division to another. The rating model may use it, since a club's rating follows the club, but it cannot place a division on its own: squads change between seasons. A division whose only links are clubs changing tier gets a domestic profile.
 - **Not connections:** friendlies, national-team results, player moves, valuations, and finances. They may be studied as features under [METHODOLOGY.md](METHODOLOGY.md#candidate-methods), not used as links for placement.
 
-How thin is too thin is a threshold for the method evaluation. The policy fixed here is only which kinds of evidence can meet it: match links, direct or indirect.
+For the first release, a placed division needs direct matches against other divisions, and indirect links only add evidence. How thin is too thin beyond that is a threshold for the method evaluation. The policy fixed here is only which kinds of evidence can meet it: match links, direct or indirect.
 
 ### Seasons in progress
 
@@ -393,7 +396,7 @@ Dark scheme, following the system setting: `paper #17212B`, `ink #E4E9EC` (13.3:
 - **Archivo** (SIL OFL), variable width, for league names and the wordmark only, at about width 72 and weight 650 in title case. It brings the narrow, signboard energy of a stadium fascia without the overused sports condensed faces.
 - No monospace anywhere, including data labels.
 
-**Italic means estimated.** Ratings, gaps, intervals, and ranges are set in italic; counts and dates (fixtures, matches, clubs) are roman. A serif's true italic is far more distinct from its roman than a sans oblique, which is the practical reason for the serif. Third-party estimates are italic in `reference` grey. The rule is explained once in a legend under the first chart and in the method page, and the distinction is also exposed in accessible names ("estimated 1,746", "380 fixtures").
+**Italic supports the word "estimate".** Visible labels carry the distinction between estimated and observed figures. Ratings, gaps, intervals, and ranges are set in italic; counts and dates (fixtures, matches, clubs) are roman. A serif's true italic is far more distinct from its roman than a sans oblique, which is the practical reason for the serif. Third-party estimates are italic in `reference` grey. The rule is explained once in a legend under the first chart and in the method page, and the distinction is also exposed in accessible names ("estimated 1,746", "380 fixtures").
 
 Scale (px, from the classical sequence): 14 captions and axis labels, 16 table text, 18 body on 28 line height, 21 lead, 24 section heads, 36 page titles, 60 the league name on its page. Measure up to 68 characters. Body text is left aligned and ragged right; numbers align right in their columns; the shared axis is the alignment spine of the index.
 
@@ -409,7 +412,7 @@ Scale (px, from the classical sequence): 14 captions and axis labels, 16 table t
 2. Magenta is rationed. If more than three overprint marks are on one screen, the evidence summary should say so in words instead.
 3. One animation (the re-order). Expanding a ledger row or opening a club list uses a short height transition that shows what changed; nothing animates on load.
 4. Headings in sentence case; no eyebrows above headings; no labels built from dot-joined fragments; no arrows appended to links.
-5. Keyboard focus is a 2 px `sounding` outline offset by 2 px. Every chart has an equivalent table one control away.
+5. Keyboard focus is a 2 px `sounding` outline offset by 2 px. Every chart has a short written summary and an equivalent table on the same page, available without hover, colour or JavaScript.
 
 ## 6. Self-critique and revisions
 
@@ -423,7 +426,6 @@ First pass, and what changed:
 
 Remaining risks:
 
-- **The italic convention can be missed.** If testing shows readers do not notice it, keep it as a secondary cue and add the word "est." to headline figures; do not drop the distinction.
 - **The title can suggest ordinary standings.** Keep the league-strength strapline with it on the first screen.
 - **Strips get crowded** for very large or grouped divisions (the 2025 Série D listed 64 clubs across eight groups in [DATA.md](DATA.md#competition-season-checks)). Grouped divisions get one strip per group under a shared bracket, profiled at the level the evidence supports.
 - **Three registers are harder to share** than one list. That is the cost of honesty and the central tension in section 8.
@@ -446,7 +448,7 @@ Decision ownership for the project direction now sits with the design and direct
 | Seasons in progress | Profiles publish from the first round with an as-of date, season status, and wider intervals for clubs rated mainly from earlier seasons. Clubs without enough rated matches withhold the whole-table estimate and position; a labelled rated-clubs-only figure may be shown. See [seasons in progress](#seasons-in-progress). | Early-season estimates prove too unstable to publish. Delay the current-season view until a threshold of rounds is reached and keep the last completed season in history. |
 | History window | The ten most recent seasons completed before the data cutoff: 2016/17 to 2025/26 for August to May calendars, the matching ten calendar years elsewhere. Shorter where evidence is thinner, with gaps shown. | Source coverage. |
 | Freshness | Updated after confirmed results; no in-play ratings in the first release; the word "live" is not used. The latency target waits for measurement. | In-play becomes a funded, evidenced workstream. |
-| Corrections | Link to the [public problem report](https://github.com/AaravJuneja/whole-table/issues/new?template=report-a-problem.yml) from the site and source notes. Readers can report fixture, club, methodology and site problems. | The owner changes the reporting channel. |
+| Corrections | Link to the [public problem report](https://github.com/AaravJuneja/whole-table/issues/new?template=report-a-problem.yml) from the site and source notes. Submitting needs a GitHub account. Readers can report fixture, club, methodology and site problems. | The owner changes the reporting channel. |
 | Data for the pilot | Openly licensed and public-domain inputs only, worked offline. Provider outreach waits until the pilot shows which gaps matter. | Pilot shows open data cannot support the panel. |
 | Third-party ratings | Used for local validation and cited in research. Not republished in the product without explicit rights; link out instead. | Written permission. |
 | Use | Noncommercial first release: no ads, paid tier, or sponsorship. This keeps the narrower data terms and free hosts in reach. | A deliberate later decision with a rights review. |
@@ -459,12 +461,12 @@ Still pending evidence: eligible competition list, thresholds for each state (co
 
 People share league rankings because they are a list with a number one. This project's evidence says a single worldwide list is not defensible for most leagues, and that even well-linked leagues should usually get ranges. The design resolves this by making the shareable object the **chart** rather than the list: a picture of every club in every placed league, with the scale visibly ending. If the pilot shows almost nothing outside Europe and the Americas can be placed worldwide, the product leads with regional charts and the worldwide register becomes a smaller, honest section. That outcome is acceptable; filling the gap with priors is not.
 
-A second, smaller tension follows from it: "regularly updated" sounds like movement, but league positions mostly move on continental matchdays. The copy in section 2 and the "reason for the most recent movement" field are there so a quiet week reads as correct rather than stale.
+A second, smaller tension follows from it: "regularly updated" sounds like movement, but league positions may barely move between continental matchdays. The copy in section 2 and the "reason for the most recent movement" field are there so a quiet week reads as correct rather than stale.
 
 ## 9. What design needs next from research
 
 1. Pilot evidence ledgers for the panel in [PLAN.md](PLAN.md#direction-decided-14-december-2026), filled from real data, including at least one league in each state.
-2. The rank-range and interval outputs of the lead model, so the chart can be checked at real widths and overlaps. The [first approximation](EXPERIMENTS.md#how-wide-are-the-ranges) suggests that about half of all pairs will overlap, so design for wide, overlapping bands.
+2. The rank-range and interval outputs of the lead model, so the chart can be checked at real widths and overlaps. The [first approximation](EXPERIMENTS.md#how-wide-are-the-ranges) could not separate about half of all pairs, so design for wide, overlapping bands and many unresolved comparisons.
 3. A count of clubs per strip across the panel, to settle grouped-division drawing.
 
-Until those exist, design work stays in this document. Mockups or prototypes from real pilot outputs come after the pilot and need their own authorization.
+The first release does not wait for the full panel. Its design starts from invented data that covers a placed division, a withheld division, an unseparated pair and long club names, then switches to the checked export. See the [to-do list](PLAN.md#to-do-from-26-december-2026).

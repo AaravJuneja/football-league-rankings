@@ -72,7 +72,7 @@ Checked **22 December 2026**. Accuracy figures are the authors' own and were not
 
 - **Whole leagues.** The Glicko project's league rating is a weighted average of the top eight clubs. Opta publishes [all-club, top-ten, and top-five averages](https://theanalyst.com/articles/strongest-football-leagues-in-the-world-opta-power-rankings), which shows how much the choice matters.
 - **Visible limits.** In the Glicko project's [published league file](https://github.com/andreyshelopugin/SportsRatings), 84 of 250 leagues had no international match in the last three seasons, yet 244 are marked comparable. Its test also accepts links through promotion and relegation, which this project does not treat as enough on its own.
-- **Ranges.** None of the systems above was found to publish a rank range for each league. A 25 December 2026 search found two sites that publish league uncertainty. The [Beaumont Index](https://beaumontindex.com/rankings/leagues/) gives 229 leagues an 80% band and a rank range, and withholds an exact rank where the evidence is weak; its rating also uses squad strength, player moves and an optional manual correction. [Betalzer](https://betalzer.com/power-ranking/) gives 24 linked leagues margins of about 95% and ranks nine unlinked leagues only internally. Any accuracy figures are the sites' own and were not checked here.
+- **Ranges.** None of the systems above was found to publish a rank range for each league. A 25 December 2026 search found two sites that publish league uncertainty. The [Beaumont Index](https://beaumontindex.com/rankings/leagues/) gives each league an 80% band and a rank range, and withholds an exact rank where the evidence is weak; its rating also uses squad strength, player moves and an optional manual correction. [Betalzer](https://betalzer.com/power-ranking/) gives 24 linked leagues margins of about 95% and ranks nine unlinked leagues only internally. Any accuracy figures are the sites' own and were not checked here.
 
 **Reuse.** The Glicko repository is marked MIT, but its match data come from Flashscore and are shared for noncommercial research. Treat it as a reference, not an input. nfelo's code is MIT; its data sources carry their own terms.
 
@@ -159,7 +159,7 @@ Each gap is **Premier League minus La Liga**, in Elo points, using the completed
 
 ### Men's South American entrants
 
-[CONMEBOL's 2026 review of Brazilian and Argentine results](https://gol.conmebol.com/libertadores/es/news/brasil-26-argentina-25-palmeiras-dio-vuelta-una-ventaja-historica-en-la-conmebol-libertadores) records eight consecutive Brazilian Libertadores wins from 2019 to 2026 by four clubs: Flamengo, Palmeiras, Fluminense, and Botafogo. This documents success across more clubs than a single-club streak, while still observing only the title winners. A Brazil versus Argentina league-strength series would also need the rest of the continental draw and the domestic distributions.
+[CONMEBOL's review of the 2026 final](https://gol.conmebol.com/libertadores/es/noticias/la-final-de-montevideo-en-numeros-los-datos-que-dejo-el-titulo-de-palmeiras) counts 26 Libertadores titles for Brazilian clubs and 25 for Argentine clubs. This records only the title winners. A Brazil versus Argentina league-strength series would also need the rest of the continental draw and the domestic distributions.
 
 ## Implications for the project
 

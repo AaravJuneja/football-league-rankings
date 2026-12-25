@@ -667,7 +667,7 @@ An exploratory prototype completed 240 simulations using synthetic outcomes. Acr
 
 ## European model preregistration
 
-**Status:** simulation protocol. No revised model has been fitted to real outcomes. An exploratory 30-world run on the older fixture network informed this specification. With a destination-relative transition and a UEFA term for clubs inside and outside the panel, mean coverage of league figures was 90.4% (standard error 1.7 percentage points), versus 83.8% in the earlier pilot with UEFA effects for panel clubs alone. The newer pilot also widened the UEFA prior and used different simulated worlds, so it does not isolate a single change. Segunda covered 24 of 30 times. Neither pilot counts toward the gates below.
+**Status (25 December 2026):** the registered simulations S0, S2 and S3 have [passed](#known-answer-checks). No revised model has been fitted to real outcomes. An exploratory 30-world run on the older fixture network informed this specification. With a destination-relative transition and a UEFA term for clubs inside and outside the panel, mean coverage of league figures was 90.4% (standard error 1.7 percentage points), versus 83.8% in the earlier pilot with UEFA effects for panel clubs alone. The newer pilot also widened the UEFA prior and used different simulated worlds, so it does not isolate a single change. Segunda covered 24 of 30 times. Neither pilot counts toward the gates below.
 
 ### Model and comparison
 
@@ -1045,6 +1045,19 @@ This completes the registered known-answer simulations. They use invented result
 - **Calibration:** compare observed and forecast points shares, propagating outcome variation and shared strength uncertainty. Estimate the joint 95th percentile of the maximum absolute standardized residual by simulation, separately for top-flight UEFA forecasts and for the pooled top, middle and bottom preseason thirds. Exceeding the relevant joint limit blocks release; individual residuals above two standard deviations and repeated signs prompt an investigation. Report cup residuals for the two second tiers on their own.
 - **Removing links:** omit each division's most-linked club (all ties) and each UEFA competition across the window. For each division, divide the change in the relative roster mean by `sqrt(V_reduced − V_full)`, holding hyperparameters fixed at the full-fit mode. Investigate absolute shifts above 2 and withhold above 3; report the unscaled shifts and both ranges. An undefined normalization needs review, and removing all cups tests disconnection separately. Report refitted-hyperparameter and 2024/25 qualifying sensitivities alongside the main checks.
 - **Prospective confirmation:** begin only at a future cutoff and keep a timestamped, pre-kickoff forecast record. No earlier 2026/27 match or development origin can count toward confirmation.
+
+### Release scope addition, 25 December 2026
+
+Recorded before the revised model was fitted to any real result or scored on any forecast. The gates above are unchanged. This adds one check for the second tiers and says what each failure means.
+
+- **Release-wide checks:** the known-answer simulations, pooled cross-division log loss, and the joint calibration limits for top-flight UEFA forecasts and for the pooled top, middle and bottom thirds. If any of them fails, no rankings are released.
+- **Pooled log loss** keeps every eligible cross-tier cup match, including when a second tier is withheld. The checks are scored on the original evaluation sample.
+- **Division checks:** starting influence, direct links and link removal. A division that fails, or cannot be tested, is withheld from the shared scale.
+- **Added second-tier check:** the Championship and Segunda must each also pass a calibration check on their own cross-tier cup matches. Before this addition those residuals were only reported. Register the exact limit before the first real-result fit and before inspecting any held-out outcomes. Each tier's separate cup log loss is still only reported.
+- **After a division is withheld,** the opponent pool keeps all nine rosters. Rank ranges and stronger-than claims cover only the divisions that remain.
+- **2025/26:** the [publication rule](DATA.md#what-the-project-publishes) allows these scores to be published as a separate retrospective result, which replaces "local" in the forecast rule above. Its two qualifying legs stay excluded and it still does not decide the release.
+
+### Running the simulations
 
 The numerical simulation and placement checks come first. The forecast runner and exact definitions of its uncertainty and calibration resampling must be recorded before opening the held-out outcomes. The formal S0 command is:
 

@@ -5,7 +5,7 @@
 ## A. Executive summary
 
 - **Final scores are the most widely obtainable input.** The broadest documented public historical file found contains 1,237,935 matches from 207 top flights and 20 international tournaments through 2023. Other files add recent scores and lower divisions. A fixture listing does not establish that all final scores are present.
-- **External evidence sets the limit on comparability.** Domestic results estimate differences within a league. Cross-league matches, cross-tier cups, and clubs changing division supply connections between groups. Ratings may still rely heavily on one club or one tournament even when the graph is connected.
+- **External evidence sets the limit on comparability.** Domestic results estimate differences within a league. Cross-league matches and cross-tier cups connect groups. Clubs changing division add continuity, which cannot place a division alone. Ratings may still rely heavily on one club or one tournament even when the graph is connected.
 - **League depth matters.** The strongest Spanish and English clubs were nearly level in one dated club-rating snapshot. England led much more clearly at the median. Different measures of league strength therefore give different answers.
 - **Advanced data is uneven.** xG, player minutes, and transfers are relevant where defined consistently. Making those fields universal requirements would exclude leagues with otherwise useful results.
 - **No-billing hosting is credible for a public site and bounded updates.** Full global backfills, continuous in-play updates, and frequent statistical refits are separate, unmeasured workloads.
@@ -97,7 +97,7 @@ The [dataset inventory](DATA.md#open-data-repositories) records versions, observ
 
 ## O. Unresolved questions
 
-The remaining questions are the eligible league universe, the headline definition of strength, how rankings respond to removing key links, downstream publishing rights, achievable freshness, the value of advanced features, and which workloads fit no-billing limits. [PLAN.md](PLAN.md) ties each to a piece of evidence and a decision gate.
+The remaining questions are the eligible league universe, the headline definition of strength beyond the [first release](PLAN.md#first-release), where it is settled, how rankings respond to removing key links, downstream publishing rights, achievable freshness, the value of advanced features, and which workloads fit no-billing limits. [PLAN.md](PLAN.md) ties each to a piece of evidence and a decision gate.
 
 ## P. Final research conclusions
 

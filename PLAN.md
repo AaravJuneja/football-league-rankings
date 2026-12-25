@@ -22,23 +22,57 @@ A review of the work so far, the [stored experiment](EXPERIMENTS.md#post-hoc-rev
 Each step ends with a result that can change the next one.
 
 1. **Extend the European inputs.** The [five-season reconciliation](PILOT.md#five-season-reconciliation-and-development-freeze-22-december-2026) covers all nine domestic divisions, their UEFA competitions, the two English cups and Copa del Rey. The [development freeze](EXPERIMENT-INPUTS.md#expanded-european-development-freeze-22-december-2026) retains outside opponents and records what is known about identities and venues. Compare the main-competition-only sample to test the effect of adding qualifying coverage in 2024/25.
-2. **Rebuild the model with uncertainty.** Start from the existing league-effect model, then add the core factors in the order given in [METHODOLOGY.md](METHODOLOGY.md#factors-to-add-test-or-leave-out). Before relying on real results, simulate leagues with known strengths on the real fixture network and check that the ranges contain the truth as often as they claim.
-3. **Evaluate over several seasons.** Refit at the start of 2022/23 through 2024/25 using only earlier matches. Evaluate 2025/26 separately and locally because reuse remains unresolved. These are development seasons. Follow the [simulation and forecast registration](EXPERIMENTS.md#european-model-preregistration) before scoring.
+2. **Rebuild the model with uncertainty.** The [registered model](EXPERIMENTS.md#model-and-comparison) sets what is included in the first release. Simulate leagues with known strengths on the real fixture network and check that the ranges contain the truth as often as they claim. These [simulations](EXPERIMENTS.md#known-answer-checks) passed on 25 December 2026. Other factors in [METHODOLOGY.md](METHODOLOGY.md#factors-to-add-test-or-leave-out) are later challengers.
+3. **Evaluate over several seasons.** Lock the forecast rules, then refit at the start of 2022/23 through 2024/25 using only earlier matches. Score 2025/26 separately; it does not decide the release. These are development seasons. Follow the [simulation and forecast registration](EXPERIMENTS.md#european-model-preregistration) before scoring.
 4. **Compute the league comparison.** Apply the [whole-roster calculation](METHODOLOGY.md#from-club-strengths-to-a-league-comparison) and fill the [evidence ledger](DESIGN.md#what-every-league-season-must-carry) for all nine divisions.
-5. **Build the first release:** an experimental European comparison, described below.
-6. **Track future matches.** Freeze the released model and register a future cutoff. Record forecasts before kickoff, starting with eligible 2026/27 matches and continuing into later seasons if needed. This confirmation must pass before the "experimental" label comes off.
+5. **Build the first release:** an experimental European comparison, described below. Design and page building can run alongside steps 3 and 4 with invented data.
+6. **Track future matches.** Freeze the released model and register a future cutoff. Publish each forecast before kickoff in a form that proves when it was made. Start with eligible 2026/27 matches and continue into later seasons if needed. This confirmation must pass before the "experimental" label comes off.
 7. **Expand by evidence.** Finish the open [Batch 3](PILOT.md#batch-3-americas-and-club-world-cup-14-december-2026) checks and place the Americas regionally first. Then do Batch 4. A worldwide scale comes last, because it rests on the fewest matches.
 
 ### First release
 
-- **What it shows:** the nine audited European divisions compared across their whole rosters, with ranges, thirds, and the matches the comparison rests on. It is labelled **Experimental** and states that ranges overlap.
-- **Second tiers:** the Championship and Segunda appear on the shared scale only if they pass the release checks on cross-tier matches. Otherwise they get domestic profiles.
-- **Observed league tables are supporting pages,** not the product. A set of league tables does not compare leagues. Publish a table only when it matches the organizer's final record, with points adjustments sourced.
-- **Open data decision:** 2024/25 is the release candidate because its UEFA matches are complete in CC0 files. The [2025/26 review](DATA.md#202526-uefa-reuse-review) found a complete CC BY-SA source for the Europa League and Conference League main stages but did not resolve reuse for public estimates. The 2025/26 matches remain available for local retrospective evaluation.
-- **Public corrections:** link to the [GitHub Issues form](https://github.com/AaravJuneja/whole-table/issues/new?template=report-a-problem.yml). Use the plain title **Whole Table** for the first release.
+- **What it shows:** the nine audited European divisions with equal prominence, compared across their whole rosters, with ranges, thirds, and the matches the comparison rests on. It is labelled **Experimental**.
+- **Saying one league is stronger:** only when it comes out ahead in at least 95.5% of model draws. Two overlapping ranges do not settle the question either way.
+- **When rankings are published:** only if every [release-wide check](EXPERIMENTS.md#release-scope-addition-25-december-2026) passes. If one fails, no rankings are released and the failure is reported.
+- **Withheld divisions:** a division that fails its own check, or cannot be tested, gets a domestic profile on its own scale where the results support one. Withhold its shared-scale figures, its rank, and any claim that it is stronger or weaker than another. Estimates for placed divisions still use all nine rosters as the opponent pool. Rank ranges cover only the divisions shown on the shared scale and say how many there are.
+- **Second tiers:** the Championship and Segunda each appear on the shared scale only if they pass the placement checks and a calibration check on their cross-tier cup matches. Those matches also count in the overall forecast score. Each tier's separate forecast score is reported but does not decide anything, because the evidence is thin: 197 eligible ties across both countries and all five seasons, and fewer in the three scored seasons.
+- **Observed league tables are supporting pages,** not the product. A set of league tables does not compare leagues. Calculate each table from match results and publish it only when it matches the organizer's final record, with points adjustments and awarded results sourced.
+- **Season:** 2024/25 is the release candidate because the registered checks and complete UEFA inputs cover it. The 2025/26 forecast test can be published as a separate result, clearly labelled as retrospective.
+- **What can be published:** the project's own estimates, calculated tables, accuracy scores, comparisons, and individual match corrections, with credit to each source. Raw source files and match lists can be included only where the licences cover the material being shared. Club badges and competition logos stay out. See the [publication rule](DATA.md#what-the-project-publishes).
+- **Public corrections:** link to the [GitHub Issues form](https://github.com/AaravJuneja/whole-table/issues/new?template=report-a-problem.yml), which needs a GitHub account. Use the plain title **Whole Table** for the first release.
 - **Refresh:** [GitHub Actions](HOSTING.md#scheduled-match-results) fetches current match data. A refresh does not validate a ranking, and only checked static builds go to Cloudflare.
 
 If the ranges are too wide to separate most leagues, publish that finding with the ranges. Do not narrow them with market values or reputation.
+
+### To do from 26 December 2026
+
+**Date to meet:** [Hack Club SLOP](https://slop.hackclub.com/) ends on 31 December 2026. A model check that fails or runs late is not skipped to meet it.
+
+Nothing below has started. The two tracks run side by side and meet at the release export. The model track can start because all three [known-answer simulations](EXPERIMENTS.md#known-answer-checks) passed. If a release-wide check fails, that track stops for a revised registration, and the site track can continue with invented data. If only one division fails its own check, that division is withheld and the rest continue.
+
+**Model track**
+
+1. **Settle the open rules** and add them to the registration before any real-result fit:
+   - which matches are scored, and the base-rate rule;
+   - the Elo rule for clubs arriving from an untracked division. First option: start them at the average rating of the clubs that left. This adapts a [published test](https://doi.org/10.1371/journal.pone.0198668) in which promoted teams took over the ratings of relegated teams;
+   - the second-tier cup calibration limit, and how the three seasons combine in every calibration limit;
+   - which matches each link removal drops, and the exact resampling for uncertainty and calibration.
+2. **List the clubs known at each 1 July** for 2022, 2023 and 2024, with a dated source for late promotions, playoffs and appeals.
+3. **Write the forecast and placement code** around the registered model and the corrected main-stage inputs. Refit at each July cutoff with earlier results only, and carry that fit's joint draws into the next season, using the registered rules for movers, entrants, outside clubs and UEFA performance. Hold hyperparameters fixed only where the link-removal check says so. Keep changes outside the simulated fitting code where possible. Register and check any change to that code before relying on S0, S2 and S3.
+4. **Test it on invented data** from start to finish, including known answers. Show that each July job can read only results completed before its own cutoff and club lists known by then. An earlier season's targets may be used to train a later fit. Keep each fit's own target scores, and everything from the placement fits, out of its forecast job. Record the exact code version before the placement fits.
+5. **Run the placement checks** on real matches, as [registered](EXPERIMENTS.md#checks-before-publication): starting strength, direct links, removing all domestic cups, one cut per division that removes the specified match links for its most-linked club and all ties, keeping the rosters fixed, and one run without each UEFA competition. Report the refitted and qualifying-match sensitivities separately. These fits use the full five seasons, so keep their inputs, outputs and logs away from the forecast jobs. They cannot change the forecast rules or code.
+6. **Save the forecasts, then score them** in a separate step. Use fixture lists without results to select predictions from each frozen July fit, and lock and save those predictions before joining them to outcomes. Record every gate, pass or fail, and label the whole test as retrospective.
+7. **Export the release data** if the release-wide checks pass: estimates, ranges, pair decisions, evidence ledgers, sources and credits.
+
+**Site track**
+
+1. **Agree on the export format** with the model track first. Keep it to the fields the pages show.
+2. **Design the comparison and the league pages** from [DESIGN.md](DESIGN.md#first-release-scope), using invented clubs and leagues so that a screenshot cannot pass for a finding.
+3. **Build static pages:** the comparison, nine league pages, method, data and corrections, and a not-found page. They should work without JavaScript.
+4. **Test** phone widths, keyboard use, a screen reader, print, contrast, and every publication state, including a withheld division and a pair the results do not separate.
+5. **Prepare hosting** as described in [HOSTING.md](HOSTING.md#direction-for-the-first-release).
+
+**Together:** load the real export, check every displayed number against it, review the wording, and publish. After that, register the prospective cutoff and begin [pre-kickoff forecasts](EXPERIMENTS.md#checks-before-publication).
 
 ## Direction decided 14 December 2026
 
@@ -99,7 +133,7 @@ Sequence:
 
 Use an agreed panel before contacting providers. Start with the big five European top flights, Portugal and the Netherlands, English and Spanish lower divisions, Brazil and Argentina's pyramids, MLS and Liga MX, Japan and Bhutan, multiple African leagues, Fiji and New Zealand. Include men's intercontinental competitions and regional qualifiers as comparison evidence. These are audit targets, not a release list.
 
-- Target about ten completed seasons in the first historical comparison: 2016/17 to 2025/26 for August to May calendars and the matching ten calendar years elsewhere, where the evidence supports it. Use each competition's calendar and mark later coverage starts or gaps. Audit the current season and sample older, truncated, and format-change seasons. Record the expected fixture count from the competition, then verify match identities, valid outcomes, regulation scores, corrections, and coverage of optional fields on the same set.
+- After the one-season release, target about ten completed seasons in the first historical comparison: 2016/17 to 2025/26 for August to May calendars and the matching ten calendar years elsewhere, where the evidence supports it. Use each competition's calendar and mark later coverage starts or gaps. Audit the current season and sample older, truncated, and format-change seasons. Record the expected fixture count from the competition, then verify match identities, valid outcomes, regulation scores, corrections, and coverage of optional fields on the same set.
 - Include deliberately difficult cases: missing final rounds, abandoned/resumed games, awarded results, regional phases, double headers or replays, and shared names for first and reserve teams. Document the verdict and the sources used to resolve each example.
 - Measure the actual latency to first correct and confirmed post-match scores over multiple matchdays, including lower-profile fixtures and time zones. Separate errors, empty data, delayed data, and upstream duplication.
 - After the pilot identifies which gaps matter, and with separate authorization for the contact, obtain written answers covering public rankings and charts, noncommercial or commercial publication as applicable, caching, archival retention, mixing vendors, attribution, public downloads, and use after cancellation. Document what may be reproduced publicly.
@@ -152,13 +186,13 @@ Use the pattern seen in [doubletake's README](https://github.com/rexdotsh/double
 | Purpose and research scope | Public strength comparison of senior men's domestic leagues, including smaller markets and lower tiers where supported. |
 | Hosting budget | Free only, with no billing enabled. |
 | Repo visibility | Public on GitHub for [Hack Club SLOP](https://slop.hackclub.com/) as of 22 December 2026. Keep upstream clones and local input ledgers out of the repository. |
-| Lead method | Hierarchical league-effect model with ranges. Elo with explicit league terms is the challenger; plain Elo is a forecasting benchmark only. |
-| First release | Experimental comparison of the nine audited European divisions, with ranges. Observed tables are supporting pages. |
-| Ranking target | Compare entire leagues, every eligible club weighted equally, with top, middle, and bottom thirds and the median shown beside the headline. Lead calculation: expected result against a common opponent pool, provisional. |
-| Historical scope | About a decade of season-by-season analysis in the first comparison: 2016/17 to 2025/26 or the matching calendar years, with shorter histories where evidence is thinner. Current ratings remain in scope. |
+| Lead method | The [registered](EXPERIMENTS.md#european-model-preregistration) hierarchical model of 90-minute wins, draws and losses. Elo with explicit league terms is a later challenger; plain Elo is a forecasting benchmark only. |
+| First release | Experimental 2024/25 comparison of the nine audited European divisions, with ranges. A division that fails placement gets a domestic profile. Observed tables are supporting pages. |
+| Ranking target | Compare entire leagues, every eligible club weighted equally, with top, middle, and bottom thirds and the median shown beside the headline. Lead calculation: expected share of 90-minute points against a fixed pool of all nine rosters. |
+| Historical scope | One completed season, 2024/25, in the first release. About a decade of season-by-season history remains the later goal, with shorter histories where evidence is thinner. Current ratings remain in scope. |
 | Weak external evidence | Four publication states: placed worldwide, placed in a region (confederation by default), domestic profile, not rated. Positions shown as ranges. Positions that would rest only on priors are withheld. See [DESIGN.md](DESIGN.md#7-project-decisions-recorded-with-this-brief). |
 | Freshness | Updated after confirmed results; no in-play ratings in the first release; "live" is not used. Latency target open, pending measurement. |
-| Connections and seasons in progress | Placement rests on direct or indirect match links; continuity alone cannot place a division. Seasons in progress are profiled from the first round with an as-of date. Thresholds open. |
+| Connections and seasons in progress | In the first release a placed division needs direct matches against other divisions. Indirect links add evidence; continuity alone cannot place a division. Seasons in progress are profiled from the first round with an as-of date. Thresholds open. |
 | Use and identity | Noncommercial first release under the descriptive title Whole Table. |
 | Pilot inputs | Openly licensed and public-domain data, offline. Provider contact deferred until the pilot and separately authorized. |
 | Third-party ratings | Local validation and research citation only; not republished in the product without permission. |
@@ -166,4 +200,5 @@ Use the pattern seen in [doubletake's README](https://github.com/rexdotsh/double
 | Head-to-head views | Club versus club and league versus league, added late in the project. Results actually played and estimates are kept apart; no estimate across scales the evidence does not connect. Build after the method and threshold gates. |
 | Eligible competitions and publication thresholds | Open, pending the pilot, data, and comparison-network audits. |
 | Host | Direction: static files on [Cloudflare Workers](HOSTING.md#direction-for-the-first-release), Free plan, no billing. Nothing has been deployed. |
-| Source licences, provider, and software stack | Open, pending verified entitlements, rights, evidence, and capacity. Direction: fit offline and publish precomputed static files. |
+| Sources and publication | Decided 25 December 2026: publish original findings and calculated results with credit, and raw source files where their licence allows it. See [DATA.md](DATA.md#what-the-project-publishes). No paid source is planned. |
+| Software stack | Fit offline in Python and C, and publish precomputed static files. Astro in static mode is the first choice for the site. |
