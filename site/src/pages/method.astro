@@ -1,0 +1,30 @@
+---
+import Layout from '../Layout.astro';
+import { data } from '../data';
+---
+<Layout title="The method" cover="runs">
+  <Fragment slot="intro">
+    <p>A champion can beat the best in Europe. What does that tell us about the team in last place?</p>
+    <p>We use five seasons of results to estimate how every club would do against the same opposition.</p>
+  </Fragment>
+  <article class="prose">
+    <h2>Count every club</h2>
+    <p>Imagine drawing an opponent by picking one of the nine divisions at random, then a club in that division. A league with more teams gets the same weight as a smaller one. We keep all nine rosters in the draw, even when we withhold a division’s position.</p>
+    <p>We count the score at 90 minutes. A win earns one point, a draw half a point and a loss zero. Here’s how that works over ten matches.</p>
+    <figure class="form-guide">
+      <div class="results" aria-hidden="true">
+        {['W','W','W','W','D','D','L','L','L','L'].map(result => <span data-result={result}>{result}</span>)}
+      </div>
+      <figcaption><span>Four wins, two draws and four losses earn <strong>5 of 10</strong> possible points.</span><strong>50% <span>points share</span></strong></figcaption>
+    </figure>
+    <p>We average the expected points shares of all clubs on the {data.season} roster to get the league estimate.</p>
+    <h2>Follow the matches</h2>
+    <p>Domestic matches tell us most about differences within a division. Domestic cups link tiers. UEFA matches connect clubs across countries, but the clubs that qualify often come from the top of the table.</p>
+    <p>Our model allows for home advantage and for clubs to perform differently in Europe. The main comparison uses their estimated strength without that extra European effect. If every European entrant from a division plays unusually well abroad, the model may still overestimate the division.</p>
+    <p>We test what happens when we remove important links or change the starting assumptions. A division can have enough evidence for a domestic profile while its place among other leagues remains uncertain.</p>
+    <h2>Read the range</h2>
+    <p>The model gives us {data.model.draws.toLocaleString('en-GB')} possible sets of strengths, called draws. The dot shows the middle estimate. The line covers the central 90% of draws. A long line means more uncertainty.</p>
+    <p>We compare two leagues within each draw. One must come out ahead in at least 95.5% of draws for us to call it stronger. Otherwise we say “The results do not separate these leagues.” They could still differ. Overlap between the two lines alone cannot tell us.</p>
+    <p><a href="/checks/">See how the forecasts performed</a> or <a href="/data/">inspect the sources</a>.</p>
+  </article>
+</Layout>

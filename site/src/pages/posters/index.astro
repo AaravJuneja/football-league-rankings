@@ -1,0 +1,17 @@
+---
+import Layout from '../../Layout.astro';
+import { posters, covers, number } from '../../posters';
+---
+<Layout title="Kickoff posters" cover="loop">
+  <Fragment slot="intro">
+    <p>Six ways to put a football through two words. Open a poster and tap the artwork to play it. Tap again to reverse it.</p>
+    <p><a href="/posters/bend/">Start with Switch play</a></p>
+  </Fragment>
+  <section class="block first">
+    <h2>Selected prints</h2>
+    <div class="prints">{covers.map(id => <a href={`/posters/${id}/`}>
+      <img src={`/art/${id}-print.webp`} loading="lazy" width="540" height="338" alt="" />
+      <span>{number(id)}</span> {posters[id]}
+    </a>)}</div>
+  </section>
+</Layout>

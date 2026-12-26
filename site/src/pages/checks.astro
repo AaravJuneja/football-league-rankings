@@ -1,0 +1,53 @@
+---
+import Layout from '../Layout.astro';
+import Checks from '../Checks.astro';
+import { data, isExample } from '../data';
+import { share } from '../format';
+const labels = {uefa: 'UEFA', cup: 'Domestic cups', third: 'League thirds'};
+const {seasons, scores, differences, calibration} = data.accuracy;
+const prefix = isExample ? 'Example: ' : '';
+const scoreLabels = ['Matches','Model','Elo','Base rates'];
+const intervalLabels = ['By match','By pair and season'];
+const deviation = 'Difference in standard deviations';
+---
+<Layout title="Forecast checks" cover="arch">
+  <Fragment slot="intro">
+    <p>How well could the model predict matches before seeing the results?</p>
+    <p>We test three seasons, from {seasons[0]} to {seasons.at(-1)}, against Elo ratings and the usual frequencies of wins, draws and losses.</p>
+  </Fragment>
+  <section class="block first">
+    <h2>How accurate were the forecasts?</h2>
+    <p>Log loss penalises a confident wrong prediction more than a cautious one. A lower score is better.</p>
+    <table class="forecasts"><caption>{prefix}Mean log loss</caption>
+      <thead><tr><th scope="col">Group</th>{scoreLabels.map(label => <th scope="col">{label}</th>)}</tr></thead>
+      <tbody>{scores.map(s => <tr>
+        <th scope="row">{s.group}{s.note && <small>{s.note}</small>}</th>
+        {[s.matches,s.model.toFixed(4),s.elo.toFixed(4),s.baseRates.toFixed(4)].map((v,i) => <td><span class="mobile" aria-hidden="true">{scoreLabels[i]}</span>{v}</td>)}
+      </tr>)}</tbody>
+    </table>
+    <p>Across divisions, a negative difference favours our model. We estimate the uncertainty twice, drawing individual matches and then drawing groups of matches between the same divisions in the same season.</p>
+    <table class="forecasts"><caption>{prefix}Model minus benchmark, with 90% intervals</caption>
+      <thead><tr><th scope="col">Benchmark</th><th scope="col">Difference</th>{intervalLabels.map(label => <th scope="col">{label}</th>)}</tr></thead>
+      <tbody>{differences.map(d => <tr>
+        <th scope="row">{d.against}</th><td><span class="mobile" aria-hidden="true">Difference</span>{d.value.toFixed(4)}</td>
+        {[d.byMatch,d.byPairSeason].map((v,i) => <td><span class="mobile" aria-hidden="true">{intervalLabels[i]}</span>{v.low.toFixed(4)} to {v.high.toFixed(4)}</td>)}
+      </tr>)}</tbody>
+    </table>
+  </section>
+  <section class="block">
+    <h2>Who did better than expected?</h2>
+    <p>We compare the points share each group earned with the share the model expected. A positive difference means the group did better than expected.</p>
+    <table class="forecasts"><caption>{prefix}Forecast checks from {seasons[0]} to {seasons.at(-1)}</caption>
+      <thead><tr><th scope="col">Group</th><th scope="col">Results</th><th scope="col">Observed share</th><th scope="col">Expected share</th><th scope="col">{deviation}</th></tr></thead>
+      <tbody>{calibration.map(row => <tr>
+        <th scope="row">{labels[row.kind]}: {row.group}</th><td><span class="mobile" aria-hidden="true">Results</span>{row.results}</td>
+        {'observed' in row ? <>
+          <td><span class="mobile" aria-hidden="true">Observed share</span>{share(row.observed)}</td>
+          <td><span class="mobile" aria-hidden="true">Expected share</span>{share(row.expected)}</td>
+          <td><span class="mobile" aria-hidden="true">{deviation}</span>{'standardized' in row ? row.standardized.toFixed(2) : row.reason}</td>
+        </> : <td colspan="3">{row.reason}</td>}
+      </tr>)}</tbody>
+    </table>
+  </section>
+  <section class="block"><h2>Publication checks</h2><Checks list={data.checks} /></section>
+</Layout>

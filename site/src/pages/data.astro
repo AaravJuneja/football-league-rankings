@@ -1,0 +1,30 @@
+---
+import Layout from '../Layout.astro';
+import { data, isExample } from '../data';
+import { date } from '../format';
+const fonts = {barlowcondensed: 'Barlow Condensed', dmsans: 'DM Sans'};
+---
+<Layout title="Data & sources" cover="ultra">
+  <Fragment slot="intro">
+    <p>We compare the {data.season} rosters of nine divisions using matches from {date(data.inputsFrom)} to {date(data.cutoff)}.</p>
+    <p>{isExample ? 'This preview uses invented records. No match results have been published here.' : 'Each division’s profile lists the matches behind its estimate and the source for its final table.'}</p>
+  </Fragment>
+  <section class="block first">
+    <h2>Sources</h2>
+    {data.sources.map(s => <article class="entry">
+      <h3><a href={s.url}>{s.name}</a></h3><p>{s.credit} {s.use}</p>
+      {s.licence && <a href={s.licenceUrl}>{s.licence}</a>}
+    </article>)}
+  </section>
+  <section class="block">
+    <h2>Calculation record</h2>
+    <p>Calculated on {date(data.computedOn)} with {data.model.draws.toLocaleString('en-GB')} model draws. <a href="/method/">How the model works</a>.</p>
+    <p>Model revision: <code>{data.model.commit}</code><br />Input manifest: <code>{data.model.inputManifest}</code></p>
+    <a href="https://github.com/AaravJuneja/whole-table/issues/new?template=report-a-problem.yml">Report an error on GitHub</a>
+  </section>
+  <section class="block" id="credits">
+    <h2>Artwork & type</h2>
+    <p>The <a href="/posters/">Kickoff posters</a> use original illustrations, lettering and textures. The typefaces come from Google Fonts under the SIL Open Font License. Each link opens the family’s licence.</p>
+    <ul>{Object.entries(fonts).map(([id, name]) => <li><a href={`/fonts/${id}.txt`}>{name}</a></li>)}</ul>
+  </section>
+</Layout>

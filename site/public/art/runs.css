@@ -1,0 +1,31 @@
+
+.poster {
+.scene{background:#006340;--dust:.32;--hide:#e5ff19;color:#0a291b;transition:background-color 1s}
+.formation{width:98%;height:97%;position:absolute}.board{width:100%;height:100%;fill:#fff6df;transition:fill .9s}
+.cut{rotate:var(--angle);transition:all .84s var(--delay) cubic-bezier(.58,-.27,.23,1.32)}
+.chalk{fill:none;stroke:#ecff1a;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;transition:stroke 1s}
+.line{stroke-dasharray:1 1.28;transition:stroke-dashoffset 1.36s}
+.x{transition:rotate 1.18s;transform-origin:50% 50%}
+.dribble{position:absolute;left:7.88%;top:78.5%;width:min(14cqw,22cqh);translate:-50% -50%;transition:offset-distance 1.42s cubic-bezier(.45,.03,.43,.99),rotate 1.42s,top 1.4s,left 1.4s}
+.leather{width:100%;transition:rotate 1.42s}
+:checked+.scene{background:#ecff1a;--hide:#fff7db}:checked+.scene .board{fill:#006340}
+:checked+.scene .cut{rotate:0deg;translate:var(--x) var(--y);scale:var(--size) 1.18}
+:checked+.scene .chalk{stroke:#ff511a}:checked+.scene .line{stroke-dashoffset:-95}
+:checked+.scene .x{rotate:180deg}
+:checked+.scene .dribble{left:93%;top:22%;offset-distance:99.99%}:checked+.scene .leather{rotate:704deg}
+@supports(offset-path:shape(from 0% 0%,line to 10% 10%)){
+ .dribble,:checked+.scene .dribble{left:0;top:0;translate:0;offset-rotate:0deg;offset-path:shape(from 7.875% 78.5%,curve to 31.81% 54% with -5.94% 30.4% / 34.875% 30.2%,curve to 53.375% 50.4% with 28.5% 79% / 7.625% 30%,curve to 93% 22.6% with 99.125% 70.8% / 102.5% 51.6%)}
+}
+@container artwork (max-aspect-ratio:1/1){.formation{width:97%;height:92%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+[data-part="0"]{--x:5px;--y:-6px;--angle:-9deg;--size:1;--delay:0.212s}
+[data-part="1"]{--x:-1px;--y:-42px;--angle:7deg;--size:1;--delay:0.265s}
+[data-part="2"]{--x:-14px;--y:24px;--angle:-7deg;--size:1;--delay:0.318s}
+[data-part="3"]{--x:-32px;--y:-15px;--angle:12deg;--size:1;--delay:0.371s}
+[data-part="4"]{--x:-43px;--y:5px;--angle:-7deg;--size:1;--delay:0.424s}
+[data-part="5"]{--x:-202px;--y:13px;--angle:8deg;--size:1.266;--delay:0s}
+[data-part="6"]{--x:-129px;--y:-11px;--angle:-9deg;--size:1.266;--delay:0.053s}
+[data-part="7"]{--x:-88px;--y:26px;--angle:9deg;--size:1.266;--delay:0.106s}
+[data-part="8"]{--x:-49px;--y:-24px;--angle:-6deg;--size:1.266;--delay:0.159s}
+[data-part="9"]{--x:-22px;--y:41px;--angle:12deg;--size:1.266;--delay:0.212s}
+}

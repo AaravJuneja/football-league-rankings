@@ -1,0 +1,138 @@
+import {test, expect} from 'bun:test';
+import {mkdtempSync, writeFileSync, rmSync, existsSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {load} from './src/export.ts';
+import {example} from './example.ts';
+
+const release = () => ({...example(), kind: 'release'});
+
+test('fixture round trips, including domestic profile, withheld table and deduction', () => {
+  const input = JSON.parse(JSON.stringify(example()));
+  const {divisions, pairs} = load(input, 'example');
+  expect(input).toEqual(example());
+  expect(divisions.filter(d => d.state === 'domestic')).toHaveLength(1);
+  expect(divisions.some(d => d.finalTable.status === 'withheld')).toBeTrue();
+  expect(divisions.some(d => d.finalTable.rows?.some(r => r.adjustment < 0))).toBeTrue();
+  expect(pairs.filter(p => p.status === 'withheld')).toHaveLength(8);
+  expect(pairs.filter(p => p.status === 'not_separated')).toHaveLength(23);
+  expect(pairs.some(p => p.status === 'a_stronger' &&
+    divisions.find(d => d.id === p.a).figures.whole.low < divisions.find(d => d.id === p.b).figures.whole.high)).toBeTrue();
+  expect(() => load(release(), 'release')).not.toThrow();
+});
+
+test('not rated, without a shared estimate, rank, or match links', () => {
+  const data = release();
+  const d = data.divisions.at(-1);
+  d.state = 'not_rated';
+  d.reason = 'The list of clubs is not confirmed.';
+  delete d.figures;
+  for (const club of d.clubs) delete club.estimate;
+  const other = data.divisions.find(x => x.id === d.evidence.opponents[0].division).evidence;
+  other.opponents = other.opponents.filter(o => o.division !== d.id);
+  other.direct.matches -= d.evidence.direct.matches;
+  other.largest.share = other.largest.matches / other.direct.matches;
+  d.evidence.direct = {matches: 0, ownClubs: 0};
+  d.evidence.opponents = [];
+  delete d.evidence.largest;
+  expect(() => load(data, 'release')).not.toThrow();
+  d.clubs[0].estimate = data.divisions[0].clubs[0].estimate;
+  expect(() => load(data, 'release')).toThrow();
+});
+
+test('zero matches require a reason and forbid all calibration figures', () => {
+  const data = release();
+  const row = data.accuracy.calibration.at(-1);
+  expect(row.results).toBe(0);
+  expect(load(data, 'release').accuracy.calibration.at(-1)).toEqual(row);
+  for (const field of ['observed', 'expected', 'standardized']) {
+    row[field] = 0;
+    expect(() => load(data, 'release')).toThrow();
+    delete row[field];
+  }
+  delete row.reason;
+  expect(() => load(data, 'release')).toThrow();
+});
+
+test('inclusive threshold and tied draws for either direction', () => {
+  const data = release();
+  const p = data.pairs[0];
+  Object.assign(p, {aAhead: .955, bAhead: .044, status: 'a_stronger'});
+  expect(() => load(data, 'release')).not.toThrow();
+  Object.assign(p, {aAhead: .044, bAhead: .955, status: 'b_stronger'});
+  expect(() => load(data, 'release')).not.toThrow();
+  Object.assign(p, {aAhead: .044, bAhead: .95475, status: 'not_separated'});
+  expect(() => load(data, 'release')).not.toThrow();
+});
+
+for (const [name, change] of Object.entries({
+  'wrong version': d => d.version++,
+  'extra field': d => d.divisions[0].clubs[0].estimate.rank = 1,
+  'unknown state': d => d.divisions[0].state = 'ranked',
+  'unsafe source': d => d.sources[0].url = 'javascript:alert(0)',
+  'not a date': d => d.cutoff = '2025-02-30',
+  'invalid chronology': d => d.computedOn = '2023-01-01',
+  'wrong order': d => d.divisions.reverse(),
+  'duplicate club': d => d.divisions[0].clubs[1].id = d.divisions[0].clubs[0].id,
+  'missing pair': d => d.pairs.pop(),
+  'duplicate pair': d => d.pairs[1] = d.pairs[0],
+  'unknown ID': d => d.pairs[0].a = 'absent',
+  'reversed IDs': d => [d.pairs[0].a, d.pairs[0].b] = [d.pairs[0].b, d.pairs[0].a],
+  'missing bAhead': d => delete d.pairs[0].bAhead,
+  'both ahead': d => d.pairs[0].bAhead = .8,
+  'wrong verdict': d => d.pairs[0].status = 'b_stronger',
+  'withheld number': d => d.pairs.at(-1).bAhead = 0,
+  'domestic pair': d => Object.assign(d.pairs.at(-1), {...d.pairs[0], a:'stars', b:'twilight'}),
+  'rank missing': d => delete d.divisions[0].rank,
+  'rank scope': d => d.divisions[0].rank.of = 9,
+  'rank endpoints': d => d.divisions[0].rank.best = 7,
+  'domestic rank': d => d.divisions.at(-1).rank = d.divisions[0].rank,
+  'domestic whole': d => d.divisions.at(-1).figures.whole = d.divisions[0].figures.whole,
+  'wrong scale': d => d.divisions[0].figures.scale = 'own',
+  'wrong thirds': d => d.divisions[0].figures.thirds.middle++,
+  'invalid interval': d => d.divisions[0].figures.whole.low = .95,
+  'wrong match count': d => d.divisions[0].evidence.direct.matches++,
+  'missing note': d => d.divisions[1].evidence.domestic.notes.pop(),
+  'missing link check': d => d.divisions[0].checks.pop(),
+  'wrong share': d => d.divisions[0].evidence.largest.share = .95,
+  'missing residual reason': d => delete d.accuracy.calibration[1].reason,
+  'positive results without observed share': d => delete d.accuracy.calibration[1].observed,
+  'positive results without expected share': d => delete d.accuracy.calibration[0].expected,
+  'residual with reason': d => d.accuracy.calibration[1].standardized = 0,
+  'missing score': d => d.accuracy.scores.pop(),
+  'wrong points': d => d.divisions[0].finalTable.rows[0].points++,
+  'unbalanced goals': d => d.divisions[0].finalTable.rows[0].goalsFor++,
+  'wrong games played': d => d.divisions[0].finalTable.rows[0].played++,
+  'duplicate position': d => d.divisions[0].finalTable.rows[1].position = 1,
+  'partial table': d => d.divisions[0].finalTable.rows.pop(),
+})) test(`reject ${name}`, () => {
+  const data = release();
+  change(data);
+  expect(() => load(data, 'release')).toThrow();
+});
+
+for (const [name, change, message] of [
+  ['invented data', d => d.kind = 'example', 'Expected release data'],
+  ['missing global', d => d.checks.pop(), 'Missing Release check'],
+  ['repeated global', d => d.checks.push(d.checks[0]), 'Duplicate Release check'],
+  ['failed global', d => d.checks[0].status = 'fail', 'known-answers: fail'],
+  ['global under review', d => d.checks[1].status = 'review', 'log-loss-elo: review'],
+  ['missing second tier', d => d.divisions[7].checks.pop(), 'Missing stars check calibration-cup'],
+  ['repeated division', d => d.divisions[0].checks.push(d.divisions[0].checks[1]), 'Duplicate aster check'],
+  ['failed division', d => d.divisions[0].checks[1].status = 'fail', 'direct-links: fail'],
+  ['division under review', d => d.divisions[7].checks.at(-1).status = 'review', 'calibration-cup: review'],
+]) test(`release command refuses ${name} before building`, () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'whole-table-'));
+  try {
+    const data = release();
+    change(data);
+    writeFileSync(join(cwd, 'test.json'), JSON.stringify(data));
+    const result = spawnSync('node', [join(import.meta.dir, 'build.ts'), 'release', 'test.json'], {cwd, encoding: 'utf8'});
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain(message);
+    expect(existsSync(join(cwd, 'dist'))).toBeFalse();
+  } finally {
+    rmSync(cwd, {recursive: true});
+  }
+});

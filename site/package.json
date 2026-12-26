@@ -1,0 +1,19 @@
+{
+  "name": "whole-table",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "scripts": {
+    "build": "node build.ts example",
+    "release": "node build.ts release",
+    "test": "bun test",
+    "check": "ASTRO_TELEMETRY_DISABLED=1 astro check"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "26.6.12",
+    "astro": "7.5.3",
+    "typescript": "6.0.3",
+    "zod": "4.6.7"
+  }
+}

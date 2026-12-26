@@ -1,0 +1,10 @@
+---
+import type { Export } from './export';
+interface Props { list: Export['checks'] }
+const labels = {pass: 'Passed', fail: 'Failed', review: 'Needs review'};
+---
+{Astro.props.list.map(check => <details>
+  <summary>{check.name}: {labels[check.status]}</summary>
+  <p>{check.summary}</p>
+  {check.values.length > 0 && <ul>{check.values.map(v => <li>{v.label}: {v.value}{v.limit && ` (limit: ${v.limit})`}</li>)}</ul>}
+</details>)}

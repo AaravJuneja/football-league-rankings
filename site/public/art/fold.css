@@ -1,0 +1,26 @@
+
+.poster {
+ .scene{--hide:var(--strip);--dust:.23;background:var(--ground);color:var(--front);transition:background-color 1s,color .68s}
+section{width:min(96cqw,147cqh);rotate:-9deg;transition:rotate 1.3s cubic-bezier(.6,-.22,.23,1.22),scale 1.3s}
+.end,.inside{height:33%;top:33.5%;left:9%;width:82%;transition:translate 1.08s cubic-bezier(.62,-.26,.18,1.23),background-color .59s}
+.end{background:var(--strip);display:grid;place-items:center}
+.top{translate:-4% -63%}.bottom{translate:4% 63%}
+.banner,.song{width:100%;height:84%}
+.stripe,.thread{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between}
+.stripe:before,.stripe:after{content:'';height:7%;background:repeating-conic-gradient(currentColor 0 25%,transparent 0 50%) 0 0/1.45cqw 1.45cqw}
+.thread{inset:0 100% 0 -6%;background:repeating-linear-gradient(0deg,var(--strip) 0 .38cqw,transparent .38cqw .56cqw,currentColor .56cqw .92cqw,transparent .92cqw 1.13cqw);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,15% 90%,3% 80%,20% 70%,0 60%,12% 50%,2% 40%,17% 30%,0 20%,12% 10%)}
+.bottom .thread{inset:0 -6% 0 100%;scale:-1 1}
+.inside{width:75.44%;left:12.28%;height:100%;top:0;overflow:hidden;display:grid;place-items:center;background:repeating-linear-gradient(90deg,currentColor 0 .6cqw,var(--strip) .6cqw 1cqw);transform:skewY(-19deg) scaleY(.33);transition:transform 1.08s cubic-bezier(.62,-.26,.18,1.23)}
+.inside:after{content:'';position:absolute;inset:0;background:linear-gradient(#10051cce,transparent 47% 51%,#10051cb0)}
+.song{background:var(--front);fill:var(--strip);scale:1 0;transition:scale .57s;width:100%;height:100%}
+:checked+.scene{--ground:#ffc5e1;--strip:#fff4ce;--front:#191298;--trim:#fd3721}
+:checked+.scene section{rotate:6deg;scale:.86}
+:checked+.scene .top{translate:-4% -106%}:checked+.scene .bottom{translate:4% 106%}
+:checked+.scene .inside{transform:skewY(-30deg) scaleY(.33)}
+:checked+.scene .song{scale:1 1;transition-delay:.42s}
+.extra{display:none}
+@container artwork (max-aspect-ratio:1/1){section{width:97cqw;rotate:-12deg;scale:1 1.5}.thread{display:none}.stamp{scale:1 .66}.extra{display:block}:checked+.scene section{rotate:9deg;scale:.88 1.26}}
+@container artwork (max-aspect-ratio:2/3){section{scale:1 2;rotate:-9deg}.stamp{scale:1 .5}:checked+.scene section{scale:.94 1.89;rotate:5deg}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+}

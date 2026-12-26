@@ -1,0 +1,190 @@
+/* The opening shares its colours and edges with the navigation. */
+[data-cover=bend] { --ground:var(--blue); --print:var(--paper) }
+[data-cover=runs] { --ground:#006340; --print:#fff6df }
+[data-cover=arch] { --ground:#151064; --print:#fff6b0 }
+[data-cover=ultra] { --ground:#ff86c6; --print:#260381 }
+[data-cover=loop] { --ground:#21073e; --print:#ffed98 }
+[data-cover] header,.camera { background:var(--ground); color:var(--print) }
+[data-cover] header .bar { width:93%; border:0 }
+[data-cover] header a,.cue a { color:inherit; outline-color:currentColor }
+.camera { overflow:clip; position:relative; isolation:isolate; padding-top:1svh }
+.camera .poster { width:min(96%,100svh); margin:auto; aspect-ratio:auto; height:min(46svh,90vw); pointer-events:none }
+.camera .poster .scene { background:none; overflow:visible }
+.camera .poster .scene:after { display:none }
+.camera:after { content:''; position:absolute; inset:0; background:url(dust.webp); opacity:.17; mix-blend-mode:overlay; pointer-events:none }
+.stands { display:none }
+.next { display:flex; justify-content:center; align-items:center; gap:3vw; padding:5vw 0; overflow:clip; font:var(--display); font-size:min(17vw,260px); letter-spacing:-.04em; text-transform:uppercase; text-decoration:none; outline-offset:-6px; outline-color:currentColor }
+.next img { width:min(13vw,200px); height:auto; filter:sepia(.92) saturate(6) hue-rotate(319deg) }
+.next span span { font:700 .65em DM,sans-serif; vertical-align:middle; display:inline-block }
+.next:hover span span { transform:translate(8%,-8%) }
+[data-cover=bend] .camera .scene { --ink:var(--print) }
+.cue { width:93%; margin:auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; min-height:82px; position:relative; font-weight:700 }
+.cue>span:last-child { text-align:right }
+.cue a { text-decoration:none; font:var(--display); font-size:clamp(24px,2.4vw,42px); text-align:center; max-width:55vw; text-wrap:balance }
+.cue a:hover { text-decoration:underline }
+.cue a span { font:700 1em/1 DM,sans-serif; margin-left:.2em }
+.opening.film { display:block; text-align:center; margin:0 0 clamp(40px,6vw,84px); padding-top:5svh }
+.film .intro { padding:0 }
+.film .season,.film .jumps { justify-content:center }
+.film .jumps { margin-top:22px }
+.film .intro h1 { color:var(--blue); text-transform:uppercase; font-size:clamp(62px,11.5vw,166px); line-height:.86; letter-spacing:-.035em; margin:20px 0 28px }
+.film .intro h1.long { font-size:clamp(42px,6.6vw,90px); line-height:.91 }
+.film h1 span { display:inline-block; max-width:100% }
+.film .intro p { margin:10px auto; max-width:54ch }
+@media(max-width:740px) {
+  .cue { font-size:13px; min-height:70px; grid-template-columns:auto auto; justify-content:space-between }
+  .cue a { font-size:22px; max-width:70vw; text-align:right }
+  .cue>span:last-child { display:none }
+  .film .intro h1 { font-size:19vw; margin:14px 0 20px }
+}
+@media print { .sequence { display:none } }
+
+/* Only the artwork is pinned. The heading and data stay in the document flow. */
+@media screen and (prefers-reduced-motion:no-preference) and (min-height:480px) {
+  @supports (view-timeline:--kickoff) and (animation-timeline:view()) and (animation-range:contain 0% contain 100%) {
+    .sequence { view-timeline:--kickoff; height:226svh; margin-bottom:-90svh }
+    [data-cover=bend] .sequence { height:240svh; margin-bottom:-75svh }
+    .camera {
+      position:sticky; top:0; height:100svh; pointer-events:none;
+      animation:paper linear both; animation-timeline:--kickoff; animation-range:contain 79% contain 95%;
+    }
+    .camera .poster { width:min(96%,calc(245svh - 475px)); height:calc(98svh - 190px) }
+    @media (max-width:374px) {
+      .camera .poster { height:calc(98svh - 218px) }
+    }
+    .cue a { pointer-events:auto }
+    .cue { animation:leave-cue linear both; animation-timeline:--kickoff; animation-range:contain 0% contain 19% }
+    .cue:has(:focus-visible) { animation:none; visibility:visible; color:var(--ink); background:var(--paper) }
+    .camera:before {
+      content:''; position:absolute; inset:-20% -25%; background:var(--paper);
+      animation:touchline ease-out both; animation-timeline:--kickoff; animation-range:contain 25% contain 74%;
+    }
+    #reading { position:relative; z-index:1 }
+    [data-cover] main { overflow-x:clip }
+    .film { view-timeline:--title }
+    .film h1 span {
+      --side:-1;
+      animation:fly-in cubic-bezier(.22,.5,.18,1) both;
+      animation-timeline:--title; animation-range:cover 4% cover 39%;
+    }
+    .film h1 span:nth-child(even) { --side:1; animation-range-end:cover 42% }
+    .block h2,.prose h2 {
+      animation:unroll ease-out both; animation-timeline:view(); animation-range:entry 0% cover 16%;
+    }
+    .next { view-timeline:--fulltime }
+    .next img,.next>span { animation:receive ease-out both; animation-timeline:--fulltime; animation-range:entry 0% entry 97% }
+    .next>span { animation-name:next-page }
+    .next:focus-visible>* { animation:none }
+    .prints a { perspective:1000px; view-timeline:--print-in }
+    .prints a:not(:focus-visible) img { animation:hang-print ease-out both; animation-timeline:--print-in; animation-range:entry 0% cover 27% }
+    .prints a:nth-child(even) img { --lean:-1 }
+
+    /* The pass follows the moving gap in the type, then lands on the range line. */
+    [data-cover=bend] .camera:before { animation-name:iris; animation-timing-function:ease-in-out; animation-range:contain 45% contain 60% }
+    .stands { position:absolute; inset:0; display:grid; place-items:center }
+    .stands span {
+      --x:-33vw; --y:-32svh; --tilt:-12deg; --lag:0%; --turn:24deg;
+      position:absolute; width:35vw; height:7.5vw; background:var(--strip); color:var(--front);
+      display:grid; place-items:center; padding:0 2vw; font:var(--display); font-size:2.9vw;
+      text-align:center; text-transform:uppercase; text-wrap:balance;
+      animation:terrace linear both; animation-timeline:--kickoff;
+      animation-range:contain calc(45% + var(--lag)) contain calc(77% + var(--lag));
+    }
+    .stands .long { font-size:1.88vw }
+    .stands span:before,.stands span:after { content:''; position:absolute; inset:0 0 auto; height:.65vw; background:repeating-conic-gradient(currentColor 0 25%,transparent 0 50%) 0 0/1.3vw 1.3vw }
+    .stands span:after { top:auto; bottom:0 }
+    .stands span:nth-child(even) { --x:33vw; --tilt:14deg; --lag:2%; --turn:-24deg }
+    .stands span:nth-child(3) { --y:-12svh; --tilt:8deg; --lag:2% }
+    .stands span:nth-child(4) { --y:-10svh; --tilt:-10deg; --lag:1% }
+    .stands span:nth-child(5) { --y:10svh; --lag:1% }
+    .stands span:nth-child(6) { --y:12svh; --lag:0% }
+    .stands span:nth-child(7) { --y:26svh; --tilt:11deg; --lag:-2% }
+    .stands span:nth-child(8) { --y:26svh; --tilt:-12deg; --lag:-2% }
+    .stands span:nth-child(9) { --x:0vw; --y:-40svh; --tilt:-5deg; --turn:0deg; --lag:3% }
+    @media (orientation:portrait) {
+      .stands span { width:46vw; height:11vw; font-size:3.6vw }
+      .stands .long { font-size:2.4vw }
+      .stands span:nth-child(3),.stands span:nth-child(4) { --y:-17svh }
+      .stands span:nth-child(9) { --y:-42svh }
+      .camera .pass { --peak:2.35 }
+    }
+    .camera .scene>:is(.wide,.narrow) path {
+      --dx:-1; --dy:-1; transform-box:fill-box; transform-origin:center;
+      animation:wave linear both, break-away cubic-bezier(.43,.02,.76,.48) both;
+      animation-timeline:--kickoff; animation-range:contain 0% contain 47%, contain 40% contain 57%;
+    }
+    .camera :is(.wide,.narrow) path:nth-child(n+6) { --dy:1 }
+    .camera :is(.wide,.narrow) path:nth-child(5n+2) { --dx:-.58 }
+    .camera :is(.wide,.narrow) path:nth-child(5n+3) { --dx:.16 }
+    .camera :is(.wide,.narrow) path:nth-child(5n+4) { --dx:.55 }
+    .camera :is(.wide,.narrow) path:nth-child(5n) { --dx:1 }
+    .camera .scene .pass {
+      animation:cross linear both, finish-pass linear forwards;
+      animation-timeline:--kickoff; animation-range:contain 0% contain 47%, contain 47% contain 99%;
+    }
+    .camera .scene:has(.pass):before {
+      content:''; position:absolute; top:14svh; left:15%; width:70%; height:6px; margin-top:-3px; background:var(--blue); border-radius:6px;
+      animation:range-line linear both; animation-timeline:--kickoff; animation-range:contain 74% contain 99%;
+    }
+
+    /* Each page lets its own illustration come apart. */
+    .camera .poster :is(.end,.inside,.dribble,.cut,.chalk,.arch,.pin,.wings,.globe,.flash,.warp,.kick,.rays) {
+      --direction:1;
+      animation:clear-field linear both; animation-timeline:--kickoff; animation-range:contain 0% contain 58%;
+    }
+    .camera .poster :is(.top,.f0,.wings:not(.side1)) { --direction:-1 }
+    .camera .poster .end { animation-name:scarf }
+    .camera .poster .inside { animation-name:fold-away }
+    .camera .poster .dribble { animation-name:through-ball }
+    .camera .poster .cut { animation-name:scatter }
+    .camera .poster .chalk { animation-name:chalk }
+    .camera .poster .arch { animation-name:over-wall }
+    .camera .poster .pin { animation-name:free-kick }
+    .camera .poster :is(.globe,.kick) { animation-name:spin-out }
+    .camera .poster .warp { animation-name:tunnel }
+    .camera .poster .rays { animation-name:vanish }
+  }
+}
+@keyframes leave-cue { to { transform:translateY(50px); opacity:0; visibility:hidden } }
+@keyframes paper { to { background-color:var(--paper) } }
+@keyframes receive { from { transform:translateX(-50vw) rotate(-550deg) } }
+@keyframes next-page { from { transform:translateX(85vw) skewX(-16deg) } }
+@keyframes hang-print { from { transform:rotateY(calc(65deg*var(--lean,1))) rotateX(19deg) translateZ(-180px) } }
+@keyframes terrace {
+  from { transform:perspective(55vw) translate(0,-10svh) rotate(0) rotateY(0deg) scale(0); opacity:0 }
+  20% { opacity:1 }
+  37% { transform:perspective(55vw) translate(calc(var(--x)*.89),calc(var(--y)*.94)) rotate(var(--tilt)) rotateY(var(--turn)) scale(.86) }
+  54% { transform:perspective(55vw) translate(var(--x),var(--y)) rotate(var(--tilt)) rotateY(var(--turn)) scale(1) }
+  90% { opacity:1 }
+  to { transform:perspective(55vw) translate(calc(var(--x)*3.6),calc(var(--y)*3.3)) rotate(calc(var(--tilt)*2)) rotateY(0deg) scale(2.3); opacity:0 }
+}
+@keyframes touchline { from { transform:translateY(110%) rotate(-10deg) } to { transform:none } }
+@keyframes iris { from { clip-path:circle(0% at 65% 50%) } to { clip-path:circle(85% at 50% 50%) } }
+@keyframes fly-in { from { transform:translateX(calc(var(--side)*100vw)) rotate(calc(var(--side)*-12deg)) } }
+@keyframes unroll { from { clip-path:inset(0 100% 0 0); translate:-4vw } to { clip-path:inset(-10%); translate:0 } }
+@keyframes break-away {
+  to { transform:translate(calc(var(--dx)*95vw),calc(var(--dy)*120svh)) rotate(calc(var(--dx)*var(--dy)*95deg)) scale(2.3) }
+}
+@keyframes finish-pass {
+  0% { left:73.4375%; top:65.5%; rotate:338deg; scale:1 }
+  31% { left:51%; top:50%; rotate:455deg; scale:var(--peak,3.2) }
+  52% { left:48%; top:44%; rotate:560deg; scale:1.9 }
+  78% { left:50%; top:14svh; rotate:700deg; scale:1; width:44px }
+  88% { top:12svh }
+  100% { left:50%; top:14svh; rotate:720deg; scale:1; width:44px }
+}
+@keyframes range-line { from { transform:translateY(18svh) rotate(-18deg) scaleX(0) } 54% { transform:translateY(0) rotate(3deg) scaleX(.83) } to { transform:none } }
+@keyframes clear-field { to { transform:translateX(calc(var(--direction)*95vw)) rotate(270deg) } }
+@keyframes scarf {
+  38% { transform:translateY(calc(var(--direction)*32%)) }
+  to { transform:translate(calc(var(--direction)*135vw),calc(var(--direction)*60%)) rotate(-12deg) }
+}
+@keyframes fold-away { 30% { opacity:1 } to { scale:1.5 0; opacity:0 } }
+@keyframes through-ball { 75% { offset-distance:100%; transform:rotate(540deg) } to { offset-distance:100%; transform:translate(120vw,-30vh) rotate(720deg) } }
+@keyframes scatter { 20% { rotate:0deg } to { translate:calc(var(--x)*5) calc(sin(var(--angle))*9000px); rotate:calc(var(--angle)*6); opacity:0 } }
+@keyframes chalk { to { stroke-dashoffset:-80; opacity:0 } }
+@keyframes over-wall { 38% { transform:scale(1.12) } to { transform:translateY(-130svh) rotate(15deg) } }
+@keyframes free-kick { 60% { transform:translateY(-24svh) rotate(210deg) scale(1.7) } to { transform:translateY(-140svh) rotate(580deg) } }
+@keyframes spin-out { 58% { transform:rotate(180deg) scale(1.4) } to { transform:rotate(330deg) scale(0) } }
+@keyframes tunnel { to { transform:scale(5) rotate(15deg); opacity:0 } }
+@keyframes vanish { to { opacity:0 } }

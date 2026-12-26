@@ -1,0 +1,47 @@
+---
+import type { Estimate, Placed } from './export';
+import { points, position, rangeScale, share } from './format';
+
+interface Row { name: string; note?: string; estimate: Estimate }
+interface League extends Row { id: string; rank: Placed['rank']; strip: number }
+type Props = { caption: string } & (
+  | { column: 'Division'; rows: League[] }
+  | { column: 'Group' | 'Club'; rows: Row[]; domestic: boolean }
+);
+const props = Astro.props;
+const ranked = props.column === 'Division';
+const domestic = props.column !== 'Division' && props.domestic;
+const format = domestic ? points : share;
+const {ticks, x} = rangeScale(ranked ? 'index' : domestic ? 'own' : 'shared', props.rows);
+---
+<div class="ranges">
+  <div class="key">
+    <strong>{props.caption}</strong>
+    <span><i></i>{domestic ? 'Gap from the median and 90% range' : 'Estimated points share and 90% range'}</span>
+  </div>
+  <div class="ticks phone-scale" aria-hidden="true">{ticks.map(t => <span>{t}</span>)}</div>
+  <table class:list={['compare', {ranked}]} aria-label={props.caption}>
+    <thead><tr>
+      <th scope="col">{props.column}</th><th scope="col">Estimate</th>
+      <th scope="col"><span class="sr">{domestic ? 'Percentage points from the median' : 'Points share scale'}</span><div class="ticks">{ticks.map(t => <span>{t}</span>)}</div></th>
+      <th scope="col">90% range</th>{ranked && <th scope="col">Rank range</th>}
+    </tr></thead>
+    <tbody>{props.rows.map((row: Row | League) => (
+      <tr id={'id' in row ? `division-${row.id}` : undefined}>
+        <th scope="row">
+          {'id' in row ? <a class="scarf" data-strip={row.strip} href={`/leagues/${row.id}/`}>{row.name}</a> : row.name}
+          {row.note && <small>{row.note}</small>}
+        </th>
+        <td class="value">{format(row.estimate.value)}</td>
+        <td class="track">
+          <svg height="24" aria-hidden="true">
+            <line x1={x(row.estimate.low)} x2={x(row.estimate.high)} y1="12" y2="12" />
+            <circle cx={x(row.estimate.value)} cy="12" r="7" />
+          </svg>
+        </td>
+        <td><span class="mobile" aria-hidden="true">90% range </span>{format(row.estimate.low)} to {format(row.estimate.high)}</td>
+        {'rank' in row && <td><span class="mobile" aria-hidden="true">Rank </span>{position(row.rank)}</td>}
+      </tr>
+    ))}</tbody>
+  </table>
+</div>

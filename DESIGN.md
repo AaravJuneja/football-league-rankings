@@ -1,8 +1,16 @@
 # Design and brand brief
 
-**Status:** working brief as of 14 December 2026, with the [first release scope](#first-release-scope) and [public title](#public-title-whole-table) updated on 22 and 25 December. It sets the identity, product structure, and visual direction for the project. The site designs are still proposals. The research record stays in [FINDINGS.md](FINDINGS.md), [METHODOLOGY.md](METHODOLOGY.md), [RANKING-SYSTEMS.md](RANKING-SYSTEMS.md), [DATA.md](DATA.md), and [HOSTING.md](HOSTING.md); [PLAN.md](PLAN.md) carries the decisions into the research sequence.
+**Status:** The 26 December 2026 frontend uses Kickoff. The first release scope and Kickoff specifications below supersede the earlier visual proposals in this brief. The research record stays in [FINDINGS.md](FINDINGS.md), [METHODOLOGY.md](METHODOLOGY.md), [RANKING-SYSTEMS.md](RANKING-SYSTEMS.md), [DATA.md](DATA.md), and [HOSTING.md](HOSTING.md); [PLAN.md](PLAN.md) carries the decisions into the research sequence.
 
-Every number in this brief is either a count from the research documents or a reference rating produced by ClubElo and labelled as such. None of it is a project ranking. No project ranking exists yet.
+**Kickoff.** The opening artwork moves with the scroll. In Switch play the ball crosses the lettering, passes through all nine scarves and lands on a line like the range marker in the comparison. Home and away gives each division a distinct scarf. Off the ball introduces the method, Over the wall the forecast checks, World in motion the data and Through the middle the collection. Readers can jump directly to the text. The tables stay still and the six individual prints retain their play controls. See [site assets](site/ASSETS.md#kickoff) for the artwork and type.
+
+### Kickoff specifications
+
+- **Type and colour.** Barlow Condensed Black for headlines and estimates, DM Sans for reading and tables. Cream `#fff6da` paper, ink `#161334`, cobalt `#2618ec` for the range, orange `#ff5118` for the estimate. Each scarf follows the alphabetical roster independently of the ranking. The same pattern identifies the division in the opening, on the index and in pair comparisons.
+- **Reading the chart.** Keep the scale visible as the rows scroll. The index zooms in around 50% to fit the widest interval. Placed profiles use 0% to 100% for both group and club estimates. A domestic profile centres on its own median in percentage points. Every mark has a written value and range.
+- **Navigation.** The opening links directly to the content. On league pages readers can jump to comparisons, evidence and standings. Returning to all divisions highlights the division they came from. On phones, the final table puts club and points above the match record. Only the observed standings show numbered rows.
+
+The preview uses invented examples. Figures from ClubElo in the earlier research sketches are labelled as references. No project ranking exists yet.
 
 ## 1. What the product is
 
@@ -29,10 +37,10 @@ The first release is an **experimental comparison of the nine audited European d
 - **Uncertainty is explained in words.** When neither league comes out ahead in at least 95.5% of model draws, write "The results do not separate these leagues." That does not mean they are equal. Overlapping ranges do not decide it, so never derive this from the chart. Do not number the rows.
 - **Rank ranges name their scope,** such as "3rd to 6th of the 9 divisions compared". The count drops if a division is withheld.
 - **Each league page** has the whole table, thirds, the matches the comparison rests on, and its observed final table where that table has been verified.
-- **Observed and estimated figures are labelled in words,** such as "Estimate" and "Final table". The [italic rule](#type) supports the label and never replaces it.
+- **Observed and estimated figures are labelled in words,** such as "Estimate" and "Final table".
 - **Works without JavaScript.** The chart, its table and every explanation are in the page itself.
 - **Invented data until release.** Design with fictional clubs and leagues, marked as an example on the page, so that a screenshot cannot pass for a finding.
-- **Plain title:** Whole Table. No wordmark.
+- **Title:** Whole Table. The illustrated title gives way to a text heading.
 - **Left for later:** head-to-head views, reordering by thirds, and season-by-season history.
 
 ## 2. Working identity
