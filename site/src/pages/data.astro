@@ -2,6 +2,7 @@
 import Layout from '../Layout.astro';
 import { data, isExample, isFindings } from '../data';
 import { date } from '../format';
+import { logos } from '../logos';
 const fonts = {barlowcondensed: 'Barlow Condensed', dmsans: 'DM Sans'};
 ---
 <Layout title="Data & sources" cover="ultra">
@@ -26,5 +27,9 @@ const fonts = {barlowcondensed: 'Barlow Condensed', dmsans: 'DM Sans'};
     <h2>Artwork & type</h2>
     <p>The <a href="/posters/">Kickoff posters</a> use original illustrations, lettering and textures. The typefaces come from Google Fonts under the SIL Open Font License. Each link opens the family’s licence.</p>
     <ul>{Object.entries(fonts).map(([id, name]) => <li><a href={`/fonts/${id}.txt`}>{name}</a></li>)}</ul>
+    {!isExample && <>
+      <p>League logos belong to their leagues and only show which league a page is about. Whole Table is independent, and no league endorses it. The files are unchanged from Wikimedia Commons:</p>
+      <ul>{data.divisions.filter(d => logos[d.id]).map(d => <li><a href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(logos[d.id]!)}`}>{d.name}</a></li>)}</ul>
+    </>}
   </section>
 </Layout>

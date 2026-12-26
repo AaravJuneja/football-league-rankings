@@ -4,6 +4,7 @@ import Checks from '../../Checks.astro';
 import Ranges from '../../Ranges.astro';
 import { data, isExample, isFindings } from '../../data';
 import type { Division } from '../../export';
+import { logos } from '../../logos';
 import { position, date, share, points } from '../../format';
 
 export function getStaticPaths() {
@@ -26,6 +27,7 @@ const short = ['P','W','D','L','GF','GA','Adj'];
 ---
 <Layout title={d.name} cover="fold" strip={strip}>
   <Fragment slot="intro">
+    {!isExample && logos[d.id] && <img class="label" src={`/art/logo-${d.id}.svg`} alt={`${d.name} logo`} />}
     <p>{d.country} · Tier {d.tier} · {d.clubs.length} clubs</p>
     {d.state === 'placed' ? <p><strong>Estimated rank: {position(d.rank)} divisions compared.</strong> These estimates are still being tested, and the ranges show how uncertain they are.</p>
       : <p><strong>{d.state === 'domestic' ? 'Domestic profile' : `Not rated for ${data.season}`}.</strong> {d.reason}</p>}

@@ -54,6 +54,7 @@ footer a { color:inherit; outline-color:currentColor }
 .season { font-weight:700; color:var(--blue); display:flex; align-items:center; gap:12px }
 .season span { font-size:14px; border-left:2px solid; padding-left:12px }
 .jumps { font-weight:700; gap:16px }
+.label { display:block; width:auto; height:128px; max-width:230px; object-fit:contain; margin:0 auto 24px; padding:16px 22px; background:white; outline:2px dashed var(--ground); outline-offset:-7px; box-shadow:0 5px 4px #16133433 }
 figure { margin:0 }
 .poster { position:relative; container:artwork / size; width:100%; aspect-ratio:1.6; isolation:isolate; font:16px serif; letter-spacing:normal; color:black }
 .poster input { position:absolute; inset:0; width:100%; height:100%; margin:0; z-index:10; opacity:0; cursor:pointer; touch-action:manipulation }

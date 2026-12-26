@@ -17,7 +17,7 @@ Raw source files, and match lists copied from them, can be published only where 
 | football-data.co.uk | No. Its policy gives no permission to republish the files. Publish findings with credit. |
 | Any other source | Check its licence first. Without permission, publish findings with credit. |
 
-A file that mixes or backfills sources must meet the terms of each one. Club badges and competition logos stay out, and the project does not work around access blocks. Being noncommercial does not remove a licence's conditions. Paid data and provider contact are not planned.
+A file that mixes or backfills sources must meet the terms of each one. Club badges stay out. A league page shows that league's own logo to identify it, unchanged and only from a file that Wikimedia Commons marks as free of copyright; it is still a trademark. The project does not work around access blocks. Being noncommercial does not remove a licence's conditions. Paid data and provider contact are not planned.
 
 ## Commercial and freemium providers
 
