@@ -1384,7 +1384,7 @@ The run used commit `2fa737e` with the registered placement and forecast command
 | Middle | 7,394 | 48.0% | 46.3% | -1.7 percentage points | -2.81 |
 | Bottom | 6,508 | 40.4% | 40.5% | +0.1 percentage points | 0.07 |
 
-Each of the 10,206 matches has two endpoints, one for each club. The gap for the top third was +1.9, +2.1 and +1.7 percentage points in 2022/23, 2023/24 and 2024/25, and it was positive in all nine divisions over the three seasons together. The middle third was below its forecast each season, by 2.8, 2.0 and 0.3 percentage points. About 1.5% of simulated maxima were at least as large as the observed one. A separate calculation from the locked probabilities and the frozen scores gave the same shares. We have not tested an explanation. One possibility is that the model draws the strongest clubs too close to the rest of their division.
+Each of the 10,206 matches has two endpoints, one for each club. The gap for the top third was +1.9, +2.1 and +1.7 percentage points in 2022/23, 2023/24 and 2024/25, and it was positive in all nine divisions over the three seasons together. The middle third was below its forecast each season, by 2.8, 2.0 and 0.3 percentage points. About 1.5% of simulated maxima were at least as large as the observed one. A separate calculation from the locked probabilities and the frozen scores gave the same shares. The run itself did not test an explanation. [Later exploratory checks](#exploring-the-miss-26-december-2026) have not found one yet.
 
 **Forecast scores.** The model beat Elo by 0.044 nats per match across divisions, with 90% intervals of -0.061 to -0.027 by match and -0.062 to -0.030 by league pair. It also scored better than Elo on UEFA matches (1.005 against 1.040), domestic cups (0.810 against 0.889) and league matches (1.004 against 1.013). Both second tiers passed their cup calibration check: -0.61 for the Championship and -1.47 for Segunda, against a limit of 2.233. Serie A did better than forecast in UEFA matches in all three seasons, by 4.1 to 5.5 percentage points, but stayed inside the limit.
 
@@ -1414,6 +1414,25 @@ PYTHONPATH=$PWD uv run --with-requirements requirements-nuts.txt --python 3.13 p
 ```
 
 **What follows.** The strength estimates from this run stay unpublished. A changed model needs a new registration and new simulations. The 2022/23 to 2025/26 scores have now been seen, so a later test on those seasons must say so and cannot count as an untouched one.
+
+### Exploring the miss, 26 December 2026
+
+**Status:** exploratory and unfinished. It uses scores already seen, clears no gate and does not change the published result. Each variant was fitted to the matches before each July cutoff, with hyperparameters set at their Laplace-evidence mode instead of sampled. For the unchanged model this shortcut gives gaps close to the locked forecasts. Gaps below are observed minus forecast points share, in percentage points, over 2022/23 to 2024/25.
+
+| Variant | Top | Middle | Bottom | League-match log loss |
+| --- | --- | --- | --- | --- |
+| Locked forecasts | +1.89 | -1.72 | +0.06 | 1.0043 |
+| Unchanged model, shortcut fit | +2.04 | -2.00 | +0.23 | 1.0047 |
+| Separate entrant shift for second tiers | +2.09 | -1.91 | +0.08 | 1.0038 |
+| Lasting level for each club | +1.30 | -2.28 | +1.29 | 1.0060 |
+| Both of the above | +1.37 | -2.29 | +1.23 | 1.0052 |
+| Separate club spread for each division | +2.11 | -1.92 | +0.07 | 1.0042 |
+
+- **No variant removes the miss.** A lasting club level narrows the top gap but widens the other two and worsens league-match log loss.
+- **Club spread does differ by division.** The fits put the Championship and Segunda well below the shared spread, and the penalized fit improves at every cutoff. That may still belong in a revised model, but it leaves the pooled gaps where they were.
+- **The pattern may be partly chance.** In 2025/26 the top third fell short of its locked forecast by 0.8 points. What remains to test is a skewed spread of club strength, with a few clubs far ahead of the rest.
+
+**Next:** repeat the league-only check on seasons before 2020/21, which this model has not been tested on, before choosing any change. Set some of those seasons aside for the final test.
 
 ### Running the simulations
 
