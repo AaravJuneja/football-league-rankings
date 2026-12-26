@@ -2,7 +2,7 @@
 
 Research on men's domestic football league strength. Every eligible club counts equally, and estimates come with uncertainty ranges. The goal is to cover smaller markets, lower tiers, and as much history as the match evidence supports.
 
-**Status (26 December 2026):** the research repository is public for [Hack Club SLOP](https://slop.hackclub.com/). No rankings have been released. An [early approximation](EXPERIMENTS.md#how-wide-are-the-ranges) could not separate about half the pairs among nine European divisions. The revised model has since passed its [simulations with invented results](EXPERIMENTS.md#known-answer-checks). They are [being repeated](EXPERIMENTS.md#identity-amendment-26-december-2026) after a fix to two clubs that the data had split in two. It has not been tested on real matches yet.
+**Status (26 December 2026):** the research repository is public for [Hack Club SLOP](https://slop.hackclub.com/). No rankings have been released. An [early approximation](EXPERIMENTS.md#how-wide-are-the-ranges) could not separate about half the pairs among nine European divisions. The revised model has since passed its [simulations with invented results](EXPERIMENTS.md#known-answer-checks), and passed them [again](EXPERIMENTS.md#identity-amendment-26-december-2026) after a fix to two clubs that the data had split in two. The [checks on real matches](EXPERIMENTS.md#placement-and-forecast-registration-26-december-2026) are registered and have not been run yet.
 
 [OpenLigaDB match snapshots, checked daily](https://github.com/AaravJuneja/whole-table/tree/live-results) · [Report a problem (needs a GitHub account)](https://github.com/AaravJuneja/whole-table/issues/new?template=report-a-problem.yml)
 

@@ -182,6 +182,7 @@ class NativePosterior:
             self.assign(**{name: aligned(self.count, LANES)})
         self.assign(acc=aligned(self.threads * self.count, LANES))
         self.factor = None
+        self.fixed_coordinates = False
 
     def assign(self, **arrays):
         kinds = dict(FIELDS)
@@ -278,7 +279,11 @@ class NativePosterior:
         spread = blas.dsyrk(1.0, root, trans=1, lower=1) if covariance else np.einsum('ij,ij->j', root, root)
         return fit.mode, innovations, spread
 
-    def set_map(self, transport, taper):
+    def set_map(self, transport, taper, *, fixed_coordinates=False):
+        if fixed_coordinates and any(np.any(values) for values in (
+                transport.axes, transport.mean_linear, transport.mean_quadratic, transport.log_scale_linear)):
+            raise ValueError('A fixed map must be affine in the active coordinates only')
+        self.fixed_coordinates = fixed_coordinates
         rows, columns = np.tril_indices(self.count)
         self.assign(
             center=transport.center, axes=transport.axes, mean=transport.mean, ml=transport.mean_linear,
@@ -289,11 +294,15 @@ class NativePosterior:
 
     def trajectory(self, position, momentum, gradient, step, steps):
         """Advance all four chains in place. Return potentials, hyperparameters and decoded states by chain."""
+        if self.fixed_coordinates and (np.any(position[:5]) or np.any(momentum[:5])):
+            raise ValueError('Fixed base positions and momenta must be zero')
         value, coordinates = np.empty(LANES), aligned(5, LANES)
         LIBRARY.trajectory(
             self.handle, position.ctypes.data, momentum.ctypes.data, gradient.ctypes.data, step, steps,
             value.ctypes.data, coordinates.ctypes.data,
         )
+        if self.fixed_coordinates and (np.any(position[:5]) or np.any(momentum[:5]) or np.any(gradient[:5])):
+            raise FloatingPointError('A fixed coordinate, momentum or gradient changed in the compiled trajectory')
         return value, coordinates, self.arrays['s']
 
     def log_likelihoods(self, states):

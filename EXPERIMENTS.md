@@ -1036,7 +1036,7 @@ This run replaces the first S0 as the gate for S2 and S3.
 }
 ```
 
-These three runs passed on the network with two split clubs and are being repeated under the amendment below. They use invented results, so they do not show how well the model forecasts real matches or place any league. Those checks follow.
+These three runs passed on the network with two split clubs. They were repeated under the amendment below, which gives the results that count. They use invented results, so they do not show how well the model forecasts real matches or place any league. Those checks follow.
 
 ### Identity amendment, 26 December 2026
 
@@ -1047,6 +1047,187 @@ These three runs passed on the network with two split clubs and are being repeat
 **What does not change.** The model, priors, likelihood, sampler, compiled kernel, diagnostics, world count, 999 randomized ranks, and every S0, S2 and S3 gate. No numerical code changes, so the eight-world development screen is not repeated.
 
 **Rules.** Run all 300 worlds of each scenario once, from one clean commit's `model/` tree, in `.pilot-local/europe-history/registered-hmc-20261226-network-v4/`. Resume only after an infrastructure stop. S2 and S3 start only if the new S0 passes. These runs replace the 25 December runs as the known-answer check. If one fails a gate, the earlier pass cannot stand in for it, and a revised registration is needed. Keep and report both sets, and reuse no earlier row. The same reviewer must approve this amendment and the code before the run.
+
+**Results on the corrected identities, 26 December 2026.** All three scenarios ran from commit `0fd725f` with seed `2026122601`, two workers and no resume.
+
+S0 passed every gate with 0 failed fits out of 300. A separate recomputation from the saved rows gave the same summary:
+
+```json
+{
+  "worlds": 300,
+  "failures": 0,
+  "coverage": {
+    "Bundesliga": 0.8933333333333333,
+    "Championship": 0.8966666666666666,
+    "Eredivisie": 0.9133333333333333,
+    "La Liga": 0.8566666666666667,
+    "Ligue 1": 0.9033333333333333,
+    "Premier League": 0.8933333333333333,
+    "Primeira Liga": 0.9233333333333333,
+    "Segunda": 0.8733333333333333,
+    "Serie A": 0.9133333333333333
+  },
+  "mean_coverage": 0.8962962962962963,
+  "world_clustered_se": 0.006867476769406666,
+  "claims": 8541,
+  "false_claim_rate": 0.0018733169418100925,
+  "pair_coverage": 0.895462962962963,
+  "elo_pair_coverage": 0.8965740740740741,
+  "median_elo_pair_half_width": 95.89559975658834,
+  "sampler_diagnostics": {
+    "scope": "successful_worlds_only",
+    "worlds": 300,
+    "max_rank_normalized_rhat": 1.0085326689820715,
+    "min_bulk_ess": 1121.1365833106463,
+    "min_tail_ess": 882.3479553103965,
+    "min_rank_subset_ess": 571.5144279323213,
+    "divergences": 0,
+    "max_mean_leapfrog_steps": 11.3865,
+    "minimum_energy_bfmi": 0.8133348170098146,
+    "backends": [
+      "cpu"
+    ],
+    "devices": [
+      "AMD Ryzen 5 4600H with Radeon Graphics"
+    ]
+  },
+  "rank_p_values": {
+    "club_spread": 0.5763774265044821,
+    "retention": 0.8852271592038857,
+    "division_drift": 0.4517353739733839,
+    "outside_spread": 0.13330705899503392,
+    "europe_spread": 0.7277945401361582,
+    "log_likelihood": 0.6523576023768232
+  },
+  "passed": true
+}
+```
+
+S2 passed every gate with 1 failed fits out of 300. A separate recomputation from the saved rows gave the same summary:
+
+```json
+{
+  "worlds": 300,
+  "failures": 1,
+  "coverage": {
+    "Bundesliga": 0.9133333333333333,
+    "Championship": 0.93,
+    "Eredivisie": 0.9433333333333334,
+    "La Liga": 0.9066666666666666,
+    "Ligue 1": 0.9233333333333333,
+    "Premier League": 0.9333333333333333,
+    "Primeira Liga": 0.91,
+    "Segunda": 0.8933333333333333,
+    "Serie A": 0.9266666666666666
+  },
+  "mean_coverage": 0.92,
+  "world_clustered_se": 0.006322944750493599,
+  "claims": 5853,
+  "false_claim_rate": 0.004954724073124893,
+  "pair_coverage": 0.9208333333333333,
+  "elo_pair_coverage": 0.9226851851851852,
+  "median_elo_pair_half_width": 78.33463209228341,
+  "sampler_diagnostics": {
+    "scope": "successful_worlds_only",
+    "worlds": 299,
+    "max_rank_normalized_rhat": 1.0064282631656376,
+    "min_bulk_ess": 1425.044291847721,
+    "min_tail_ess": 1545.0749428520865,
+    "min_rank_subset_ess": 507.1657946551392,
+    "divergences": 0,
+    "max_mean_leapfrog_steps": 11.057,
+    "minimum_energy_bfmi": 0.8340173768231604,
+    "backends": [
+      "cpu"
+    ],
+    "devices": [
+      "AMD Ryzen 5 4600H with Radeon Graphics"
+    ]
+  },
+  "failed_worlds": [
+    {
+      "world": 12,
+      "error": "Chain diagnostic gate failed: max_rhat=1.00376, min_bulk_ess=2314.98, min_tail_ess=3362.26, min_rank_subset_ess=451.27",
+      "sampler_diagnostics": {
+        "divergences": 0,
+        "mean_leapfrog_steps": 10.4215,
+        "step_sizes": [
+          0.24067242447228168,
+          0.24067242447228168,
+          0.24067242447228168,
+          0.24067242447228168
+        ],
+        "energy_bfmi": [
+          0.9485431575341022,
+          0.9138245126875104,
+          0.9610092283089385,
+          0.9746575223111127
+        ],
+        "mean_accept_prob": 0.8601788703083837,
+        "max_rank_normalized_rhat": 1.0037621328933275,
+        "min_bulk_ess": 2314.977317226609,
+        "min_tail_ess": 3362.2620304575034,
+        "rank_subset_ess": [
+          1031.9830235228035,
+          1063.069286019669,
+          842.4885229582578,
+          991.0339250514455,
+          451.27020156331855,
+          816.7344876340568
+        ]
+      }
+    }
+  ],
+  "passed": true
+}
+```
+
+S3 passed every gate with 0 failed fits out of 300. A separate recomputation from the saved rows gave the same summary:
+
+```json
+{
+  "worlds": 300,
+  "failures": 0,
+  "coverage": {
+    "Bundesliga": 0.89,
+    "Championship": 0.9133333333333333,
+    "Eredivisie": 0.89,
+    "La Liga": 0.91,
+    "Ligue 1": 0.89,
+    "Premier League": 0.8966666666666666,
+    "Primeira Liga": 0.92,
+    "Segunda": 0.91,
+    "Serie A": 0.91
+  },
+  "mean_coverage": 0.9033333333333333,
+  "world_clustered_se": 0.006095184362837017,
+  "claims": 5389,
+  "false_claim_rate": 0.009834848766004824,
+  "pair_coverage": 0.9021296296296297,
+  "elo_pair_coverage": 0.9018518518518518,
+  "median_elo_pair_half_width": 86.27797073328304,
+  "sampler_diagnostics": {
+    "scope": "successful_worlds_only",
+    "worlds": 300,
+    "max_rank_normalized_rhat": 1.0057504141622597,
+    "min_bulk_ess": 1602.309700221769,
+    "min_tail_ess": 1632.7680408825427,
+    "min_rank_subset_ess": 534.0713908833392,
+    "divergences": 0,
+    "max_mean_leapfrog_steps": 11.198,
+    "minimum_energy_bfmi": 0.814730039836838,
+    "backends": [
+      "cpu"
+    ],
+    "devices": [
+      "AMD Ryzen 5 4600H with Radeon Graphics"
+    ]
+  },
+  "passed": true
+}
+```
+
+The data are invented, so these results say nothing about the real leagues.
 
 ### Checks before publication
 
@@ -1066,6 +1247,120 @@ Recorded before the revised model was fitted to any real result or scored on any
 - **Added second-tier check:** the Championship and Segunda must each also pass a calibration check on their own cross-tier cup matches. Before this addition those residuals were only reported. Register the exact limit before the first real-result fit and before inspecting any held-out outcomes. Each tier's separate cup log loss is still only reported.
 - **After a division is withheld,** the opponent pool keeps all nine rosters. Rank ranges and stronger-than claims cover only the divisions that remain.
 - **2025/26:** the [publication rule](DATA.md#what-the-project-publishes) allows these scores to be published as a separate retrospective result, which replaces "local" in the forecast rule above. Its two qualifying legs stay excluded and it still does not decide the release.
+
+### Placement and forecast registration, 26 December 2026
+
+Recorded before the revised model was fitted to any real result or scored on any match. Earlier experiments in this file scored other models on some 2024/25 and 2025/26 matches. This section fills in the [checks before publication](#checks-before-publication) and changes no gate. [Placement code](model/placement.py), [forecast code](model/forecast.py), [benchmarks](model/benchmarks.py), [scoring](model/scoring.py) and the [shared fitter](model/fits.py) implement it.
+
+**Authorization.** Every real command refuses to start unless `model/`, `requirements-nuts.txt` and this file are committed and unmodified, the pinned software is installed, and the complete S0, S2 and S3 runs in `registered-hmc-20261226-network-v4` pass. Those runs must come from commit `0fd725f` with `model/` tree `24b9259841d8490d8c5d4fae2999196eebe9a118`. Each time, the command recomputes all three gates from the saved worlds. It also checks every world that reported no error against the registered sampler limits, and refuses if one missed a limit without reporting it. It records the hashes of those files with the source commit, input manifest, kernel and library hashes, compiler and fit settings. Placement, forecasts and export all use one commit.
+
+**Code since the simulations.** The simulations ran at `0fd725f`. The sampler has since gained starting shifts, a fixed-hyperparameter map and a returned map center. None of them is used by an ordinary joint fit. `kernel.c`, `simulate.py`, `summary.py` and `inputs.py` are unchanged. Before this registration, S0 worlds 0 and 217 and S2 world 0 were rerun with an untouched copy of `0fd725f` and with the current code, in the worker process that the formal runs use. The SHA-256 of all 8,000 raw state and hyperparameter draws was the same in each world, as were the compiler, library and kernel records. Both reruns also matched the saved row in every field except the run time. The hashes and script are in `.pilot-local/europe-history/sampler-equivalence-20261226/`. The script records the thread count that each OpenBLAS library reports, which was three. A first attempt there loaded NumPy before the thread count was set. Old and new code agreed with each other but differed from the saved rows by rounding, so it was replaced.
+
+**Seeds.** Use `SeedSequence([2026122602, purpose, year, *words])`, where `words` is the first 16 SHA-256 bytes of the UTF-8 stream name read as four little-endian uint32 words. Forecast generators use PCG64. The root is separate from the simulation root `2026122601`, and no stream name repeats within a purpose and year.
+
+| Purpose | Year | Streams |
+| --- | --- | --- |
+| 1, main fits | 2024 | `full` |
+| 1, main fits | each July origin | `forecast` |
+| 2, next-season innovations | origin | `division:<id>`, `club:<id>`, `uefa:<id>` |
+| 3 and 4, bootstrap by match and by league pair | origin | `U`, `C` |
+| 5, calibration reference | origin | `draw-selection`, `categorical-outcomes` |
+| 6, invented outcomes only | 2024 or 0 | `placement-truth`; `forecast-truth`, `forecast-outcomes` |
+| 7, fixed-hyperparameter fits | 2024 | `full`, `cut:<kind>:<id>` |
+| 8, starting shifts, refits and sensitivities | 2024 | `shift:<division>:-1`, `shift:<division>:+1`, `cut:<kind>:<id>`, `all-cups`, `qualifiers` |
+
+**Fits.** Every fit uses the registered compiled HMC engine: four chains, 200 warmup and 2,000 retained transitions per chain, with the same map, step-size rule, trajectory lengths and step cap. A fit passes only with finite complete chains, no divergence after warmup, no reachable step cap, rank-normalized folded split R-hat below 1.01, and bulk and tail ESS of at least 400. Those limits cover the sampled hyperparameters, log likelihood, headline figures and roster means, and every pair contrast of the last two, over all 8,000 draws. The randomized ranks and rank-subset ESS belong to the simulation study and do not apply. A failed fit is kept and never retried with a new seed.
+
+**Files.** Each fit is written atomically with a hash of every array. A resumed run must match the saved provenance, inputs and settings. Before using a fit, it checks those hashes, recomputes the league figures from the saved draws, and checks the saved diagnostics again. They must cover every registered quantity and meet every limit, whatever status the file gives. Forecasts and export apply the same checks. At most two fits run at once, on separate groups of three cores. Every fit, forecast and export process sets OpenBLAS to three threads before NumPy loads, asks both loaded libraries for their actual count, and stops if either differs. The simulations used the same setting.
+
+#### Placement checks and release draws
+
+**Inputs.** Use the corrected five-season `development-v4` freeze named in `model/inputs.py`, seasons 2020/21 through 2024/25, with the Strasbourg and Estoril identities joined across seasons. Order fixtures by completion date, competition, home club and away club. Use every eligible main-phase result at 90 minutes, including fixtures between outside clubs. The nine 2024/25 rosters and their weights are fixed. Mask fixtures and outcomes together. Keep the original domestic rosters, club seasons, UEFA deviations and every other latent state in each main-phase deletion fit. Add only eligible 2024/25 qualifying fixtures for the qualifying sensitivity. An added fixture in that sensitivity can require additional latent states.
+
+**Before opening results.** The cut ledger comes from the schedule alone. Its SHA-256 is `f5c37299d5ecde117662ea508159a26a56099c3e123315db3618f4744e3d1d5f`, and a real run stops before reading a score if its own ledger differs. It lists direct match counts, own clubs, most recent dates, opponent counts, outside UEFA counts, connected components, and removed fixture keys and counts for every cut. Count a direct link only for a main-phase UEFA match or selected cross-tier cup match between two different rostered divisions at the time of the match. A division with no direct match fails. For each division take all clubs tied for its highest positive direct count. Their cut removes their counted links and their main-phase UEFA matches against outside clubs, only while they belong to that division. Keep their same-division UEFA matches and domestic league matches. A division with no positive count has an empty club cut. In this ledger all nine divisions have direct matches, from 56 for Segunda to 383 for the Premier League, and no club or competition cut disconnects the nine. Removing all domestic cups isolates the Championship and Segunda. Each of the three UEFA competition cuts removes that entire main phase, including fixtures with outside clubs and fixtures between clubs of the same division. Independently remove all three domestic cups for the disconnection sensitivity.
+
+**Fits.** Run one full joint fit and 18 independent starting fits, one for each division and sign. Change only the 2020/21 prior mean of that division by `±200 / ELO_UNIT`, with `ELO_UNIT = 400 / log(10)`. Relearn the five hyperparameters. For the main deletion comparisons, run the full schedule and all 12 cuts with the same five standardized hyperparameters fixed to the full joint map's BFGS center. This is the deterministic approximate marginal mode already used to choose coordinates. A fixed fit has an affine map: its own conditional innovation mean and covariance at those coordinates, with the five hyperparameter positions, momenta and gradients held at zero. The remaining states are drawn from their exact conditional posterior. Refit all 12 cuts with the five hyperparameters free, plus the full-schedule qualifying and all-cups sensitivities. Those 14 fits report shifts from the full joint fit and decide nothing by themselves. There are 46 fits in total: 2 full, 18 starting shifts, 12 fixed cuts, 12 refitted cuts and 2 sensitivities.
+
+Fixed coordinates have no R-hat or ESS. If one of the 32 fits behind a check fails, the run stops for review and nothing is released from it. If one of the 14 reported fits fails, the run continues and says which figure is unavailable. That failure does not change a division's decision. A run is complete only once every planned fit has a saved record, all decisions and release draws have been rebuilt from the archives, and `complete.json` holds the hash of each file. Export refuses a run without it.
+
+**Relative roster means.** In each draw for division `d`, calculate `R_d = ELO_UNIT * (mean(s_d) - mean of the other eight roster means)`, with equal club weights inside each division, equal weights for the other divisions, and no UEFA deviations. Use all 8,000 unthinned draws for means, variance with `ddof=1`, and linear 5th and 95th percentiles. Report both intervals for each comparison and fixed-pool headline ranges. For Monte Carlo errors, split each chain into 20 non-overlapping batches of 100 draws. Use the standard deviation of the 80 batch means divided by `sqrt(80)` for each mean. For the variance use the batch means of `(R_d - M_d)^2` with the overall posterior mean `M_d`. Combine the two independent fits' errors by root sum of squares. A nonfinite draw, mean, variance or error, or a variance of zero, stops the run. No rule below applies to such numbers.
+
+For each starting shift compare the corresponding division's posterior mean to its full joint posterior mean. The absolute shift must be at most 25 points. Take the smallest and largest absolute shifts within two Monte Carlo errors of the signed shift. If that range spans the boundary between passing and failing, mark `review`. Report the effects on other divisions separately.
+
+For every division evaluate all 12 fixed cuts. Let `delta` be the reduced mean minus the full conditional mean, and `D` the reduced variance minus the full conditional variance. If `D` is strictly greater than twice its Monte Carlo error, use `delta / sqrt(D)`. Investigate absolute values strictly above 2, as set out below. The limit for placement is 3. Take the minimum and maximum absolute statistic over the rectangle formed by adding and subtracting twice the Monte Carlo errors of `delta` and `D`. If the rectangle spans the boundary between passing and failing, mark `review`. A resolved absolute statistic above 3 fails, regardless of the size of the raw shift.
+
+If the variance difference is at most twice its Monte Carlo error, the normalization is undefined. The earlier rule said that such a case "needs review" without saying how to settle it. This is the rule, fixed before any fit. Record the raw shift, both ranges, both variances, their difference and error, and the full conditional posterior SD for context. This cut clears only if `abs(delta) + 2 * MCSE(delta) <= 10` Elo-equivalent points. Otherwise mark `review` and withhold the division while unresolved. Ten points is 40% of the starting-strength limit and small beside the pair half-widths of 78 to 98 points in the simulations. The fallback never replaces a defined statistic.
+
+**Investigation above 2.** A value between 2 and 3 does not withhold a division. After the run, `--review` writes `review.json` in the placement directory. It lists every cut above 2 and every cut that failed or is unresolved, with the raw and standardized shifts, both ranges, the refitted shift for the same cut, and how many other cuts move the division the same way. It also lists each undefined statistic that cleared the 10-point rule. Check that the removed matches agree with the ledger and write a finding for every listed cut. The review is tied to the source commit, the ledger and the hash of `complete.json`. Export refuses to run if a finding is missing or a listed number has changed. A finding explains a result and cannot change a decision. Copy the findings into this file after export, so that the run and its export share one commit. The site shows the value on that division's page. If the check finds a data or code error, stop and register the correction before any rerun. With 108 comparisons some values above 2 are expected, so a value alone is not evidence of an error.
+
+The statistic is a sensitivity measure. Its denominator is a difference of posterior variances, not a sampling variance or a hypothesis test.
+
+Each division's `decisions.json` records the numerical checks and `starting-strength`, `direct-links` and `link-removal` decisions. Each link-removal check lists all 12 cuts and their dropped-match counts. A failed or unresolved division is withheld from the shared scale. Withheld divisions keep their weight in every opponent-pool draw.
+
+**Release draws.** Keep indices `0,4,...,1996` from each full joint chain, in chain order, for 2,000 aligned draws. Save each roster's whole, top, middle and bottom third, median, spread, and club shares. Let a win count 1, a draw 0.5 and a loss 0. Average home and away, using the common UEFA home and threshold terms. Weight the nine opponent rosters equally and all opponents within each roster equally, excluding self. Sort clubs anew for thirds in each draw and put any remainder in the middle. Spread is highest minus lowest club share. Also save the same figures at neutral venues and after adding the fitted UEFA deviation of each club with such a state. Clubs without a fitted UEFA state have a zero adjustment in this descriptive sensitivity. Save roster-mean strengths in Elo-equivalent points. For the own-scale profile, average against the other clubs of that division only and use its country's home and draw terms. Subtract the draw's median club figure from each club's share before reporting the thirds. The export uses the own-scale profile only when a division is withheld and eligible for a domestic profile.
+
+Use linear 5th, 50th and 95th percentiles for estimates. After all placement and forecast checks, supply the final list of placed division IDs to `joint_comparisons`. In each draw a division's rank is 1 plus the number strictly ahead of it. Range endpoints are its 5th and 95th percentile ranks by `inverted_cdf`. For each pair of placed divisions use the signed within-draw whole-roster gap and both fractions of draws strictly ahead. Ties add to neither fraction. A stronger claim requires at least 95.5% of draws in that direction. Withhold any pair involving a division absent from the placed list. Official standings and forecast checks are linked at export from their separately audited sources.
+
+**Synthetic screen.** Before the real run, fit eight of the 46 on invented outcomes with the full sampler: both full fits, the two starting shifts and both versions of the club cut for the first division alphabetically, the all-cups and qualifying fits. It tests the code and clears no gate.
+
+```sh
+run() { uv run --with-requirements requirements-nuts.txt --python 3.13 python -m "$@"; }
+run model.placement .pilot-local/europe-history/placement-synthetic-20261226 --synthetic
+placement=.pilot-local/europe-history/registered-placement-20261226
+clearance=.pilot-local/europe-history/registered-placement-20261226-clearance.json
+run model.placement "$placement" --real --workers 2
+run model.placement "$placement" --clear "$clearance"
+```
+
+Repeat the real command with `--resume` after an infrastructure stop. `--clear` works only on a finished run. It rebuilds the plan of 46 fits from the fixed cut ledger, and checks the record of every fit and the current source, environment and known answers. It records the source, the known-answer hashes, and the path and hash of `complete.json`, and no placement result.
+
+#### Retrospective July forecasts
+
+Use 1 July 2022, 2023 and 2024 as the three release origins. At each origin fit the registered joint model to the corrected `development-v4` history from 2020/21. Include every eligible main phase match finished strictly before 1 July in the organizer's local civil date. Keep outside versus outside and same division UEFA matches in training. A split match counts once on completion and a full replay keeps its own key. Exclude awards and unfinished regulation. Assert that training ends by the preceding season and that training and target keys do not overlap at that origin. The dated July ledger must equal the season rosters, including at the July 2021 replay boundary. Stop on any mismatch. Later citations can corroborate a preexisting assignment only when the ledger and its accompanying evidence record document the earlier basis. The archive includes retrospective corrections. This is a reconstruction of the information at each cutoff.
+
+Score the recorded 90-minute outcome, including stoppage time, on three disjoint samples. U is the main phase of the Champions League, Europa League and Conference League between two different audited top flights. C is FA Cup proper and EFL Cup between Premier League and Championship, and Copa del Rey between La Liga and Segunda. D is regular season league fixtures between clubs in the same audited division. Select matches by the realized matchup and venue. A fixture's place in the draw, its leg, its date within the season, the result of the first leg and later form do not affect its issued probability. The forecast applies to regulation given the matchup; it does not forecast the matchup or progression.
+
+Run one fit per origin. Apply the R-hat and ESS limits as well to the conditional expected points shares by each mandatory forecast group at that origin. A constant group expectation is identified separately; an absent group is recorded. Stop a failed fit for review. Retain indices `0,4,...,1996` within each chain.
+
+Extend each joint draw one season. Add the fitted division drift SD times a standard normal to each division level. Carry a continuing panel club's prior deviation with the fitted retention, measured against the destination's prior level even for a mover, and add the registered innovation. A club without a panel state in the immediately preceding year takes the new division level plus the common entrant term and a club innovation. For a current outside club, use the outside mean and the outside SD unless it has an earlier outside state after its most recent panel state. In the latter case retain the outside deviation by `rho**gap`, using the registered gap adjusted innovation. A gap without observations does not end the spell. UEFA adds the fitted persistent club deviations, or one new `N(0, kappa²)` deviation per previously unseen UEFA club per draw, shared across its matches. Domestic matches use country home advantage; UEFA uses its common home advantage. Neutral and relocated neutral omit that term. Use the UEFA draw threshold for UEFA and cups, and the country threshold for leagues. The closed door term applies only in training. Average the three outcome probabilities over the retained draws in log space before taking losses. Normalize each triplet and use unrounded values without clipping.
+
+Elo starts at 1,500, uses `K = 20`, home advantage 60 at nonneutral venues, and scores wins, draws and losses as `1, .5, 0`. Calculate all changes on the same civil day from the opening ratings for that day and then apply them together. At each July boundary use the dated roster. A tracked mover keeps its rating. A club with no immediately preceding panel membership takes the mean preboundary rating of the destination's leavers from the panel, or the previous roster mean if none left, or 1,500 if the division had no previous roster. Compute all entrant ratings together. An outside club keeps its last rating, or starts at 1,500 when unseen. For the three-way Elo forecast calibrate the ordered logit on eligible completed seasons from July 2021 using the fixed July ratings from each season. The predictor is `(home_rating - away_rating + home_advantage) / 400`. Use a single slope and draw threshold for U and C together, and one pair per domestic league country for D. Minimize total negative log likelihood plus `0.5*((beta-log(10))/2)**2 + 0.5*((t-0.55)/0.5)**2` with L-BFGS-B, analytic gradients, `ftol=1e-14`, `gtol=1e-8`, `maxiter=1000`, and both parameters bounded below by `1e-6`. Start at `(log(10), 0.55)` and require projected gradient infinity norm at most `1e-6`. An empty stratum uses the starting values and is flagged. Base rates use all earlier nonneutral eligible outcomes, add half a match to each category, and pool by U, by cup country for C and by league country for D. For a neutral fixture make the home and away rates equal by averaging them. Empty strata are uniform and flagged.
+
+If the projected gradient from L-BFGS-B exceeds `1e-6`, take up to eight Newton steps with the analytic ordered logit Hessian and the penalty curvature. Fix a parameter at its bound when its gradient points out of the feasible region. If the Newton direction would move another parameter out from a bound, fix that parameter for the step and solve again on the free coordinates. Start with the largest feasible step up to one. Halve it at most 24 times until the objective does not rise by more than four units in the last place at `max(1, abs(objective))`. Stop as soon as the same projected gradient limit is met. If the finish is nonfinite or misses that limit, stop for review. The penalty makes the objective strictly convex, so the finish solves the same calibration problem.
+
+Pool U and C with one vote per match. The release requires that the observed mean model log loss is at most Elo's and strictly below the base rates. Separately report model minus benchmark differences, in nats per match, and paired 90% percentile intervals at `.05,.95`, using 10,000 replicates and linear quantiles. For the match interval resample matches within each class and season. For the other interval resample unordered league pairs within each class and season, preserving every match of each sampled block. Keep the original cell match counts as pooling weights in both intervals. The intervals describe the fixed cohort; they do not decide the gate or establish general superiority. Report U, C, D, each season, and each second tier's cup log loss separately. Neither second tier's separate log loss decides anything. For the pooled difference compute the linearized Monte Carlo standard error from the draw probabilities of the recorded outcomes, using 20 batches of 25 retained draws per chain and 80 batch means per origin, and combine the origin errors in quadrature. A potential pass within two positive Monte Carlo standard errors of zero is held for review; record the observed decision as well.
+
+Test calibration in three families. U has seven top flight rows. D has three rows for the top, middle and bottom July thirds pooled over the audited divisions. Form thirds by ordering each July roster by mean posterior club figure against the same league balanced opponent pool, averaging both venues, without UEFA performance deviations. Break exact ties by ascending club ID. Each end has `floor(n/3)` clubs; the rest are middle. The cup family contains the Championship and Segunda, each from the second tier's side of its fixtures. Each row compares observed and expected points shares. Use `1, .5, 0` for home and the complement for away, weighting each endpoint equally. A same third match is a constant total of one. Center each row on its mean across draws and scale by the square root of its predictive variance. Sum contributions over origins. Within an origin, predictive variance is the mean sum of weighted conditional categorical variances plus the population variance across draws of the conditional group expectation. This keeps shared draw variation across a group's matches.
+
+Simulate 20,000 replications with one independently selected uniform retained draw per origin, shared by all groups and matches of that origin. Given the draws, simulate one categorical outcome per match and use the same outcome for both endpoints. Apply the fixed group weights, predictive means and variances. Each family gets its own limit from the 19,000th smallest simulated maximum absolute standardized residual, with no interpolation. Report that limit, the observed maximum and worst row, the inclusive empirical tail and the binomial order statistic band for simulation error. Strictly exceeding the U or D limit blocks the release; equality passes. Any untestable required row blocks clearance. For cups compare each tier with the common limit and withhold only a tier that does not clear its check. Keep both cup rows even if one tier fails placement. If the schedule has no eligible match for a tier, withhold that tier and construct the limit with the one scheduled row. Missing or invalid inputs require review; do not remove rows or change limits after scores are opened. Report sparse groups, residuals beyond two standard deviations and repeated signs over the three seasons for investigation.
+
+These are three separate model-based references conditional on the realized schedules. They do not give a joint 5% error rate across families, establish prospective calibration, or validate the whole roster rankings. The earlier fits overlap and outcomes can affect later schedules and training. Independent selections from the three fitted mixtures are a working reference for this check. They are not the joint distribution of a repeated protocol that simulates schedules and refits after each season.
+
+The `prepare` command requires the clearance from a finished placement run at the same commit, and checks that run again. That check hashes the placement files and reads the metadata of each fit, but no draw or league figure. It also requires the July ledger and its evidence record to match the SHA-256 values fixed in [`model/forecast.py`](model/forecast.py). It writes separate training, schedule and score files for each origin, and records their manifest hashes with a copy of the clearance. Every later command first checks the clearance, source, environment, known answers and July ledger against the current ones, and the hash and identity of each manifest it uses. The `fit` command takes one origin per process. Apart from these records it opens only that origin's training bundle. The `predict` command opens no score files and locks probabilities, July thirds, group weights, predictive moments and simulated limits for all three origins. An interrupted `predict` leaves no lock and starts again with the same streams. Once the forecasts are locked they cannot be replaced. `score` verifies the forecast hashes before opening any score file.
+
+```sh
+out=.pilot-local/europe-history/registered-forecast-20261226
+run model.forecast prepare "$out" --clearance "$clearance" &&
+run model.forecast fit "$out" --origin 2022 &&
+run model.forecast fit "$out" --origin 2023 &&
+run model.forecast fit "$out" --origin 2024 &&
+run model.forecast predict "$out" &&
+run model.forecast score "$out"
+```
+
+The 2025/26 diagnostic uses the same four commands with `--diagnostic-2025`, and `fit` takes no `--origin`. Pass `--full-fit "$placement/1-full.npz"` to `fit` for this diagnostic alone. That is the registered primary five season placement archive. Its history, roster and outcome identities must match the diagnostic's own training bundle. Use the corrected `development-targets-2025-v5` targets and exclude the two Nice versus Benfica qualifying legs. Use the frozen 2025 roster for this separate retrospective origin, since the dated ledger ends in 2024. Keep its probabilities, limits and results separate. It decides nothing about release or placement. For the synthetic dry run use `--synthetic` on all commands and a separate output directory; it uses invented outcomes over the realized fixture network and a labelled synthetic roster ledger substitute.
+
+#### Export
+
+```sh
+run model.placement "$placement" --review   # then write a finding for each listed cut
+commit=$(git rev-parse HEAD)
+export=.pilot-local/europe-history/registered-export-20261226.json
+run model.export build "$placement" "$out/release/results.json" "$commit" "$export" --real
+run model.export audit "$placement" "$out/release/results.json" "$commit" "$export" --real
+```
+
+Every build recalculates the placement decisions, release draws, forecast scores and calibration from the saved draws and stops if any differs. It also requires each published pass to agree with the published figure behind it. The export holds the simulated calibration limits at full precision, and the check compares unrounded values. `audit` repeats this and compares the result with the finished file.
 
 ### Running the simulations
 

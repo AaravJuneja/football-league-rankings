@@ -6,6 +6,7 @@ os.environ.setdefault('JAX_PLATFORMS', 'cpu')
 os.environ.setdefault('JAX_ENABLE_X64', 'true')
 
 from dataclasses import dataclass
+from numbers import Real
 from typing import NamedTuple
 
 import numpy as np
@@ -54,6 +55,7 @@ class SampleResult:
     chain_states: np.ndarray
     chain_coordinates: np.ndarray
     diagnostics: dict
+    map_center: np.ndarray | None = None
 
 
 class TransportMap(NamedTuple):
@@ -71,7 +73,7 @@ class TransportMap(NamedTuple):
 class JointPosterior:
     """The registered non-centered target. JAX defines the reference density; compiled code draws from it."""
 
-    def __init__(self, network):
+    def __init__(self, network, *, shifts=None):
         try:
             import jax
             import jax.numpy as jnp
@@ -98,7 +100,7 @@ class JointPosterior:
             parent_kinds,
             parent_bases,
             parent_gaps,
-        ) = self._structure = self._prior_structure(network)
+        ) = self._structure = self._prior_structure(network, shifts)
         dependency_levels = np.zeros(self.state_count, dtype=np.int32)
         for row in range(self.state_count):
             parents = parent_indices[row]
@@ -302,8 +304,11 @@ class JointPosterior:
         }
 
     @staticmethod
-    def _prior_structure(network):
+    def _prior_structure(network, shifts=None):
         """Encode Network.prior's sparse lower-triangular residual equations."""
+        shifts = {} if shifts is None else dict(shifts)
+        if set(shifts) - set(network.divisions) or not all(isinstance(value, Real) and np.isfinite(value) for value in shifts.values()):
+            raise ValueError('Starting shifts must be finite prior locations indexed by division')
         count = len(network.index)
         means = np.zeros(count)
         fixed_scales = np.ones(count)
@@ -360,7 +365,7 @@ class JointPosterior:
             for division in network.divisions:
                 key = ('division', season, division)
                 if season == first_season:
-                    residual(key, fixed, 1.5)
+                    residual(key, fixed, 1.5, shifts.get(division, 0.0))
                 else:
                     residual(key, division_scale, predictors=(
                         (('division', season - 1, division), fixed_parent, 0, 1.0),
@@ -478,6 +483,12 @@ class JointPosterior:
         )
         return coordinates, innovations, self.jnp.sum(log_scale)
 
+    def fixed_transport_map(self, world, coordinates):
+        _, mean, covariance = world.innovation_approximation(coordinates, start=None, covariance=True)
+        factor = cholesky(covariance, lower=True, overwrite_a=True).astype(np.float32).astype(float)
+        zeros = np.zeros((self.state_count, 5))
+        return TransportMap(coordinates, np.zeros((5, 5)), mean, zeros, zeros, zeros, factor)
+
     def transport_potential(self, position, transport, outcomes):
         coordinates, innovations, log_determinant = self.transport(position, transport)
         return self._potential(self.jnp.concatenate((coordinates, innovations)), outcomes) - log_determinant
@@ -502,6 +513,8 @@ class JointPosterior:
             steps = min(int(np.ceil(length / step_size)), MAX_LEAPFROG_STEPS)
             for chain, rng in enumerate(momentum_rngs):
                 momentum[:, chain] = rng.standard_normal(count)
+            if world.fixed_coordinates:
+                momentum[:5] = 0
             energy = potential + 0.5 * np.einsum('ij,ij->j', momentum, momentum)
             next_position[:], next_gradient[:] = position, gradient
             with np.errstate(invalid='ignore', over='ignore'):
@@ -533,8 +546,13 @@ class JointPosterior:
             fields['energy'][:, draw] = np.where(accepted, next_energy, energy)
         return states, coordinates, fields, [step_size] * CHAINS
 
-    def sample(self, outcomes, fit_sequence, *, smoke=False):
-        """Draw four chains from the exact joint posterior in transported coordinates."""
+    def sample(self, outcomes, fit_sequence, *, smoke=False, fixed_coordinates=None):
+        """Draw four chains from the exact joint or fixed-hyperparameter posterior."""
+        fixed = fixed_coordinates is not None
+        if fixed:
+            fixed_coordinates = np.asarray(fixed_coordinates, dtype=float)
+            if fixed_coordinates.shape != (5,) or not np.isfinite(fixed_coordinates).all():
+                raise ValueError('Fixed hyperparameters must be five finite standardized coordinates')
         warmup = SMOKE_WARMUP if smoke else WARMUP
         draws_per_chain = SMOKE_DRAWS_PER_CHAIN if smoke else DRAWS_PER_CHAIN
         *chain_sequences, length_sequence = fit_sequence.spawn(CHAINS + 1)
@@ -544,28 +562,32 @@ class JointPosterior:
             init_sequence, momentum_sequence = chain_sequence.spawn(2)
             position[:, chain] = np.random.default_rng(init_sequence).standard_normal(len(position))
             momentum_rngs.append(np.random.default_rng(momentum_sequence))
+        if fixed:
+            position[:5] = 0
         # Lengths are drawn without looking at any chain, so sharing them keeps every kernel valid.
         lengths = TRAJECTORY_LENGTH * np.random.default_rng(length_sequence).uniform(
             1 - TRAJECTORY_JITTER, 1 + TRAJECTORY_JITTER, warmup + draws_per_chain,
         )
         world = self.world(outcomes)
         try:
-            transport = self.transport_map(world)
+            transport = self.fixed_transport_map(world, fixed_coordinates) if fixed else self.transport_map(world)
         except (RuntimeError, ValueError, np.linalg.LinAlgError) as error:
             raise SamplerFitError(f'Transport map failed: {error}') from error
         if not all(np.isfinite(values).all() for values in transport):
             raise SamplerFitError('Transport map failed: nonfinite values')
-        world.set_map(transport, MAP_TAPER)
+        world.set_map(transport, MAP_TAPER, fixed_coordinates=fixed)
         chain_states, chain_coordinates, fields, step_sizes = self._run_chains(
             world, position, momentum_rngs, lengths, warmup)
 
         diagnostics = self._sampling_diagnostics(fields, step_sizes, warmup, draws_per_chain)
         if not np.isfinite(chain_states).all() or not np.isfinite(chain_coordinates).all():
             raise SamplerFitError('The sampler returned a nonfinite chain', diagnostics)
+        if fixed and not np.all(chain_coordinates == fixed_coordinates):
+            raise SamplerFitError('A fixed hyperparameter changed during sampling', diagnostics)
         if any(step_cap_reachable(step_size) for step_size in step_sizes):
             raise SamplerFitError(f'An adapted step size needs more than {MAX_LEAPFROG_STEPS} leapfrog steps', diagnostics)
         if diagnostics['divergences']:
             raise SamplerFitError(
                 f'The sampler had {diagnostics["divergences"]} post-warmup divergent transitions', diagnostics,
             )
-        return SampleResult(chain_states, chain_coordinates, diagnostics)
+        return SampleResult(chain_states, chain_coordinates, diagnostics, transport.center)

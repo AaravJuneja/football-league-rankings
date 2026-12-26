@@ -67,6 +67,7 @@ const accuracy = object({
   scores: z.array(object({group: text, matches: positive, model: loss, elo: loss, baseRates: loss, note: text.optional()})).length(6),
   differences: z.array(object({against: text, value: z.number(), byMatch: interval, byPairSeason: interval})).length(2),
   calibration: z.array(calibration).min(1),
+  limits: object({uefa: loss.optional(), third: loss.optional(), cup: loss.optional()}),
 });
 const schema = object({
   version: z.literal(1), kind: z.enum(['example', 'release']), season: z.literal('2024/25'),
@@ -181,5 +182,16 @@ export function load(raw: unknown, kind: Export['kind']): Export {
   }
   unique(data.accuracy.scores.map(s => s.group), 'forecast group');
   unique(data.accuracy.differences.map(d => d.against), 'benchmark');
+  const {calibration, limits} = data.accuracy;
+  if (kind === 'release') {
+    const expected = [...divisions.map(d => `${d.tier === 2 ? 'cup' : 'uefa'}/${d.name}`), 'third/top', 'third/middle', 'third/bottom'];
+    requireValid(expected.sort().join() === calibration.map(r => `${r.kind}/${r.group}`).sort().join(), 'Incorrect calibration groups');
+    for (const row of calibration) {
+      if (row.kind === 'cup' && !placed.some(d => d.name === row.group)) continue;
+      const limit = limits[row.kind];
+      requireValid('standardized' in row && limit !== undefined && Math.abs(row.standardized) <= limit,
+        `${row.group}: ${row.kind} calibration is untested or exceeds its limit`);
+    }
+  }
   return data;
 }

@@ -85,11 +85,15 @@ export function example() {
       differences: ['Elo', 'Base rates'].map((against, i) => ({against, value: [-.01, -.06][i],
         byMatch: {low: -.092, high: .012}, byPairSeason: {low: -.11, high: .032}})),
       calibration: [
-        {kind: 'uefa', group: 'Aster League', results: 32, observed: .5, expected: .523, standardized: -.26},
+        ...panel.slice(0, 7).map(([, group,,, centre], i) => ({kind: 'uefa', group, results: 60 + 3*i,
+          observed: centre + [-.023, .031, .008, -.012, .044, -.019, .015][i], expected: centre,
+          standardized: [-.26, .58, .14, -.21, .83, -.35, .27][i]})),
+        ...['top', 'middle', 'bottom'].map((group, i) => ({kind: 'third', group, results: 6110 + 40*i,
+          observed: [.624, .497, .379][i], expected: [.618, .501, .381][i], standardized: [.71, -.44, -.29][i]})),
+        {kind: 'cup', group: 'Starfruit Second', results: 16, observed: .375, expected: .402, standardized: -.24},
         {kind: 'cup', group: 'Twilight Second', results: 2, observed: .5, expected: .523, reason: 'Too few cup matches to test.'},
-        {kind: 'third', group: 'Middle third', results: 32, observed: .5, expected: .523, standardized: -.26},
-        {kind: 'uefa', group: 'Starfruit Second', results: 0, reason: 'No UEFA matches in the test seasons.'},
-      ]},
+      ],
+      limits: {uefa: 2.6, third: 2.3, cup: 2.2}},
     sources: [{...source, credit: 'Whole Table invented every name and figure in this example.', use: 'Illustration only.'}]};
 }
 

@@ -1,5 +1,6 @@
 """Results-only European club and division model with a separate UEFA term."""
 
+from copy import copy
 from dataclasses import dataclass
 
 import numpy as np
@@ -112,6 +113,18 @@ class Network:
             thresholds.append(self.index['threshold', 'UEFA' if international or cup else country])
         design = sparse.csr_matrix((coefficients, (rows, columns)), shape=(len(fixtures), len(self.index)))
         return design, np.asarray(thresholds, dtype=int)
+
+    def with_rows(self, keep):
+        """Mask likelihood rows without changing the latent state or roster support."""
+        keep = np.asarray(keep)
+        if keep.dtype != bool or keep.shape != (len(self.fixtures),):
+            raise ValueError('The fixture mask must have one boolean per row')
+        network = copy(self)
+        network.fixtures = tuple(fixture for fixture, kept in zip(self.fixtures, keep, strict=True) if kept)
+        network.design = self.design[keep]
+        network.threshold_index = self.threshold_index[keep]
+        network.threshold_design = self.threshold_design[keep]
+        return network
 
     def prior(self, coordinates, shifts=None):
         """Return independent Gaussian residuals as A @ state - mean."""

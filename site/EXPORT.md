@@ -78,7 +78,7 @@ Each required check appears exactly once:
 | Every division | `starting-strength`, `direct-links`, `link-removal` |
 | Second tiers only | `calibration-cup` as well |
 
-A release build stops if a release-wide check is missing, repeated, or not `"pass"`, or if the same is true of a required check for a placed division. The `values` of `link-removal` list each cut with the number of matches it dropped, which differs from the direct-link counts in `evidence`.
+A release build stops if a release-wide check is missing, repeated, or not `"pass"`, or if the same is true of a required check for a placed division. Each `link-removal` value names the cut and the number of matches it dropped, which differs from the direct-link counts in `evidence`. It gives the shift in points and the standardized sensitivity shift, with the `limit` that applies. The standardized value divides the shift by the square root of the increase in posterior variance after the cut. It is not a test statistic. When that increase is no more than twice its simulation error, the value is undefined and only the shift in points is given. The limit is then 10 points, including twice the simulation error of the shift.
 
 ## Accuracy
 
@@ -88,6 +88,7 @@ A release build stops if a release-wide check is missing, repeated, or not `"pas
 | `scores` | `[{ "group", "matches", "model", "elo", "baseRates" }]`: mean log loss. Groups are all cross-division matches, UEFA matches, domestic cup matches, league matches, and the cup matches of each second tier. An optional `note` marks a group that is reported but decides nothing. |
 | `differences` | `[{ "against", "value", "byMatch", "byPairSeason" }]`: model minus benchmark across all cross-division matches, with two 90% intervals as `{ "low", "high" }`. Negative favours the model. |
 | `calibration` | `[{ "group", "kind", "results", "observed", "expected", "standardized" }]`: `kind` is `"uefa"`, `"third"`, or `"cup"`. Points shares, and the residual in standard deviations. A group that cannot be tested has no `standardized` value and has a `reason`. A group with no matches has `results` 0, a `reason`, and none of the three figures. |
+| `limits` | `{ "uefa", "third", "cup" }`: the simulated limit for the largest absolute residual in each family, at full precision. Both second tiers share the `cup` limit. A family with no limit is absent. The checks show the same limits rounded. A release build needs one UEFA row for each top tier, one cup row for each second tier, and the `top`, `middle` and `bottom` thirds. It stops if a UEFA row, a third, or the cup row of a placed division is untested or exceeds its limit. |
 
 ## Source
 

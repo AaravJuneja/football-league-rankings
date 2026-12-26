@@ -44,7 +44,9 @@ test('not rated, without a shared estimate, rank, or match links', () => {
 test('zero matches require a reason and forbid all calibration figures', () => {
   const data = release();
   const row = data.accuracy.calibration.at(-1);
-  expect(row.results).toBe(0);
+  row.results = 0;
+  delete row.observed;
+  delete row.expected;
   expect(load(data, 'release').accuracy.calibration.at(-1)).toEqual(row);
   for (const field of ['observed', 'expected', 'standardized']) {
     row[field] = 0;
@@ -96,11 +98,16 @@ for (const [name, change] of Object.entries({
   'missing note': d => d.divisions[1].evidence.domestic.notes.pop(),
   'missing link check': d => d.divisions[0].checks.pop(),
   'wrong share': d => d.divisions[0].evidence.largest.share = .95,
-  'missing residual reason': d => delete d.accuracy.calibration[1].reason,
+  'missing residual reason': d => delete d.accuracy.calibration.at(-1).reason,
   'positive results without observed share': d => delete d.accuracy.calibration[1].observed,
   'positive results without expected share': d => delete d.accuracy.calibration[0].expected,
-  'residual with reason': d => d.accuracy.calibration[1].standardized = 0,
+  'residual with reason': d => d.accuracy.calibration.at(-1).standardized = 0,
   'missing score': d => d.accuracy.scores.pop(),
+  'residual above its exact limit': d => d.accuracy.calibration[0].standardized = 2.600001,
+  'untested third': d => {delete d.accuracy.calibration[8].standardized; d.accuracy.calibration[8].reason = 'No variance.';},
+  'missing UEFA row': d => d.accuracy.calibration.shift(),
+  'untested cup row of a placed division': d => {delete d.accuracy.calibration.at(-2).standardized; d.accuracy.calibration.at(-2).reason = 'No variance.';},
+  'tested family without a limit': d => delete d.accuracy.limits.third,
   'wrong points': d => d.divisions[0].finalTable.rows[0].points++,
   'unbalanced goals': d => d.divisions[0].finalTable.rows[0].goalsFor++,
   'wrong games played': d => d.divisions[0].finalTable.rows[0].played++,
