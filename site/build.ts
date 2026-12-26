@@ -4,11 +4,11 @@ import { example } from './example.ts';
 import { covers } from './src/posters.ts';
 
 const [kind, file, ...extra] = process.argv.slice(2);
-if (kind === 'release') rmSync('dist', {force: true, recursive: true});
-if (extra.length || !((kind === 'release' && file) || (kind === 'example' && !file))) {
-  throw new Error('Use bun run build or bun run release <export.json>');
+if (kind === 'release' || kind === 'findings') rmSync('dist', {force: true, recursive: true});
+if (extra.length || !(((kind === 'release' || kind === 'findings') && file) || (kind === 'example' && !file))) {
+  throw new Error('Use bun run build, bun run release <export.json> or bun run findings <findings.json>');
 }
-const input = kind === 'release' ? JSON.parse(readFileSync(file!, 'utf8')) : example();
+const input = file ? JSON.parse(readFileSync(file, 'utf8')) : example();
 const data = load(input, kind);
 
 process.env.ASTRO_TELEMETRY_DISABLED = '1';

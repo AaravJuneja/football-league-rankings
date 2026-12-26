@@ -2,3 +2,4 @@
 /.pilot-local/
 /.wrangler/
 __pycache__/
+site/.cloudflare/

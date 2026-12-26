@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node build.ts example",
     "release": "node build.ts release",
+    "findings": "node build.ts findings",
     "test": "bun test",
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check"
   },

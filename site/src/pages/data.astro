@@ -1,13 +1,13 @@
 ---
 import Layout from '../Layout.astro';
-import { data, isExample } from '../data';
+import { data, isExample, isFindings } from '../data';
 import { date } from '../format';
 const fonts = {barlowcondensed: 'Barlow Condensed', dmsans: 'DM Sans'};
 ---
 <Layout title="Data & sources" cover="ultra">
   <Fragment slot="intro">
-    <p>We compare the {data.season} rosters of nine divisions using matches from {date(data.inputsFrom)} to {date(data.cutoff)}.</p>
-    <p>{isExample ? 'This preview uses invented records. No match results have been published here.' : 'Each division’s profile lists the matches behind its estimate and the source for its final table.'}</p>
+    <p>{isFindings ? 'We studied' : 'We compare'} the {data.season} rosters of nine divisions using matches from {date(data.inputsFrom)} to {date(data.cutoff)}.</p>
+    <p>{isExample ? 'This preview uses invented records. No match results have been published here.' : `Each division’s profile ${isFindings ? 'counts the matches that link it to other leagues and names' : 'lists the matches behind its estimate and'} the source for its final table.`}</p>
   </Fragment>
   <section class="block first">
     <h2>Sources</h2>

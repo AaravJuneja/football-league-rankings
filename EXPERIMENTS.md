@@ -667,7 +667,7 @@ An exploratory prototype completed 240 simulations using synthetic outcomes. Acr
 
 ## European model preregistration
 
-**Status (26 December 2026):** the registered simulations S0, S2 and S3 [passed](#known-answer-checks) on 25 December. Two clubs were then found split across seasons, so all three are [being repeated](#identity-amendment-26-december-2026) on the corrected network. No revised model has been fitted to real outcomes. An exploratory 30-world run on the older fixture network informed this specification. With a destination-relative transition and a UEFA term for clubs inside and outside the panel, mean coverage of league figures was 90.4% (standard error 1.7 percentage points), versus 83.8% in the earlier pilot with UEFA effects for panel clubs alone. The newer pilot also widened the UEFA prior and used different simulated worlds, so it does not isolate a single change. Segunda covered 24 of 30 times. Neither pilot counts toward the gates below.
+**Status (26 December 2026):** the registered simulations S0, S2 and S3 [passed](#known-answer-checks) on 25 December. Two clubs were then found split across seasons, so all three were repeated on the corrected network and [passed again](#identity-amendment-26-december-2026). The model was then fitted to real results and [failed a release check](#result-the-release-check-failed-26-december-2026). The rest of this section records the plan as it stood before those fits. An exploratory 30-world run on the older fixture network informed this specification. With a destination-relative transition and a UEFA term for clubs inside and outside the panel, mean coverage of league figures was 90.4% (standard error 1.7 percentage points), versus 83.8% in the earlier pilot with UEFA effects for panel clubs alone. The newer pilot also widened the UEFA prior and used different simulated worlds, so it does not isolate a single change. Segunda covered 24 of 30 times. Neither pilot counts toward the gates below.
 
 ### Model and comparison
 
@@ -1361,6 +1361,59 @@ run model.export audit "$placement" "$out/release/results.json" "$commit" "$expo
 ```
 
 Every build recalculates the placement decisions, release draws, forecast scores and calibration from the saved draws and stops if any differs. It also requires each published pass to agree with the published figure behind it. The export holds the simulated calibration limits at full precision, and the check compares unrounded values. `audit` repeats this and compares the result with the finished file.
+
+#### Result: the release check failed, 26 December 2026
+
+**No rankings are released from this run.** The forecasts failed the calibration check for the top, middle and bottom thirds, one of the [release-wide checks](#release-scope-addition-25-december-2026). The rule was registered before the real fits, and the numerical limits were locked before the forecasts were scored. Both stand.
+
+The run used commit `2fa737e` with the registered placement and forecast commands, and stopped without a release export. All 46 placement fits, the three July fits and every numerical check completed without a failed fit or a retry.
+
+| Release-wide check | Result | Limit | Status |
+| --- | --- | --- | --- |
+| Known-answer simulations | S0, S2 and S3 passed | Registered gates | Pass |
+| Mean log loss minus Elo, 508 matches | -0.0444 | At most 0 | Pass |
+| Mean log loss minus base rates, 508 matches | -0.0839 | Below 0 | Pass |
+| Largest UEFA residual (Serie A) | 1.024 | 2.649 | Pass |
+| Largest thirds residual (top) | 2.825 | 2.360 | **Fail** |
+
+**What went wrong.** In domestic league matches, clubs forecast in the top third did better than expected and clubs in the middle third did worse.
+
+| July third | Match endpoints | Expected share | Observed share | Difference | Standardized |
+| --- | --- | --- | --- | --- | --- |
+| Top | 6,510 | 61.8% | 63.7% | +1.9 percentage points | 2.83 |
+| Middle | 7,394 | 48.0% | 46.3% | -1.7 percentage points | -2.81 |
+| Bottom | 6,508 | 40.4% | 40.5% | +0.1 percentage points | 0.07 |
+
+Each of the 10,206 matches has two endpoints, one for each club. The gap for the top third was +1.9, +2.1 and +1.7 percentage points in 2022/23, 2023/24 and 2024/25, and it was positive in all nine divisions over the three seasons together. The middle third was below its forecast each season, by 2.8, 2.0 and 0.3 percentage points. About 1.5% of simulated maxima were at least as large as the observed one. A separate calculation from the locked probabilities and the frozen scores gave the same shares. We have not tested an explanation. One possibility is that the model draws the strongest clubs too close to the rest of their division.
+
+**Forecast scores.** The model beat Elo by 0.044 nats per match across divisions, with 90% intervals of -0.061 to -0.027 by match and -0.062 to -0.030 by league pair. It also scored better than Elo on UEFA matches (1.005 against 1.040), domestic cups (0.810 against 0.889) and league matches (1.004 against 1.013). Both second tiers passed their cup calibration check: -0.61 for the Championship and -1.47 for Segunda, against a limit of 2.233. Serie A did better than forecast in UEFA matches in all three seasons, by 4.1 to 5.5 percentage points, but stayed inside the limit.
+
+**Placement checks.** These could not have rescued the full comparison. Every division passed the starting-strength and direct-link checks. No link removal gave a resolved failure and no standardized shift exceeded 1.5. Six divisions still had an unresolved removal, so the registered rules would have withheld them. Only the Championship, Ligue 1 and Serie A cleared every check.
+
+| Division | Unresolved removal | Shift in Elo-equivalent points | Standardized |
+| --- | --- | --- | --- |
+| Bundesliga | Conference League | +11.0 | 1.13 |
+| Eredivisie | Conference League | -14.9 | Undefined |
+| La Liga | Most linked La Liga clubs | -13.9 | -1.48 |
+| La Liga | Conference League | +14.0 | 1.42 |
+| Premier League | Most linked Ligue 1 clubs | +3.4 | 0.39 |
+| Primeira Liga | Most linked Serie A clubs | +10.5 | Undefined |
+| Primeira Liga | Conference League | -13.9 | Undefined |
+| Segunda | Most linked La Liga clubs | -16.2 | Undefined |
+| Segunda | Conference League | +11.6 | Undefined |
+
+The shift itself is always measured. Its standardized value is undefined when the cut does not measurably widen the estimate, and the shift must then be within 10 points, including twice its simulation error. The four defined values are unresolved because the simulation error in the shift and in the variance change leaves a range that crosses the limit of 3. The nine rows come from four distinct cuts. Refitting those cuts moved every row in the same direction, by amounts within 2.2 points. For Segunda, neither cut removes a match of its own: it moves with La Liga, its only link to the other leagues.
+
+**2025/26.** This separate retrospective check decides nothing. All its calibration checks passed. The model beat base rates by 0.095 nats per match. Its 0.014 advantage over Elo had 90% intervals that include zero, and Elo did better on cup and league matches. The top third did 0.8 percentage points worse than forecast that season, the opposite of the earlier pattern. One season does not undo the failed check.
+
+**What the site shows.** [`model/findings.py`](model/findings.py) writes the public record: the forecast scores, every check, match counts and final tables, with no strength estimate, rank or pair decision. It refuses a run in which every check passed. It was added after the run and changes no calculation. Run it from a clean checkout of `2fa737e`, with `$repository` set to a current checkout:
+
+```sh
+PYTHONPATH=$PWD uv run --with-requirements requirements-nuts.txt --python 3.13 python -P "$repository/model/findings.py" \
+  "$placement" "$forecast/release/results.json" .pilot-local/europe-history/findings-20261226.json
+```
+
+**What follows.** The strength estimates from this run stay unpublished. A changed model needs a new registration and new simulations. The 2022/23 to 2025/26 scores have now been seen, so a later test on those seasons must say so and cannot count as an untouched one.
 
 ### Running the simulations
 

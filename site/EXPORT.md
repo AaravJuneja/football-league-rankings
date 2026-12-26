@@ -15,7 +15,7 @@ The model writes one JSON file and the site reads it. The site formats figures a
 | Field | Content |
 | --- | --- |
 | `version` | `1` |
-| `kind` | `"example"` for invented data, `"release"` for a checked export. A release build refuses `"example"`. |
+| `kind` | `"example"` for invented data, `"release"` for a checked export, `"findings"` for a run that failed a release-wide check. Each build command refuses the other kinds. |
 | `season` | `"2024/25"` |
 | `inputsFrom`, `cutoff`, `computedOn` | First match date used, last match date used, and the date of the fit. |
 | `model` | `{ "commit", "inputManifest", "draws" }` |
@@ -89,6 +89,13 @@ A release build stops if a release-wide check is missing, repeated, or not `"pas
 | `differences` | `[{ "against", "value", "byMatch", "byPairSeason" }]`: model minus benchmark across all cross-division matches, with two 90% intervals as `{ "low", "high" }`. Negative favours the model. |
 | `calibration` | `[{ "group", "kind", "results", "observed", "expected", "standardized" }]`: `kind` is `"uefa"`, `"third"`, or `"cup"`. Points shares, and the residual in standard deviations. A group that cannot be tested has no `standardized` value and has a `reason`. A group with no matches has `results` 0, a `reason`, and none of the three figures. |
 | `limits` | `{ "uefa", "third", "cup" }`: the simulated limit for the largest absolute residual in each family, at full precision. Both second tiers share the `cup` limit. A family with no limit is absent. The checks show the same limits rounded. A release build needs one UEFA row for each top tier, one cup row for each second tier, and the `top`, `middle` and `bottom` thirds. It stops if a UEFA row, a third, or the cup row of a placed division is untested or exceeds its limit. |
+
+## Findings
+
+`bun run findings <findings.json>` publishes a failed run. The format is the same, with these differences:
+
+- At least one release-wide check is `"fail"`, and each forecast check must agree with the figures in `accuracy`.
+- Every division is `"not_rated"` and every pair is `"withheld"`, so the file cannot hold a strength estimate.
 
 ## Source
 

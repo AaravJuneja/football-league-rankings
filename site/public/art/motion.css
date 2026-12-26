@@ -36,6 +36,7 @@
   .cue a { font-size:22px; max-width:70vw; text-align:right }
   .cue>span:last-child { display:none }
   .film .intro h1 { font-size:19vw; margin:14px 0 20px }
+  .film .intro h1.broad:not(.long) { font-size:17vw }
 }
 @media print { .sequence { display:none } }
 

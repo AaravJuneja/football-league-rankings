@@ -143,3 +143,35 @@ for (const [name, change, message] of [
     rmSync(cwd, {recursive: true});
   }
 });
+
+const findings = () => {
+  const data = {...example(), kind: 'findings'};
+  for (const d of data.divisions) {
+    for (const key of ['figures', 'rank']) delete d[key];
+    Object.assign(d, {state: 'not_rated', reason: 'The forecasts failed a check.'});
+    for (const club of d.clubs) delete club.estimate;
+  }
+  data.pairs = data.pairs.map(({a, b}) => ({a, b, status: 'withheld'}));
+  data.checks.at(-1).status = 'fail';
+  data.accuracy.calibration.find(r => r.kind === 'third').standardized = 2.31;
+  return data;
+};
+
+test('findings report a failed check without placing a division', () => {
+  expect(() => load(findings(), 'findings')).not.toThrow();
+  expect(() => load(findings(), 'release')).toThrow('Expected release data');
+  expect(() => load({...findings(), kind: 'release'}, 'release')).toThrow('calibration-thirds: fail');
+});
+
+for (const [name, change, message] of [
+  ['every check passing', d => d.checks.at(-1).status = 'pass', 'No failed check'],
+  ['a failure its figures do not show', d => d.accuracy.calibration.find(r => r.kind === 'third').standardized = 1, 'calibration-thirds disagrees'],
+  ['a hidden failure', d => d.accuracy.calibration[0].standardized = -2.7, 'calibration-uefa disagrees'],
+  ['a benchmark loss marked as passed', d => d.accuracy.differences[0].value = .01, 'log-loss-elo disagrees'],
+  ['a placed division', d => d.divisions[0] = {...example().divisions[0], rank: {best: 1, worst: 1, of: 1}}, 'must not place'],
+  ['a club estimate', d => d.divisions[0].clubs[0].estimate = {value: .5, low: .4, high: .6}, 'estimate'],
+]) test(`findings refuse ${name}`, () => {
+  const data = findings();
+  change(data);
+  expect(() => load(data, 'findings')).toThrow(message);
+});

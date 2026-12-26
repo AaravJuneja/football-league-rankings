@@ -1,7 +1,7 @@
 ---
 import type { Export } from './export';
 interface Props { list: Export['checks'] }
-const labels = {pass: 'Passed', fail: 'Failed', review: 'Needs review'};
+const labels = {pass: 'Passed', fail: 'Failed', review: 'Unresolved'};
 ---
 {Astro.props.list.map(check => <details>
   <summary>{check.name}: {labels[check.status]}</summary>

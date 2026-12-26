@@ -50,6 +50,8 @@ If the ranges are too wide to separate most leagues, publish that finding with t
 
 Both tracks started on 26 December. The two tracks run side by side and meet at the release export. All three [known-answer simulations](EXPERIMENTS.md#known-answer-checks) passed, and passed [again](EXPERIMENTS.md#identity-amendment-26-december-2026) on the corrected club identities. If a release-wide check fails, that track stops for a revised registration, and the site track can continue with invented data. If only one division fails its own check, that division is withheld and the rest continue.
 
+**Outcome:** the model track ran on 26 December and a release-wide check [failed](EXPERIMENTS.md#result-the-release-check-failed-26-december-2026), so step 7 did not happen and no rankings are released. The site launches with that result instead: forecast scores, checks, match counts and final tables. A revised model follows as a separate registration. The steps below are kept as the record of the plan.
+
 **Model track**
 
 1. **Settle the open rules** and add them to the registration before any real-result fit:

@@ -1,6 +1,7 @@
 ---
 import Layout from '../Layout.astro';
-import { data, isExample } from '../data';
+import { data, isExample, isFindings } from '../data';
+import Findings from '../Findings.astro';
 import Ranges from '../Ranges.astro';
 
 const placed = data.divisions.filter(d => d.state === 'placed')
@@ -9,11 +10,15 @@ const withheld = data.divisions.filter(d => d.state !== 'placed');
 const rows = placed.map(d => ({id: d.id, name: d.name, rank: d.rank, estimate: d.figures.whole,
   note: `${d.country} · ${d.clubs.length} clubs`, strip: data.divisions.indexOf(d) + 1}));
 ---
-<Layout title="League strength" cover="bend">
-  <Fragment slot="intro">
+<Layout title={isFindings ? 'No order yet' : 'League strength'} cover="bend">
+  <Fragment slot="intro">{isFindings ? <>
+    <p>We tried to compare nine European leagues, counting every club from champions to last place.</p>
+    <p>Our forecasts beat Elo but failed a check we set beforehand, so we are not publishing a ranking. Here’s what went wrong.</p>
+  </> : <>
     <p>How would each league fare against the same opponents? We give every club equal weight, from champions to last place.</p>
     <p>These estimates are still being tested, and the ranges show how uncertain they are.</p>
-  </Fragment>
+  </>}</Fragment>
+  {isFindings && <Findings />}
   {placed.length > 0 && <section aria-label="League strength estimates">
     <Ranges column="Division" rows={rows} caption={`${isExample ? 'Example' : 'Europe'} · ${placed.length} of ${data.divisions.length} divisions compared`} />
     <p class="note">A win counts as one point, a draw as half and a loss as zero. The middle line marks 50%, an even contest. Open a division to see which others the results can separate.</p>
@@ -21,7 +26,7 @@ const rows = placed.map(d => ({id: d.id, name: d.name, rank: d.rank, estimate: d
       <p>Each model draw gives a possible order. We show the central 90% of positions for each division. We only call one stronger if it comes out ahead in at least 95.5% of the same draws. Overlapping ranges alone cannot settle that question. <a href="/method/">Read the method</a>.</p>
     </details>
   </section>}
-  {withheld.length > 0 && <section class="block">
+  {!isFindings && withheld.length > 0 && <section class="block">
     <h2>Outside the comparison</h2>
     {withheld.map(d => <article class="entry" id={`division-${d.id}`}>
       <h3><a class="scarf" data-strip={data.divisions.indexOf(d)+1} href={`/leagues/${d.id}/`}>{d.name}</a></h3>

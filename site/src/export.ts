@@ -70,7 +70,7 @@ const accuracy = object({
   limits: object({uefa: loss.optional(), third: loss.optional(), cup: loss.optional()}),
 });
 const schema = object({
-  version: z.literal(1), kind: z.enum(['example', 'release']), season: z.literal('2024/25'),
+  version: z.literal(1), kind: z.enum(['example', 'release', 'findings']), season: z.literal('2024/25'),
   inputsFrom: date, cutoff: date, computedOn: date,
   model: object({commit: text, inputManifest: text, draws: positive}),
   divisions: z.array(division).length(9), pairs: z.array(pair).length(36), checks, accuracy,
@@ -183,9 +183,26 @@ export function load(raw: unknown, kind: Export['kind']): Export {
   unique(data.accuracy.scores.map(s => s.group), 'forecast group');
   unique(data.accuracy.differences.map(d => d.against), 'benchmark');
   const {calibration, limits} = data.accuracy;
-  if (kind === 'release') {
+  if (kind !== 'example') {
     const expected = [...divisions.map(d => `${d.tier === 2 ? 'cup' : 'uefa'}/${d.name}`), 'third/top', 'third/middle', 'third/bottom'];
     requireValid(expected.sort().join() === calibration.map(r => `${r.kind}/${r.group}`).sort().join(), 'Incorrect calibration groups');
+  }
+  if (kind === 'findings') {
+    const status = (id: string) => data.checks.find(c => c.id === id)!.status;
+    requireValid(data.checks.some(c => c.status === 'fail'), 'No failed check: build a release');
+    requireValid(divisions.every(d => d.state === 'not_rated'), 'Findings must not place a division');
+    for (const [family, check] of [['uefa', 'calibration-uefa'], ['third', 'calibration-thirds']] as const) {
+      const limit = limits[family];
+      const within = limit !== undefined && calibration.every(r => r.kind !== family || ('standardized' in r && Math.abs(r.standardized) <= limit));
+      requireValid(within === (status(check) === 'pass'), `${check} disagrees with its figures`);
+    }
+    for (const [against, check] of [['Elo', 'log-loss-elo'], ['Base rates', 'log-loss-base-rates']]) {
+      const value = data.accuracy.differences.find(d => d.against === against)?.value;
+      requireValid(value !== undefined && (value < 0 || (value === 0 && against === 'Elo')) === (status(check) === 'pass'),
+        `${check} disagrees with its figures`);
+    }
+  }
+  if (kind === 'release') {
     for (const row of calibration) {
       if (row.kind === 'cup' && !placed.some(d => d.name === row.group)) continue;
       const limit = limits[row.kind];

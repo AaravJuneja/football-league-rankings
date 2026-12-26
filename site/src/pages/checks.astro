@@ -1,7 +1,7 @@
 ---
 import Layout from '../Layout.astro';
 import Checks from '../Checks.astro';
-import { data, isExample } from '../data';
+import { data, isExample, isFindings } from '../data';
 import { share } from '../format';
 const labels = {uefa: 'UEFA', cup: 'Domestic cups', third: 'League thirds'};
 const {seasons, scores, differences, calibration} = data.accuracy;
@@ -14,6 +14,7 @@ const deviation = 'Difference in standard deviations';
   <Fragment slot="intro">
     <p>How well could the model predict matches before seeing the results?</p>
     <p>We test three seasons, from {seasons[0]} to {seasons.at(-1)}, against Elo ratings and the usual frequencies of wins, draws and losses.</p>
+    {isFindings && <p><strong>The model beat both, but failed a check on clubs in different parts of the table.</strong> That was enough to stop the rankings.</p>}
   </Fragment>
   <section class="block first">
     <h2>How accurate were the forecasts?</h2>
@@ -22,7 +23,7 @@ const deviation = 'Difference in standard deviations';
       <thead><tr><th scope="col">Group</th>{scoreLabels.map(label => <th scope="col">{label}</th>)}</tr></thead>
       <tbody>{scores.map(s => <tr>
         <th scope="row">{s.group}{s.note && <small>{s.note}</small>}</th>
-        {[s.matches,s.model.toFixed(4),s.elo.toFixed(4),s.baseRates.toFixed(4)].map((v,i) => <td><span class="mobile" aria-hidden="true">{scoreLabels[i]}</span>{v}</td>)}
+        {[s.matches.toLocaleString('en-GB'),s.model.toFixed(4),s.elo.toFixed(4),s.baseRates.toFixed(4)].map((v,i) => <td><span class="mobile" aria-hidden="true">{scoreLabels[i]}</span>{v}</td>)}
       </tr>)}</tbody>
     </table>
     <p>Across divisions, a negative difference favours our model. We estimate the uncertainty twice, drawing individual matches and then drawing groups of matches between the same divisions in the same season.</p>
@@ -40,7 +41,7 @@ const deviation = 'Difference in standard deviations';
     <table class="forecasts"><caption>{prefix}Forecast checks from {seasons[0]} to {seasons.at(-1)}</caption>
       <thead><tr><th scope="col">Group</th><th scope="col">Results</th><th scope="col">Observed share</th><th scope="col">Expected share</th><th scope="col">{deviation}</th></tr></thead>
       <tbody>{calibration.map(row => <tr>
-        <th scope="row">{labels[row.kind]}: {row.group}</th><td><span class="mobile" aria-hidden="true">Results</span>{row.results}</td>
+        <th scope="row">{labels[row.kind]}: {row.group}</th><td><span class="mobile" aria-hidden="true">Results</span>{row.results.toLocaleString('en-GB')}</td>
         {'observed' in row ? <>
           <td><span class="mobile" aria-hidden="true">Observed share</span>{share(row.observed)}</td>
           <td><span class="mobile" aria-hidden="true">Expected share</span>{share(row.expected)}</td>
@@ -49,5 +50,7 @@ const deviation = 'Difference in standard deviations';
       </tr>)}</tbody>
     </table>
   </section>
-  <section class="block"><h2>Publication checks</h2><Checks list={data.checks} /></section>
+  <section class="block"><h2>Publication checks</h2>
+    {isFindings && <p>We set these limits before scoring the forecasts. One failure stops every ranking.</p>}
+    <Checks list={data.checks} /></section>
 </Layout>

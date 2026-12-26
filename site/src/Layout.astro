@@ -1,5 +1,5 @@
 ---
-import { data, isExample } from './data';
+import { data, isExample, isFindings } from './data';
 import { posters, number, type Cover } from './posters';
 import './site.css';
 
@@ -12,7 +12,7 @@ const path = Astro.url.pathname;
 const missing = path === '/404.html' || path === '/404/' || path === '/404';
 const film = !full && !missing;
 const words = title.split(' ');
-const jump = cover === 'bend' ? 'Compare leagues' : title;
+const jump = cover === 'bend' ? (isFindings ? 'See what we found' : 'Compare leagues') : title;
 const next = {bend:1, fold:0, runs:2, arch:3, ultra:4, loop:0}[cover];
 const [nextUrl, nextTitle] = links[next]!;
 const league = strip ? data.divisions[strip - 1] : undefined;
@@ -65,7 +65,7 @@ const league = strip ? data.divisions[strip - 1] : undefined;
         </figure>}
         <div class="intro">
           {!full && <div class="season">{data.season} <span>{isExample ? 'Fictional example' : 'Experimental'}</span></div>}
-          <h1 class:list={{long: title.length > 26}}>{film ? words.map((word,i) => <>{i > 0 && ' '}<span>{word}</span></>) : `${full ? `${number(cover)}. ` : ''}${title}`}</h1>
+          <h1 class:list={{long: title.length > 26, broad: words.some(word => word.length > 11)}}>{film ? words.map((word,i) => <>{i > 0 && ' '}<span>{word}</span></>) : `${full ? `${number(cover)}. ` : ''}${title}`}</h1>
           <slot name="intro" />
         </div>
       </div>

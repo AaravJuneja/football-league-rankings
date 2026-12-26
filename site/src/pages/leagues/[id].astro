@@ -2,7 +2,7 @@
 import Layout from '../../Layout.astro';
 import Checks from '../../Checks.astro';
 import Ranges from '../../Ranges.astro';
-import { data, isExample } from '../../data';
+import { data, isExample, isFindings } from '../../data';
 import type { Division } from '../../export';
 import { position, date, share, points } from '../../format';
 
@@ -59,7 +59,7 @@ const short = ['P','W','D','L','GF','GA','Adj'];
       </details>;
     })}
   </section>}
-  <section class="block" id="evidence">
+  <section class:list={['block', {first: d.state === 'not_rated'}]} id="evidence">
     <h2>Match evidence</h2>
     <p>We used {e.domestic.used} of {e.domestic.expected} regular season matches in {data.season}. {e.domestic.notes.join(' ')}</p>
     <p>From {e.window.from} to {e.window.to}, {e.direct.matches ? <>
@@ -72,6 +72,7 @@ const short = ['P','W','D','L','GF','GA','Adj'];
     </table>}
     {e.largest && <p>Most matches against other divisions: {e.largest.clubs.join(', ')} ({e.largest.matches} of {e.direct.matches}, {share(e.largest.share)}{e.largest.clubs.length > 1 && ' each'}).</p>}
     <p>UEFA matches against clubs outside the nine divisions: {e.outside}.</p>
+    {isFindings && <p>These checks ask whether the matches can support a shared comparison. Passing them does not override the <a href="/checks/">failed forecast check</a>.</p>}
     <Checks list={d.checks} />
   </section>
   <section class="block" id="final">

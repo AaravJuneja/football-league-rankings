@@ -122,6 +122,9 @@ tbody tr:hover,tbody tr:focus-within { background:#efedff }
 .key span { font-size:15px; display:flex; gap:10px; align-items:center }
 .key i { display:grid; place-items:center; width:46px; height:4px; background:var(--blue) }
 .key i:before { content:''; background:var(--orange); width:10px; height:10px; margin-top:-5px; border:2px solid var(--ink); border-radius:50% }
+.key i.forecast { background:none; width:14px }
+.key .forecast:before,.track .forecast { background:var(--sheet); fill:var(--sheet) }
+.leagues th[scope=row] { overflow-wrap:normal; width:50% }
 .compare { table-layout:fixed }
 .compare th:first-child { width:26% }
 .compare thead th:nth-child(2) { width:14% }
