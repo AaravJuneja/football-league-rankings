@@ -13,8 +13,8 @@ const missing = path === '/404.html' || path === '/404/' || path === '/404';
 const film = !full && !missing;
 const words = title.split(' ');
 const jump = cover === 'bend' ? (isFindings ? 'See what we found' : 'Compare leagues') : title;
-const next = {bend:1, fold:0, runs:2, arch:3, ultra:4, loop:0}[cover];
-const [nextUrl, nextTitle] = links[next]!;
+const next: Partial<Record<Cover, number>> = {bend:1, runs:2, arch:3, ultra:4};
+const [nextUrl, nextTitle] = links[next[cover] ?? 0]!;
 const league = strip ? data.divisions[strip - 1] : undefined;
 ---
 <!doctype html>

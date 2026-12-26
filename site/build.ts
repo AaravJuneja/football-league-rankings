@@ -25,7 +25,7 @@ try {
     ...data.divisions.map(d => `leagues/${d.id}/index.html`)]);
   for (const path of readdirSync('dist', {recursive: true, encoding: 'utf8'})) {
     if (/^(?:_astro|fonts|data|method|checks|art|(?:posters|leagues)(?:\/[\w-]+)?)$/.test(path)) continue;
-    if (!required.delete(path) && !/^_astro\/[\w.-]+\.[\w-]+\.(woff2|css)$/.test(path) && !/^(?:fonts\/[\w-]+\.txt|art\/scarf-[\w-]+\.webp)$/.test(path)) {
+    if (!required.delete(path) && !/^_astro\/[\w.-]+\.[\w-]+\.(woff2|css)$/.test(path) && !/^(?:fonts\/[\w-]+\.txt|art\/(?:scarf-[\w-]+|knit\d)\.webp)$/.test(path)) {
       throw new Error(`Unexpected public file: ${path}`);
     }
     if (path.endsWith('.html') && /<script\b|<style\b|\sstyle=/i.test(readFileSync(`dist/${path}`, 'utf8'))) {

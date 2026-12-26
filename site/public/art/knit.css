@@ -1,0 +1,17 @@
+.poster {
+.scene{background:#241332;--dust:.14;grid-template:100% / 100%}section{width:max(100cqw,153cqh);rotate:-12deg;transition:rotate 1.3s cubic-bezier(.69,-.17,.22,1.16)}
+.wool{width:143%;left:-21.5%;top:calc(50% + (var(--i) - 3)*18cqw);transform:translateY(-50%);rotate:var(--tilt);filter:drop-shadow(0 1.5cqw 1.5cqw #10031bb3);transition:rotate 1.36s var(--wait),translate 1.28s var(--wait);z-index:1}
+.wool:nth-child(3),.wool:nth-child(5){z-index:2}.wool:nth-child(4){z-index:3;width:min(130cqw,113%);left:50%;translate:-50% 0;rotate:0deg}:checked+.scene .wool:nth-child(4){translate:-50% 0}
+.wool div{display:flex;flex-direction:row;width:100%;transition:transform 1.14s var(--wait) cubic-bezier(.66,-.1,.19,1.09)}.wool:nth-child(odd) div{flex-direction:row-reverse}
+img{width:100%;flex:none}.wool div:after{content:'';position:absolute;inset:0 -100%;background:linear-gradient(175deg,#fff5,transparent 22% 90%,#19021244),linear-gradient(90deg,#0004,transparent 32% 52%,#0003,transparent 66%);mix-blend-mode:overlay}
+:checked+.scene section{rotate:10deg}:checked+.scene .wool{rotate:calc(-1*var(--tilt));translate:0 calc((var(--i) - 3)*-1.8cqw)}:checked+.scene .wool div{transform:translateX(calc(100% * var(--dir)))}
+@container artwork (max-aspect-ratio:1/1){section{width:max(140cqw,71cqh);rotate:-29deg}.wool{width:162%;left:-31%;top:calc(50% + (var(--i) - 3)*20.5cqw)}.wool:nth-child(4){width:min(135cqw,93%);left:50%;translate:-50% 0}.wool:nth-child(4) div:before{content:'';position:absolute;inset:0 -100%;background:url(knit0.webp) center/33.3333% 100%;z-index:-1}:checked+.scene section{rotate:27deg}:checked+.scene .wool:nth-child(4){translate:-50% 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[data-part="0"]{--i:0;--tilt:4deg;--dir:1;--wait:0.255s}
+[data-part="1"]{--i:1;--tilt:-8deg;--dir:-1;--wait:0.17s}
+[data-part="2"]{--i:2;--tilt:3deg;--dir:1;--wait:0.085s}
+[data-part="3"]{--i:3;--tilt:-1deg;--dir:-1;--wait:0s}
+[data-part="4"]{--i:4;--tilt:-6deg;--dir:1;--wait:0.085s}
+[data-part="5"]{--i:5;--tilt:8deg;--dir:-1;--wait:0.17s}
+[data-part="6"]{--i:6;--tilt:-3deg;--dir:1;--wait:0.255s}
+}

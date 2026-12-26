@@ -1,0 +1,25 @@
+.poster {
+.scene{background:#170721;--dust:.15;transition:background-color .5s .56s}
+.tube,.result{position:absolute;width:100%;height:100%}
+.tube{fill:#ff5520;transition:scale 1.46s cubic-bezier(.65,0,.26,1),opacity .36s .28s}
+use{transform-origin:50% 50%;scale:var(--depth);opacity:var(--shade);transition:fill .69s calc(var(--i)*44ms)}
+.shot{position:absolute;width:min(6cqw,10cqh);transition:scale 1.18s cubic-bezier(.39,-.09,.36,1.36),rotate 1.43s ease-out,translate 1.31s}
+img{width:100%;filter:sepia(.5) contrast(1.22)}
+.result{fill:#faff64;scale:.01;opacity:0;transition:scale 1.03s cubic-bezier(.73,-.1,.33,1.04),opacity .39s .21s;rotate:5deg}
+.net{position:absolute;inset:-40%;background:linear-gradient(#fbffd6 1.5px,transparent 1.8px),linear-gradient(90deg,#fbffd6 1.5px,transparent 1.8px);background-size:5.8cqmin 5.8cqmin;opacity:0;transform:perspective(82cqh) rotateX(37deg) rotateZ(22deg) scale(.3);transition:transform 1.14s,opacity .45s}
+:checked+.scene{background:#1736df}:checked+.scene use{fill:#f9ff78}
+:checked+.scene .tube{scale:23;opacity:0;transition:scale 1.43s cubic-bezier(.67,.01,.38,1),opacity .32s .8s}
+:checked+.scene .result{opacity:1;scale:1;transition:scale .86s .71s cubic-bezier(.35,.12,.22,1.38),opacity .28s .74s}
+:checked+.scene .net{opacity:.47;transform:perspective(82cqh) rotateX(-14deg) rotateZ(-19deg) scale(1.26);transition-delay:.67s}
+:checked+.scene .shot{scale:3.5;rotate:758deg;translate:25% 206%}
+@container artwork (max-aspect-ratio:1/1){.shot{width:9cqw}:checked+.scene .shot{translate:0 400%}.result{rotate:-5deg}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+[data-part="0"]{--i:0;--depth:1;--shade:1}
+[data-part="1"]{--i:1;--depth:0.605;--shade:0.881}
+[data-part="2"]{--i:2;--depth:0.366025;--shade:0.762}
+[data-part="3"]{--i:3;--depth:0.221445125;--shade:0.643}
+[data-part="4"]{--i:4;--depth:0.133974300625;--shade:0.524}
+[data-part="5"]{--i:5;--depth:0.08105445187812499;--shade:0.405}
+[data-part="6"]{--i:6;--depth:0.04903794338626562;--shade:0.28600000000000003}
+[data-part="7"]{--i:7;--depth:0.0296679557486907;--shade:0.16700000000000004}
+}
