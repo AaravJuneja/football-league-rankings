@@ -72,6 +72,10 @@
     .block h2,.prose h2 {
       animation:unroll ease-out both; animation-timeline:view(); animation-range:entry 0% cover 16%;
     }
+    /* Scarves come in from the left, clear of the figures beside them. */
+    .leagues th[scope=row] { view-timeline:--scarf }
+    .leagues a:not(:focus-visible) img { --lean:-5deg; animation:pull ease-out both; animation-timeline:--scarf; animation-range:entry 0% cover 30% }
+    .leagues tr:nth-child(even) img { --lean:4deg }
     .next { view-timeline:--fulltime }
     .next img,.next>span { animation:receive ease-out both; animation-timeline:--fulltime; animation-range:entry 0% entry 97% }
     .next>span { animation-name:next-page }
@@ -189,3 +193,4 @@
 @keyframes spin-out { 58% { transform:rotate(180deg) scale(1.4) } to { transform:rotate(330deg) scale(0) } }
 @keyframes tunnel { to { transform:scale(5) rotate(15deg); opacity:0 } }
 @keyframes vanish { to { opacity:0 } }
+@keyframes pull { from { transform:translateX(-38%) rotate(var(--lean)) } }

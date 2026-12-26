@@ -23,10 +23,12 @@ const worst = Math.max(...calibration.flatMap(r => r.kind === 'third' && 'standa
   <h2>The nine leagues</h2>
   <p>This list is alphabetical. Open a league for its final table and the matches that link it to the others.</p>
   <table class="leagues"><caption>{data.season}</caption>
-    <thead><tr><th scope="col">League</th><th scope="col">Clubs</th><th scope="col">Links to other divisions</th></tr></thead>
-    <tbody>{data.divisions.map((d, i) => <tr id={`division-${d.id}`}>
-      <th scope="row"><a class="scarf" data-strip={i + 1} href={`/leagues/${d.id}/`}>{d.name}</a><small>{d.country}</small></th>
-      <td>{d.clubs.length}</td><td>{d.evidence.direct.matches}</td>
+    <thead><tr><th scope="col">League</th><th scope="col">Country</th><th scope="col">Clubs</th><th scope="col">Links to other divisions</th></tr></thead>
+    <tbody>{data.divisions.map(d => <tr id={`division-${d.id}`}>
+      <th scope="row"><a href={`/leagues/${d.id}/`}><img src={`/art/scarf-${d.id}.webp`} alt={d.name} loading="lazy" width="1550" height="230" /></a></th>
+      <td>{d.country}</td>
+      <td><strong>{d.clubs.length}</strong><span class="mobile" aria-hidden="true"> clubs</span></td>
+      <td><strong>{d.evidence.direct.matches}</strong><span class="mobile" aria-hidden="true"> links</span></td>
     </tr>)}</tbody>
   </table>
   <p class="note">Links are matches in UEFA competitions and domestic cups against clubs from the other eight divisions, {data.divisions[0].evidence.window.from} to {data.divisions[0].evidence.window.to}.</p>

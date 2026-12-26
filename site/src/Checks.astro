@@ -4,7 +4,7 @@ interface Props { list: Export['checks'] }
 const labels = {pass: 'Passed', fail: 'Failed', review: 'Unresolved'};
 ---
 {Astro.props.list.map(check => <details>
-  <summary>{check.name}: {labels[check.status]}</summary>
+  <summary>{check.name}<span class="verdict" data-status={check.status}>{labels[check.status]}</span></summary>
   <p>{check.summary}</p>
   {check.values.length > 0 && <ul>{check.values.map(v => <li>{v.label}: {v.value}{v.limit && ` (limit: ${v.limit})`}</li>)}</ul>}
 </details>)}
