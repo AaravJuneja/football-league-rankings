@@ -13,7 +13,7 @@ const rows = placed.map(d => ({id: d.id, name: d.name, rank: d.rank, estimate: d
 <Layout title={isFindings ? 'No order yet' : 'League strength'} cover="bend">
   <Fragment slot="intro">{isFindings ? <>
     <p>We tried to compare nine European leagues, counting every club from champions to last place.</p>
-    <p>Our forecasts beat Elo but failed a check we set beforehand, so we are not publishing a ranking. Here’s what went wrong.</p>
+    <p>Our forecasts beat Elo ratings on matches between divisions, but failed another check we set beforehand. So we are not publishing a ranking.</p>
   </> : <>
     <p>How would each league fare against the same opponents? We give every club equal weight, from champions to last place.</p>
     <p>These estimates are still being tested, and the ranges show how uncertain they are.</p>

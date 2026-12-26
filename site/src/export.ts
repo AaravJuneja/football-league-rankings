@@ -84,6 +84,8 @@ export type Rated = Exclude<Division, {state: 'not_rated'}>;
 export type Placed = Extract<Division, {state: 'placed'}>;
 export type Estimate = z.infer<typeof absolute>;
 
+export const crossDivision = 'All cross-division matches';
+
 function requireValid(ok: unknown, message: string): asserts ok {
   if (!ok) throw new Error(message);
 }
@@ -137,12 +139,63 @@ function validateEvidence(d: Division, data: Export) {
     Math.abs(largest.share - largest.matches / direct.matches) < 1e-10, fail);
 }
 
+const checkNames: Record<string, string> = {
+  'known-answers': 'Known-answer simulations', 'log-loss-elo': 'Log loss versus Elo', 'log-loss-base-rates': 'Log loss versus base rates',
+  'calibration-uefa': 'UEFA calibration', 'calibration-thirds': 'League thirds calibration',
+  'starting-strength': 'Starting strength', 'direct-links': 'Direct links', 'link-removal': 'Link removal', 'calibration-cup': 'Cup calibration',
+};
+
+// A failed run may only show the statuses and figures that its own accuracy results produce.
+function validateFindings({checks, divisions, accuracy: {scores, differences, calibration, limits}}: Export) {
+  requireValid(divisions.every(d => d.state === 'not_rated'), 'Findings must not place a division');
+  for (const c of [...checks, ...divisions.flatMap(d => d.checks)]) {
+    requireValid(c.name === checkNames[c.id], `${c.id} has the wrong name`);
+  }
+  function agrees(list: Export['checks'], id: string, passed: boolean, value: string, limit: string) {
+    const check = list.find(c => c.id === id)!;
+    requireValid(check.status === (passed ? 'pass' : 'fail') && check.values.length === 1 &&
+      check.values[0].value === value && check.values[0].limit === limit, `${id} disagrees with its figures`);
+  }
+  const score = (group: string) => {
+    const row = scores.find(s => s.group === group);
+    requireValid(row, `Missing ${group}`);
+    return row;
+  };
+  const cross = score(crossDivision), uefa = score('UEFA matches'), cup = score('Domestic cup matches');
+  requireValid(cross.matches === uefa.matches + cup.matches, 'Cross-division matches do not add up');
+  for (const key of ['model', 'elo', 'baseRates'] as const) {
+    requireValid(Math.abs(cross[key] - (uefa[key] * uefa.matches + cup[key] * cup.matches) / cross.matches) < 1e-12,
+      `Cross-division ${key} score does not add up`);
+  }
+  for (const [against, key, id, limit] of [['Elo', 'elo', 'log-loss-elo', 'At most 0'],
+    ['Base rates', 'baseRates', 'log-loss-base-rates', 'Below 0']] as const) {
+    const value = differences.find(d => d.against === against)?.value;
+    requireValid(value !== undefined && Math.abs(value - (cross.model - cross[key])) < 1e-12, `${against} difference disagrees with the scores`);
+    agrees(checks, id, value < 0 || (value === 0 && key === 'elo'), value.toFixed(6), limit);
+  }
+  for (const [kind, id] of [['uefa', 'calibration-uefa'], ['third', 'calibration-thirds']] as const) {
+    const limit = limits[kind];
+    const worst = Math.max(...calibration.filter(r => r.kind === kind).map(r => 'standardized' in r ? Math.abs(r.standardized) : Infinity));
+    requireValid(limit !== undefined && isFinite(worst), `${id} is untested`);
+    agrees(checks, id, worst <= limit, worst.toFixed(4), `At most ${limit.toFixed(4)}`);
+  }
+  for (const d of divisions.filter(d => d.tier === 2)) {
+    const row = calibration.find(r => r.kind === 'cup' && r.group === d.name);
+    requireValid(row && 'standardized' in row && limits.cup !== undefined, `${d.id} cup check is untested`);
+    agrees(d.checks, 'calibration-cup', Math.abs(row.standardized) <= limits.cup, row.standardized.toFixed(4),
+      `Absolute value at most ${limits.cup.toFixed(4)}`);
+  }
+  requireValid(checks.find(c => c.id === 'known-answers')!.status === 'pass', 'known-answers did not pass');
+  requireValid(checks.some(c => c.status === 'fail'), 'No failed check: build a release');
+}
+
 export function load(raw: unknown, kind: Export['kind']): Export {
   const data = schema.parse(raw);
   requireValid(data.kind === kind, `Expected ${kind} data, received ${data.kind}`);
   requireValid(data.inputsFrom <= data.cutoff && data.cutoff <= data.computedOn, 'Invalid date order');
   function validateChecks(list: Export['checks'], scope: string, required: string[], mustPass: boolean) {
     unique(list.map(c => c.id), `${scope} check`);
+    for (const {id} of list) requireValid(required.includes(id), `Unexpected ${scope} check ${id}`);
     for (const id of required) requireValid(list.some(c => c.id === id), `Missing ${scope} check ${id}`);
     if (mustPass && kind === 'release') for (const c of list) {
       requireValid(c.status === 'pass', `${scope} check ${c.id}: ${c.status}`);
@@ -187,21 +240,7 @@ export function load(raw: unknown, kind: Export['kind']): Export {
     const expected = [...divisions.map(d => `${d.tier === 2 ? 'cup' : 'uefa'}/${d.name}`), 'third/top', 'third/middle', 'third/bottom'];
     requireValid(expected.sort().join() === calibration.map(r => `${r.kind}/${r.group}`).sort().join(), 'Incorrect calibration groups');
   }
-  if (kind === 'findings') {
-    const status = (id: string) => data.checks.find(c => c.id === id)!.status;
-    requireValid(data.checks.some(c => c.status === 'fail'), 'No failed check: build a release');
-    requireValid(divisions.every(d => d.state === 'not_rated'), 'Findings must not place a division');
-    for (const [family, check] of [['uefa', 'calibration-uefa'], ['third', 'calibration-thirds']] as const) {
-      const limit = limits[family];
-      const within = limit !== undefined && calibration.every(r => r.kind !== family || ('standardized' in r && Math.abs(r.standardized) <= limit));
-      requireValid(within === (status(check) === 'pass'), `${check} disagrees with its figures`);
-    }
-    for (const [against, check] of [['Elo', 'log-loss-elo'], ['Base rates', 'log-loss-base-rates']]) {
-      const value = data.accuracy.differences.find(d => d.against === against)?.value;
-      requireValid(value !== undefined && (value < 0 || (value === 0 && against === 'Elo')) === (status(check) === 'pass'),
-        `${check} disagrees with its figures`);
-    }
-  }
+  if (kind === 'findings') validateFindings(data);
   if (kind === 'release') {
     for (const row of calibration) {
       if (row.kind === 'cup' && !placed.some(d => d.name === row.group)) continue;

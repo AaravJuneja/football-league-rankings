@@ -302,11 +302,11 @@
     "Bundesliga": "https://www.dfl.de/de/ueber-uns/statuten/",
     "Championship": "https://www.efl.com/documents/efl-handbook.pdf",
     "Eredivisie": "https://www.knvb.nl/downloads/bestand/28805/reglementenbetaaldvoetbalseizoen2425",
-    "La Liga": "https://rfef.es/sites/default/files/2024-07/2425NRBC_PRIMERA_SEGUNDA_DIV_MASC2425.pdf",
+    "La Liga": "https://web.archive.org/web/20240918042624/https://rfef.es/sites/default/files/2024-07/2425NRBC_PRIMERA_SEGUNDA_DIV_MASC2425.pdf",
     "Ligue 1": "https://ligue1.com/fr/articles/l1_article_2160-classement-comment-departager-les-equipes-a-egalite-l1",
     "Premier League": "https://resources.premierleague.pulselive.com/premierleague/document/2025/07/24/99839920-d274-42aa-a2ac-e5612b4f6c61/PL_Handbook_25-26_Digital_24.07.pdf",
     "Primeira Liga": "https://www.ligaportugal.pt/backoffice/assets/rc_b78abbb4ce.pdf",
-    "Segunda": "https://rfef.es/sites/default/files/2024-07/2425NRBC_PRIMERA_SEGUNDA_DIV_MASC2425.pdf",
+    "Segunda": "https://web.archive.org/web/20240918042624/https://rfef.es/sites/default/files/2024-07/2425NRBC_PRIMERA_SEGUNDA_DIV_MASC2425.pdf",
     "Serie A": "https://www.figc.it/media/233508/214-deroga-art-51-noif-determinazione-classifica-campionato-serie-a-ss-2024-2025.pdf"
   },
   "sources": [
@@ -422,7 +422,7 @@
     ],
     [
       "Benfica",
-      "https://www.slbenfica.pt/en-us/agora/noticias/2021/01/03/direto-futebol-jogo-santa-clara-benfica-12-jornada",
+      "https://www.slbenfica.pt/pt-pt/agora/noticias/2021/01/04/direto-futebol-reatamento-jogo-santa-clara-benfica-12-jornada-liga-nos",
       "SL Benfica.",
       "Checked the completion date of an interrupted Primeira Liga match."
     ],

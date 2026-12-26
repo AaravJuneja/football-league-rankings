@@ -1,17 +1,18 @@
 ---
 import { data } from './data';
+import { crossDivision } from './export';
 import Thirds from './Thirds.astro';
 const {scores, limits, calibration} = data.accuracy;
-const cross = scores[0];
+const cross = scores.find(s => s.group === crossDivision)!;
 const failed = data.checks.filter(c => c.status === 'fail').length;
 const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five'];
 const worst = Math.max(...calibration.flatMap(r => r.kind === 'third' && 'standardized' in r ? [Math.abs(r.standardized)] : []));
 ---
 <section class="block first">
   <h2>What stopped us</h2>
-  <p>Each July, we split every league into thirds by estimated strength and forecast the season. A win counts as one point, a draw as half and a loss as zero. The top third earned more than the model expected, and the middle third earned less.</p>
+  <p>We went back to each July and forecast the season ahead using only earlier results. We also split every league into thirds by estimated strength at that point, not by final position. The top third went on to earn more than the model expected, and the middle third earned less.</p>
   <Thirds />
-  <p class="note">Gaps are in percentage points. They look small, but across thousands of matches the largest was {worst.toFixed(2)} standard deviations from the forecast. Our limit was {limits.third!.toFixed(2)}.</p>
+  <p class="note">A win counts as one point, a draw as half and a loss as zero. Each match gives one result per club. Gaps are in percentage points. They look small, but across thousands of matches the largest was {worst.toFixed(2)} standard deviations from the forecast. Our limit was {limits.third!.toFixed(2)}.</p>
 </section>
 <section class="block">
   <h2>What held up</h2>

@@ -24,8 +24,9 @@ import { data, isFindings } from '../data';
     <p>We test what happens when we remove important links or change the starting assumptions. A division can have enough evidence for a domestic profile while its place among other leagues remains uncertain.</p>
     {isFindings ? <>
     <h2>Decide what to publish</h2>
-    <p>Before scoring any forecast, we wrote down five checks. The model had to recover known strengths in simulations, forecast at least as well as Elo, beat simple base rates and avoid favouring any country or part of the table.</p>
-    <p>It failed the last part. Clubs in the top third of their leagues did better than forecast, and clubs in the middle did worse. We don’t know why yet, so we are keeping this run’s league estimates private.</p>
+    <p>Before scoring any forecast, we wrote down five checks. The model had to recover known strengths in simulations, score at least as well as Elo and better than simple base rates on matches between divisions, and pass two comparisons of forecast and actual points shares.</p>
+    <p>One comparison looked at each top division’s clubs in UEFA matches. The other looked at league matches, with clubs split into thirds by their estimated strength each July.</p>
+    <p>It failed the second comparison. Clubs in the top third did better than forecast, and clubs in the middle did worse. We don’t know why yet, so we are keeping this run’s league estimates private.</p>
     <p>Changing the limit now would make the check meaningless. A new model will need new simulations and its own checks. We will also have to say that we have already seen these seasons.</p>
     </> : <>
     <h2>Read the range</h2>

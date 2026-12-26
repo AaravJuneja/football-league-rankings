@@ -3,8 +3,10 @@ import Layout from '../Layout.astro';
 import Checks from '../Checks.astro';
 import { data, isExample, isFindings } from '../data';
 import { share } from '../format';
+import { crossDivision } from '../export';
 const labels = {uefa: 'UEFA', cup: 'Domestic cups', third: 'League thirds'};
 const {seasons, scores, differences, calibration} = data.accuracy;
+const cross = scores.find(s => s.group === crossDivision);
 const prefix = isExample ? 'Example: ' : '';
 const scoreLabels = ['Matches','Model','Elo','Base rates'];
 const intervalLabels = ['By match','By pair and season'];
@@ -12,9 +14,9 @@ const deviation = 'Difference in standard deviations';
 ---
 <Layout title="Forecast checks" cover="arch">
   <Fragment slot="intro">
-    <p>How well could the model predict matches before seeing the results?</p>
+    <p>How well could the model predict matches using only earlier results?</p>
     <p>We test three seasons, from {seasons[0]} to {seasons.at(-1)}, against Elo ratings and the usual frequencies of wins, draws and losses.</p>
-    {isFindings && <p><strong>The model beat both, but failed a check on clubs in different parts of the table.</strong> That was enough to stop the rankings.</p>}
+    {isFindings && <p><strong>The model had a lower error score than both on {cross!.matches} matches between divisions. It failed the check on preseason thirds,</strong> which was enough to stop the rankings.</p>}
   </Fragment>
   <section class="block first">
     <h2>How accurate were the forecasts?</h2>
@@ -37,7 +39,7 @@ const deviation = 'Difference in standard deviations';
   </section>
   <section class="block">
     <h2>Who did better than expected?</h2>
-    <p>We compare the points share each group earned with the share the model expected. A positive difference means the group did better than expected.</p>
+    <p>We compare the points share each group earned with the share the model expected. A positive difference means the group did better than expected. League thirds come from each July’s estimated strengths, not the final table. Each match gives one result per club.</p>
     <table class="forecasts"><caption>{prefix}Forecast checks from {seasons[0]} to {seasons.at(-1)}</caption>
       <thead><tr><th scope="col">Group</th><th scope="col">Results</th><th scope="col">Observed share</th><th scope="col">Expected share</th><th scope="col">{deviation}</th></tr></thead>
       <tbody>{calibration.map(row => <tr>

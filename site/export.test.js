@@ -146,14 +146,29 @@ for (const [name, change, message] of [
 
 const findings = () => {
   const data = {...example(), kind: 'findings'};
+  const names = {'known-answers': 'Known-answer simulations', 'log-loss-elo': 'Log loss versus Elo', 'log-loss-base-rates': 'Log loss versus base rates',
+    'calibration-uefa': 'UEFA calibration', 'calibration-thirds': 'League thirds calibration', 'starting-strength': 'Starting strength',
+    'direct-links': 'Direct links', 'link-removal': 'Link removal', 'calibration-cup': 'Cup calibration'};
   for (const d of data.divisions) {
     for (const key of ['figures', 'rank']) delete d[key];
     Object.assign(d, {state: 'not_rated', reason: 'The forecasts failed a check.'});
     for (const club of d.clubs) delete club.estimate;
   }
   data.pairs = data.pairs.map(({a, b}) => ({a, b, status: 'withheld'}));
-  data.checks.at(-1).status = 'fail';
-  data.accuracy.calibration.find(r => r.kind === 'third').standardized = 2.31;
+  const {calibration, differences} = data.accuracy;
+  for (const [i, value] of [.98 - .99, .98 - 1.04].entries()) differences[i].value = value;
+  calibration.find(r => r.group === 'top').standardized = 2.31;
+  delete calibration.at(-1).reason;
+  calibration.at(-1).standardized = .1;
+  const show = (check, status, value, limit) => Object.assign(check, {status, values: [{label: 'Result', value, limit}]});
+  const [, elo, base, uefa, thirds] = data.checks;
+  show(elo, 'pass', '-0.010000', 'At most 0');
+  show(base, 'pass', '-0.060000', 'Below 0');
+  show(uefa, 'pass', '0.8300', 'At most 2.6000');
+  show(thirds, 'fail', '2.3100', 'At most 2.3000');
+  show(data.divisions[7].checks.at(-1), 'pass', '-0.2400', 'Absolute value at most 2.2000');
+  show(data.divisions[8].checks.at(-1), 'pass', '0.1000', 'Absolute value at most 2.2000');
+  for (const c of [...data.checks, ...data.divisions.flatMap(d => d.checks)]) c.name = names[c.id];
   return data;
 };
 
@@ -163,15 +178,31 @@ test('findings report a failed check without placing a division', () => {
   expect(() => load({...findings(), kind: 'release'}, 'release')).toThrow('calibration-thirds: fail');
 });
 
+const third = d => d.accuracy.calibration.find(r => r.group === 'top');
 for (const [name, change, message] of [
-  ['every check passing', d => d.checks.at(-1).status = 'pass', 'No failed check'],
-  ['a failure its figures do not show', d => d.accuracy.calibration.find(r => r.kind === 'third').standardized = 1, 'calibration-thirds disagrees'],
+  ['every check passing', d => {third(d).standardized = 1; Object.assign(d.checks[4], {status: 'pass', values: [{label: 'Result', value: '1.0000', limit: 'At most 2.3000'}]});}, 'No failed check'],
+  ['a failure its figures do not show', d => third(d).standardized = 1, 'calibration-thirds disagrees'],
   ['a hidden failure', d => d.accuracy.calibration[0].standardized = -2.7, 'calibration-uefa disagrees'],
-  ['a benchmark loss marked as passed', d => d.accuracy.differences[0].value = .01, 'log-loss-elo disagrees'],
+  ['a failure marked as under review', d => d.checks[4].status = 'review', 'calibration-thirds disagrees'],
+  ['an unregistered check', d => d.checks.push({...d.checks[4], id: 'other'}), 'Unexpected Release check other'],
+  ['an unregistered division check', d => d.divisions[0].checks.push({...d.checks[4], id: 'other'}), 'Unexpected aster check other'],
+  ['a renamed failure', d => d.checks[4].name = 'UEFA calibration', 'calibration-thirds has the wrong name'],
+  ['swapped figures', d => [d.checks[3].values, d.checks[4].values] = [d.checks[4].values, d.checks[3].values], 'disagrees'],
+  ['a passing cup check marked as failed', d => d.divisions[8].checks.at(-1).status = 'fail', 'calibration-cup disagrees'],
+  ['a missing pooled score', d => d.accuracy.scores[0].group = 'All matches', 'Missing All cross-division matches'],
+  ['a pooled score that does not add up', d => d.accuracy.scores[0].model = 1, 'score does not add up'],
+  ['a difference the scores do not show', d => d.accuracy.differences[0].value = -.02, 'Elo difference disagrees'],
+  ['failed simulations', d => d.checks[0].status = 'review', 'known-answers did not pass'],
   ['a placed division', d => d.divisions[0] = {...example().divisions[0], rank: {best: 1, worst: 1, of: 1}}, 'must not place'],
   ['a club estimate', d => d.divisions[0].clubs[0].estimate = {value: .5, low: .4, high: .6}, 'estimate'],
 ]) test(`findings refuse ${name}`, () => {
   const data = findings();
   change(data);
   expect(() => load(data, 'findings')).toThrow(message);
+});
+
+test('the pooled score is found by name, not position', () => {
+  const data = findings();
+  data.accuracy.scores.reverse();
+  expect(() => load(data, 'findings')).not.toThrow();
 });

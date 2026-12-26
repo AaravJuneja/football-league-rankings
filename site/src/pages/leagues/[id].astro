@@ -72,7 +72,7 @@ const short = ['P','W','D','L','GF','GA','Adj'];
     </table>}
     {e.largest && <p>Most matches against other divisions: {e.largest.clubs.join(', ')} ({e.largest.matches} of {e.direct.matches}, {share(e.largest.share)}{e.largest.clubs.length > 1 && ' each'}).</p>}
     <p>UEFA matches against clubs outside the nine divisions: {e.outside}.</p>
-    {isFindings && <p>These checks ask whether the matches can support a shared comparison. Passing them does not override the <a href="/checks/">failed forecast check</a>.</p>}
+    {isFindings && <p>These checks ask whether the matches can support a shared comparison. Passing them does not override the <a href="/checks/">failed forecast check</a>.{d.checks.some(c => c.id === 'link-removal' && c.status === 'review') && ' Link removal is unresolved because our simulations leave some error in each shift. Allowing for it, at least one could be over the limit, even if the figure shown is below it.'}</p>}
     <Checks list={d.checks} />
   </section>
   <section class="block" id="final">

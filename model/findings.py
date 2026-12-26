@@ -39,6 +39,10 @@ def build(args):
                                       synthetic=False, known_answers=answers)
     forecast = export.read_forecast(args.forecast, commit, synthetic=False, known_answers=answers,
                                     completion=export.digest(args.placement / 'complete.json'))
+    # Links may be repaired after the run. Everything else must match the facts it used.
+    citations = export.read_json(Path(__file__).with_name('release_facts.json'))
+    links = {'sources': None, 'rules': None}
+    require({**citations, **links} == {**facts, **links}, 'The facts differ from the run in more than their source links')
     tables = export.real_tables(membership, facts, args.references)
     previous = {club for season, club in membership if season == export.SEASON - 1}
     divisions = []
@@ -62,7 +66,7 @@ def build(args):
         'pairs': [{'a': a, 'b': b, 'status': 'withheld'}
                   for a, b in combinations(sorted(row['id'] for row in divisions), 2)],
         'checks': placement['checks'] + forecast['checks'], 'accuracy': forecast['accuracy'],
-        'sources': export.credits(manifest, facts, tables, args.forecast.parent),
+        'sources': export.credits(manifest, citations, tables, args.forecast.parent),
     }
     validate(document, facts)
     return document

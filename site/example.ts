@@ -79,7 +79,7 @@ export function example() {
       pass('log-loss-base-rates', 'Forecast scores against base rates'), pass('calibration-uefa', 'UEFA forecasts'),
       pass('calibration-thirds', 'Forecasts by third')],
     accuracy: {seasons: ['2022/23','2023/24','2024/25'],
-      scores: ['All cross-division matches', 'UEFA', 'Domestic cups', 'Leagues', 'Starfruit Second cups', 'Twilight Second cups'].map((group, i) =>
+      scores: ['All cross-division matches', 'UEFA matches', 'Domestic cup matches', 'League matches', 'Starfruit Second cups', 'Twilight Second cups'].map((group, i) =>
         ({group, matches: [240, 222, 18, 9170, 16, 2][i], model: .98, elo: .99, baseRates: 1.04,
           ...(i > 3 && {note: 'This score does not decide placement.'})})),
       differences: ['Elo', 'Base rates'].map((against, i) => ({against, value: [-.01, -.06][i],
